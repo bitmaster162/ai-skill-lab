@@ -10,6 +10,10 @@ import {verifySiteA2FormRuntime} from './site_a2_form_runtime_dispatch.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const rawManifest=fs.readFileSync(path.join(root,'deploy/live/_release.json'));
 const manifest=JSON.parse(rawManifest.toString('utf8'));
+if (typeof manifest.release_id === 'string' && manifest.release_id.startsWith('AISL_LT10_CLOSED_PREVIEW_')) {
+  await import('./site_form_runtime_r3.mjs');
+  process.exit(0);
+}
 if (['SITE_FORM_METADATA_R31_POST_R7C_LOCAL_20261016',
      'SITE_FORM_METADATA_R31_POST_R7C_SITEMAP_20261016_LOCAL_R2'].includes(manifest.patch_id)) {
   if (manifest.release_id !== 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015'
