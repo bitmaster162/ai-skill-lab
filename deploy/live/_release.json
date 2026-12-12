@@ -123,8 +123,8 @@
     },
     {
       "path": "en/guides/ai-pilot-for-small-business.html",
-      "sha256": "eee69b48d498df6a3ba6477a4d225d6923a2de804708417b6f0c54d02c5bea22",
-      "size": 22542
+      "sha256": "80cd1abc1376fea4d43bf67a894997cf646839ee994fc000829654d249165a9f",
+      "size": 22630
     },
     {
       "path": "en/guides/ai-safety-for-kids.html",
@@ -273,8 +273,8 @@
     },
     {
       "path": "guides/ai-pilot-for-small-business.html",
-      "sha256": "ec63bec22f1ce238525f10946b4df83b86db9325ace40b2c5579fca0332e5d99",
-      "size": 32954
+      "sha256": "d359b4b65e38ce82604e31c2302dbd519ed856aa452b63876b681f5496c5354a",
+      "size": 33042
     },
     {
       "path": "guides/ai-safety-for-kids.html",
@@ -313,8 +313,8 @@
     },
     {
       "path": "lead-form-runtime.js",
-      "sha256": "cb0582dcccfb813112b06c70f9ab2638586af346383f2f9c919e4bea94b1cc17",
-      "size": 4743
+      "sha256": "03d8f49bd3015ebe6dbb5a55ce64165775fddb0b37b6e679e1eece0ba31660d6",
+      "size": 6972
     },
     {
       "path": "llms.txt",
@@ -573,8 +573,8 @@
     },
     {
       "path": "vercel.json",
-      "sha256": "691fa69c52d689ece2ded370065690a72d37ceea648a2952b0fd13db4865773f",
-      "size": 12728
+      "sha256": "eb61330910a25c721e7cfaa6e1bc02782c179bcf2ca767bcd984c14ebfb464ce",
+      "size": 13006
     },
     {
       "path": "workshop.css",
@@ -582,9 +582,9 @@
       "size": 41174
     }
   ],
-  "parent_manifest_sha256": "ba386c11a929a0a668e5d7d0be72dd272e93fcf924e11d7cd505c2354c9e4c5a",
-  "patch_id": "AISL_RESTORED_GUIDES_R1_20261122",
-  "payload_sha256": "f11a64758e9c5661eea55a24b9a98c6c078e17dcdfca8e335bd04c23776d99e5",
-  "release_id": "AISL_RESTORED_GUIDES_R1_20261122",
+  "parent_manifest_sha256": "c70f71cc58d4977b82600adf5b12db773606542573d28ad309cde4ad39d94799",
+  "patch_id": "AISL_LT10_CLOSED_PREVIEW_300063b8a29e381c9560a89a376c8c504d7d5f168986f9ac65a2d52c6422a32a",
+  "payload_sha256": "300063b8a29e381c9560a89a376c8c504d7d5f168986f9ac65a2d52c6422a32a",
+  "release_id": "AISL_LT10_CLOSED_PREVIEW_300063b8a29e381c9560a89a376c8c504d7d5f168986f9ac65a2d52c6422a32a",
   "schema": "ai-skill-lab.static-release.v1"
 }
