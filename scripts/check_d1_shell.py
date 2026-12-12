@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 import phuket_release_profile as u1
-from guide_route_admission import admitted_route_count, require_public_html, require_route_set, require_canonical_urls
+from guide_route_admission import (
+ LT10_RELEASE_ID, admitted_route_count, pilot_snapshot_routes, require_public_html, restored_guide_routes,
+)
 from pathlib import Path
 import json, re, sys
 
@@ -51,7 +53,21 @@ FOOTER_E2={
 }
 release=json.loads((LIVE/"_release.json").read_text(encoding="utf-8")).get("release_id")
 from seo_method_static_release_profile_r1 import inherited_gate_family
-release=inherited_gate_family(release)
+lt10_universe_pages = frozenset()
+if release == LT10_RELEASE_ID:
+ # Exact route and byte checks precede use of the existing footer policy.
+ # Do not extend this approval to any other release or gate.
+ from restored_guides_release import NEW_ROUTES
+ admitted = pilot_snapshot_routes(LIVE)
+ if admitted is None or not NEW_ROUTES <= admitted:
+  raise ValueError("LT10_D1_SHELL_DENY missing exact seal or restored routes")
+ guide_count = len(NEW_ROUTES)
+ # The two Universe pages use a different shell; they are still byte-checked above.
+ lt10_universe_pages = frozenset({"phuket-universe.html", "en/phuket-universe.html"})
+ release = "PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015"
+else:
+ release = inherited_gate_family(release)
+ guide_count = len(restored_guide_routes())
 CAPTION={"ru":"Практический AI · online / Phuket","en":"Practical AI capability · online / Phuket"}
 
 errors=[]; checks=0
@@ -68,8 +84,8 @@ require_public_html(LIVE)
 req(len(public)==admitted_route_count(),f"public pages {len(public)} != {admitted_route_count()}")
 reach_count=light_count=start_reply_count=0
 for p in public:
- if u1.universe_page(p): continue
  rel=p.relative_to(LIVE).as_posix()
+ if rel in lt10_universe_pages or u1.universe_page(p): continue
  text=p.read_text(encoding="utf-8")
  lang="en" if rel=="en.html" or rel.startswith("en/") else "ru"
  req(' style=' not in text,f"{rel}: inline style attribute")
@@ -111,8 +127,7 @@ for p in public:
    links=hrefs(block)
    req(links==[CONTACT[lang]["start"],*CONTACT_URLS],f"{rel}: reach links drift {links}")
 
-from guide_route_admission import restored_guide_routes
-req((reach_count,light_count,start_reply_count)==((48 + len(restored_guide_routes()),4,2) if release in ('T1_6F2_ADULT_FIRST_TASKS_R1', 'PHUKET_UNIVERSE_U1_STATIC_R3_20261014', 'PHUKET_UNIVERSE_U1_AGENCY_TERMS_R5_20261014', 'PHUKET_UNIVERSE_U2_EMPTY_CATALOG_R6_20261014', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015') else (46,4,2)),f"D1 distribution reach/light/start={(reach_count,light_count,start_reply_count)}")
+req((reach_count,light_count,start_reply_count)==((48 + guide_count,4,2) if release in ('T1_6F2_ADULT_FIRST_TASKS_R1', 'PHUKET_UNIVERSE_U1_STATIC_R3_20261014', 'PHUKET_UNIVERSE_U1_AGENCY_TERMS_R5_20261014', 'PHUKET_UNIVERSE_U2_EMPTY_CATALOG_R6_20261014', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015') else (46,4,2)),f"D1 distribution reach/light/start={(reach_count,light_count,start_reply_count)}")
 
 for p in sorted(LIVE.rglob("*.html")):
  req(' style=' not in p.read_text(encoding="utf-8"),f"{p.relative_to(LIVE)}: inline style")

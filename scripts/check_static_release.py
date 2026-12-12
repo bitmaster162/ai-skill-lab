@@ -124,6 +124,24 @@ def main():
         'destination':PUBLIC_ORIGIN+'/:path*',
         'permanent':True,
     }]
+    from guide_route_admission import LT10_RELEASE_ID, pilot_snapshot_routes
+    manifest_path = LIVE / '_release.json'
+    if manifest_path.is_file():
+        try:
+            manifest_id = json.loads(manifest_path.read_bytes()).get('release_id')
+            if manifest_id == LT10_RELEASE_ID:
+                if pilot_snapshot_routes(LIVE) is None:
+                    raise ValueError('LT-10 route seal is missing')
+                expected_redirects = [
+                    {'source': '/diagnostic',
+                     'destination': '/start?program=diagnostic#application-form',
+                     'permanent': False},
+                    {'source': '/en/diagnostic',
+                     'destination': '/en/start?program=diagnostic#application-form',
+                     'permanent': False},
+                ] + expected_redirects
+        except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+            problems.append(f'invalid LT-10 route seal: {exc}')
     if config.get('redirects') != expected_redirects:
         problems.append(f'legacy public host redirect mismatch: {config.get("redirects")!r}')
 
