@@ -5,12 +5,15 @@ from __future__ import annotations
 import json
 import re
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from guide_route_admission import (
     APPROVED_ADDITIONAL_GUIDE_SLUGS,
     BASELINE_ROUTES,
+    LT10_RELEASE_ID,
     ORIGIN,
+    pilot_snapshot_routes,
     RouteAdmissionError,
     admitted_route_count,
     admitted_routes,
@@ -38,6 +41,7 @@ def expected_live_routes() -> frozenset[str]:
     from restored_guides_release import RELEASE_ID as restored_guides_id
     if release in (
         restored_guides_id,
+        LT10_RELEASE_ID,
         "AISL_R2_NOJS_P2P3_LOCAL_REVIEW_9b5e13d9441e8716cd9306e4ab10d77c35ddfe303b17bb1aba70997624f26425",
     ):
         slugs = ("ai-start-for-adults", "ai-pilot-for-small-business")
@@ -54,6 +58,15 @@ class RouteAdmissionTest(unittest.TestCase):
         self.assertEqual(APPROVED_ADDITIONAL_GUIDE_SLUGS, frozenset())
         self.assertEqual(admitted_routes(), expected_live_routes())
         self.assertEqual(admitted_route_count(), len(expected_live_routes()))
+
+    def test_lt10_tampered_manifest_is_denied(self) -> None:
+        path = LIVE / "_release.json"
+        raw = path.read_bytes()
+        if json.loads(raw).get("release_id") != LT10_RELEASE_ID:
+            self.skipTest("not the LT-10 snapshot")
+        with patch.object(Path, "read_bytes", lambda _: raw + b" "):
+            with self.assertRaisesRegex(RouteAdmissionError, "digest mismatch"):
+                pilot_snapshot_routes(LIVE)
 
     def test_52_baseline_exact(self) -> None:
         self.assertEqual(len(BASELINE_ROUTES), 52)
