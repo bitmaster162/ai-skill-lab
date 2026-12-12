@@ -17,7 +17,17 @@ const req = (cond, msg) => { checks++; if (!cond) errors.push(msg); };
 
 const manifest = JSON.parse(fs.readFileSync(path.join(LIVE, '_release.json'), 'utf8'));
 const methodVerified = isVerifiedMethodLineage(ROOT);
-const U1_R3 = methodVerified || ['PHUKET_UNIVERSE_U1_STATIC_R3_20261014', 'PHUKET_UNIVERSE_U1_AGENCY_TERMS_R5_20261014', 'PHUKET_UNIVERSE_U2_EMPTY_CATALOG_R6_20261014', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015'].includes(manifest.release_id);
+// The redirects added no HTML or font bytes. After exact release proof,
+// keep the existing boundary between Workshop and Phuket Universe.
+const lt10 = typeof manifest.release_id === 'string' && manifest.release_id.startsWith('AISL_LT10_CLOSED_PREVIEW_');
+if (lt10) {
+  const proof = spawnSync('python', ['-B', '-c',
+    "import sys; from pathlib import Path; sys.path.insert(0,'scripts'); from lt10_performance import verify; verify(Path.cwd())"
+  ], { cwd: ROOT, encoding: 'utf8', timeout: 80000 });
+  if (proof.error || proof.status !== 0) throw new Error('LT10_TYPOGRAPHY_DENY exact release proof');
+}
+const inheritedWorkshop = methodVerified || lt10;
+const U1_R3 = inheritedWorkshop || ['PHUKET_UNIVERSE_U1_STATIC_R3_20261014', 'PHUKET_UNIVERSE_U1_AGENCY_TERMS_R5_20261014', 'PHUKET_UNIVERSE_U2_EMPTY_CATALOG_R6_20261014', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015'].includes(manifest.release_id);
 const expected = {
   'Onest-ru-en.woff2': { size: 30036, sha: '1527f4a5e3a2c65b9d789bf86a49cceefea2472bda0b1b3edc08b3adae4a9997' },
   'Unbounded-ru-en.woff2': { size: 52016, sha: '1600f2b8c27dc942601fdd2fc3f894f0375e371287d740289bf58945ab1991b1' },
@@ -47,7 +57,7 @@ for (const rel of ['licenses/Onest-OFL.txt', 'licenses/Unbounded-OFL.txt']) {
 
 const css = fs.readFileSync(path.join(LIVE, 'workshop.css'), 'utf8');
 const sourceCss = fs.readFileSync(path.join(ROOT, 'components', 'workshop', 'WorkshopShell.module.css'), 'utf8');
-const release = methodVerified
+const release = inheritedWorkshop
   ? 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015' // inherited behavior only after full exact proof
   : JSON.parse(fs.readFileSync(path.join(LIVE, '_release.json'), 'utf8')).release_id;
 for (const marker of [
@@ -109,7 +119,7 @@ const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =
   return e.isDirectory() ? walk(p) : [p];
 });
 const htmls = walk(LIVE).filter((p) => p.endsWith('.html')).sort();
-const expectedHtml = methodVerified ? manifest.files.filter(row => row.path.endsWith('.html')).length
+const expectedHtml = inheritedWorkshop ? manifest.files.filter(row => row.path.endsWith('.html')).length
   : U1_R3 ? 57 : release === 'T1_6F2_ADULT_FIRST_TASKS_R1' ? 55 : 53;
 req(htmls.length === expectedHtml, 'html surfaces ' + htmls.length + ' != approved ' + expectedHtml);
 
