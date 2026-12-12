@@ -22,7 +22,18 @@ def read(rel):return source_path(rel).read_text(encoding='utf-8')
 def sha(rel):return hashlib.sha256(source_path(rel).read_bytes()).hexdigest()
 manifest=json.loads(read('deploy/live/_release.json'));release=manifest.get('release_id')
 from seo_method_static_release_profile_r1 import inherited_gate_family
-release=inherited_gate_family(release)
+from guide_route_admission import LT10_RELEASE_ID, LT10_MANIFEST_SHA256
+lt10 = release == LT10_RELEASE_ID
+if lt10:
+ from lt10_performance import verify as verify_lt10
+ from check_search_metadata import LT10_METADATA_PARENT, verified_lt10_metadata_parent
+ from restored_guides_release import NEW_ROUTES
+ import subprocess
+ lt10_limit = verify_lt10(ROOT) + 121388
+ lt10_reviewed_dates = verified_lt10_metadata_parent()
+ release = 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015'
+else:
+ release=inherited_gate_family(release)
 import site_a1_a2_r2_successor as site_a2_gate
 import site_a2_d4_successor as site_a2_d4
 site_a2_mode = site_a2_gate.active()
@@ -169,7 +180,9 @@ if release in {'E3_1_RU_SEO_R1','E3_3_H1_ACTION_R1','E3_2_RU_GLOSSARY_R1','E3_4_
  if release in ('T1_6F2_ADULT_FIRST_TASKS_R1', 'PHUKET_UNIVERSE_U1_STATIC_R3_20261014', 'PHUKET_UNIVERSE_U1_AGENCY_TERMS_R5_20261014', 'PHUKET_UNIVERSE_U2_EMPTY_CATALOG_R6_20261014', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015'): expected_e32_sitemap_lastmod = '2026-10-11'
  if release=='PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015': expected_e32_sitemap_lastmod = '2026-10-15'
  import site_r31_sitemap_r2_profile as sitemap_r2
- if site_a2_mode:
+ if lt10:
+  require(len(lt10_reviewed_dates) == admitted_route_count(), "LT-10 reviewed sitemap coverage")
+ elif site_a2_mode:
   site_a2_d4.verify_sitemap(ROOT)
  elif sitemap_r2.active():
   sitemap_r2.check_release()
@@ -234,7 +247,18 @@ if release in ('PHUKET_UNIVERSE_U1_STATIC_R3_20261014', 'PHUKET_UNIVERSE_U1_AGEN
 if release in {"PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015", "PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015"}:
  from phuket_universe_r7_release_profile import profile as r7_profile
  protected["components/workshop/WorkshopShell.tsx"]=r7_profile()["r7_source_sha256"]["components/workshop/WorkshopShell.tsx"]
-if site_a2_mode:
+if lt10:
+ # Use the immutable reviewed Git parent for protected source and static
+ # paths. Its only protected static exceptions are sealed by verify_lt10.
+ for rel in protected:
+  if rel == "deploy/live/_release.json":
+   protected[rel] = LT10_MANIFEST_SHA256
+  elif rel == "deploy/live/vercel.json":
+   protected[rel] = next(row["sha256"] for row in manifest["files"] if row["path"] == "vercel.json")
+  else:
+   parent = subprocess.check_output(["git", "show", f"{LT10_METADATA_PARENT}:{rel}"], cwd=ROOT)
+   protected[rel] = hashlib.sha256(parent).hexdigest()
+elif site_a2_mode:
  protected.update(site_a2_d4.admit(ROOT))
 for rel,digest in protected.items():
  require((site_a2_d4.source_sha(ROOT,rel) if site_a2_mode and rel in site_a2_d4.PINNED else e34_repo_byte_sha(rel) if (release in {'E3_4_AI_SAFETY_AUDIENCE_R1','E3_5_HEADING_STRUCTURE_R1','E3_6_WORKSHOP_HERO_PANEL_R1','T1_6F2_ADULT_FIRST_TASKS_R1', 'PHUKET_UNIVERSE_U1_STATIC_R3_20261014', 'PHUKET_UNIVERSE_U1_AGENCY_TERMS_R5_20261014', 'PHUKET_UNIVERSE_U2_EMPTY_CATALOG_R6_20261014', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015'} and rel in E34_GIT_EOL_SOURCE_FILES) or (release=='E3_5_HEADING_STRUCTURE_R1' and rel in E35_CANONICAL_FILES) else sha(rel))==digest,f'protected byte drift {rel}')
@@ -276,7 +300,7 @@ for rel,tokens in semantic.items():
     ('build.html','BLOCKED'):'ЗАБЛОКИРОВАН',
    }
    expected=local.get((rel,token),expected)
-  if site_a2_mode: expected=site_a2_d4.semantic(rel,token,expected)
+  if site_a2_mode or lt10: expected=site_a2_d4.semantic(rel,token,expected)
   require(expected.lower() in text.lower(),f'{rel}: semantic {expected}')
 interactive={
 'curriculum.html':['data-skill-graph','data-skill-key="adult"','INDEPENDENT','GOVERNED'],'en/curriculum.html':['data-skill-graph','data-skill-key="adult"','INDEPENDENT','GOVERNED'],
@@ -288,7 +312,7 @@ for rel,tokens in interactive.items():
  text=read('deploy/live/'+rel)
  for token in tokens:
   expected='САМОСТОЯТЕЛЬНО' if release in {'E3_2_RU_GLOSSARY_R1','E3_4_AI_SAFETY_AUDIENCE_R1','E3_5_HEADING_STRUCTURE_R1','E3_6_WORKSHOP_HERO_PANEL_R1','T1_6F2_ADULT_FIRST_TASKS_R1', 'PHUKET_UNIVERSE_U1_STATIC_R3_20261014', 'PHUKET_UNIVERSE_U1_AGENCY_TERMS_R5_20261014', 'PHUKET_UNIVERSE_U2_EMPTY_CATALOG_R6_20261014', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015'} and rel=='curriculum.html' and token=='INDEPENDENT' else ('КОНТРОЛИРУЕМО' if release in {'E3_2_RU_GLOSSARY_R1','E3_4_AI_SAFETY_AUDIENCE_R1','E3_5_HEADING_STRUCTURE_R1','E3_6_WORKSHOP_HERO_PANEL_R1','T1_6F2_ADULT_FIRST_TASKS_R1', 'PHUKET_UNIVERSE_U1_STATIC_R3_20261014', 'PHUKET_UNIVERSE_U1_AGENCY_TERMS_R5_20261014', 'PHUKET_UNIVERSE_U2_EMPTY_CATALOG_R6_20261014', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015'} and rel=='curriculum.html' and token=='GOVERNED' else token)
-  if site_a2_mode: expected=site_a2_d4.semantic(rel,token,expected)
+  if site_a2_mode or lt10: expected=site_a2_d4.semantic(rel,token,expected)
   require(expected in text,f'{rel}: interactive {expected}')
 if release in {'R111B_BRAND_MARK_FAVICON','R111C_RU_TITLE_LOCALIZATION','R111D_SITEMAP_LASTMOD','R112_PLATFORM_SHORTCUT_TITLES','R114_BRAND_TOUCH_TARGET','R115_WORKSHOP_TYPOGRAPHY','R116_MONETARY_TYPOGRAPHY','R117_GLYPH_FALLBACK','R121_SITEMAP_LASTMOD_REFRESH','R130_STATIC_H2_OVERFLOW_GUARD','R142_A9_A11_FOOTER_TOOLCHAIN_PROOF_TRUTH','R143_R136_A1_A8_CLOSEOUT','R144_ICON_CACHE_PARITY','R145_PWA_INSTALLABILITY','R147_C2_DEPLOYMENT_FILTER_PWA_BACKGROUND','R149_D1_0_WORKSHOP_SHELL','R149_D1_0_VIEWPORT_CLOSEOUT','R151_E1_1_WEB_ANALYTICS','R152_E1_2_CACHE_POLICY','R153_E1_4_INTRO_CALL','R154_E1_5_METADATA','R155_E1_6_MOBILE_HEADER','R156_I1_2_INDEXNOW','R157_I1_3_INDEXABILITY','R158_F1_2_MATCHER_V2','R160_F1_2_PRIVACY_DISCLOSURE'}:
  brand_path='M12 1 23 23H1Zm-1 9h2L16 14H8Zm-1.5 6h5L19 23H5Z'
@@ -317,12 +341,13 @@ require(manifest.get('schema')=='ai-skill-lab.static-release.v1','release schema
 if release in states:
  from guide_route_admission import restored_guide_routes
  expected_workshop,expected_legacy=states[release]
- expected_workshop += len(restored_guide_routes())
+ expected_workshop += len(NEW_ROUTES if lt10 else restored_guide_routes())
  require(workshop==expected_workshop,f'Workshop pages {workshop} != {expected_workshop} for {release}');require(legacy==expected_legacy,f'legacy pages {legacy} != {expected_legacy} for {release}')
-expected_files=u1.profile()["file_count"] if u1.active() else 98 if release=='T1_6F2_ADULT_FIRST_TASKS_R1' else 96 if release in {'N25_CERTIFICATE_RECORD_R1','E3_8_LEAD_EVENTS_R1','E3_1_RU_SEO_R1','E3_3_H1_ACTION_R1','E3_2_RU_GLOSSARY_R1','E3_4_AI_SAFETY_AUDIENCE_R1','E3_5_HEADING_STRUCTURE_R1','E3_6_WORKSHOP_HERO_PANEL_R1','T1_6F2_ADULT_FIRST_TASKS_R1', 'PHUKET_UNIVERSE_U1_STATIC_R3_20261014', 'PHUKET_UNIVERSE_U1_AGENCY_TERMS_R5_20261014', 'PHUKET_UNIVERSE_U2_EMPTY_CATALOG_R6_20261014', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015'} else 94 if release in {'A8_PROMPT_AUDITOR_R1','A9_REAL_PROJECTS_R1'} else 93 if release=='A7_SAFETY_QUIZ_R1' else 92 if release=='OG20_R1' else 72 if release in {'A5_MENTOR_R1','E1_3_POST_SUBMIT_R1','DESIGN_TYPOGRAPHY_R1'} else 71 if release in {'E2_GUIDES_R1','N15_AGENT_SAFETY_R1','A4_PHUKET_LOCAL_R1','A3_CALCOM_R1'} else 67 if release in {'R158_F1_2_MATCHER_V2','R160_F1_2_PRIVACY_DISCLOSURE'} else 66 if release in {'R156_I1_2_INDEXNOW','R157_I1_3_INDEXABILITY','R158_F1_2_MATCHER_V2','R160_F1_2_PRIVACY_DISCLOSURE'} else 65 if release in {'R145_PWA_INSTALLABILITY','R147_C2_DEPLOYMENT_FILTER_PWA_BACKGROUND','R149_D1_0_WORKSHOP_SHELL','R149_D1_0_VIEWPORT_CLOSEOUT','R151_E1_1_WEB_ANALYTICS','R152_E1_2_CACHE_POLICY','R153_E1_4_INTRO_CALL','R154_E1_5_METADATA','R155_E1_6_MOBILE_HEADER','R156_I1_2_INDEXNOW','R157_I1_3_INDEXABILITY','R158_F1_2_MATCHER_V2','R160_F1_2_PRIVACY_DISCLOSURE'} else 63 if release in {'R143_R136_A1_A8_CLOSEOUT','R144_ICON_CACHE_PARITY'} else 61 if release in {'R115_WORKSHOP_TYPOGRAPHY','R116_MONETARY_TYPOGRAPHY','R117_GLYPH_FALLBACK','R121_SITEMAP_LASTMOD_REFRESH','R130_STATIC_H2_OVERFLOW_GUARD','R142_A9_A11_FOOTER_TOOLCHAIN_PROOF_TRUTH','R143_R136_A1_A8_CLOSEOUT','R144_ICON_CACHE_PARITY','R145_PWA_INSTALLABILITY','R147_C2_DEPLOYMENT_FILTER_PWA_BACKGROUND','R149_D1_0_WORKSHOP_SHELL','R149_D1_0_VIEWPORT_CLOSEOUT','R151_E1_1_WEB_ANALYTICS','R152_E1_2_CACHE_POLICY','R153_E1_4_INTRO_CALL','R154_E1_5_METADATA','R155_E1_6_MOBILE_HEADER','R156_I1_2_INDEXNOW','R157_I1_3_INDEXABILITY','R158_F1_2_MATCHER_V2','R160_F1_2_PRIVACY_DISCLOSURE'} else 59 if release in {'R110C_BRAND_LOGO','R111A_NOSCRIPT_FORM_FALLBACK','R111B_BRAND_MARK_FAVICON','R111C_RU_TITLE_LOCALIZATION','R111D_SITEMAP_LASTMOD','R112_PLATFORM_SHORTCUT_TITLES','R114_BRAND_TOUCH_TARGET','R115_WORKSHOP_TYPOGRAPHY','R116_MONETARY_TYPOGRAPHY','R117_GLYPH_FALLBACK','R121_SITEMAP_LASTMOD_REFRESH','R130_STATIC_H2_OVERFLOW_GUARD','R142_A9_A11_FOOTER_TOOLCHAIN_PROOF_TRUTH','R143_R136_A1_A8_CLOSEOUT','R144_ICON_CACHE_PARITY','R145_PWA_INSTALLABILITY','R147_C2_DEPLOYMENT_FILTER_PWA_BACKGROUND','R149_D1_0_WORKSHOP_SHELL','R149_D1_0_VIEWPORT_CLOSEOUT','R151_E1_1_WEB_ANALYTICS','R152_E1_2_CACHE_POLICY','R153_E1_4_INTRO_CALL','R154_E1_5_METADATA','R155_E1_6_MOBILE_HEADER','R156_I1_2_INDEXNOW','R157_I1_3_INDEXABILITY','R158_F1_2_MATCHER_V2','R160_F1_2_PRIVACY_DISCLOSURE'} else 58;require(manifest.get('file_count')==expected_files,f'{expected_files} release files')
+expected_files=116 if lt10 else u1.profile()["file_count"] if u1.active() else 98 if release=='T1_6F2_ADULT_FIRST_TASKS_R1' else 96 if release in {'N25_CERTIFICATE_RECORD_R1','E3_8_LEAD_EVENTS_R1','E3_1_RU_SEO_R1','E3_3_H1_ACTION_R1','E3_2_RU_GLOSSARY_R1','E3_4_AI_SAFETY_AUDIENCE_R1','E3_5_HEADING_STRUCTURE_R1','E3_6_WORKSHOP_HERO_PANEL_R1','T1_6F2_ADULT_FIRST_TASKS_R1', 'PHUKET_UNIVERSE_U1_STATIC_R3_20261014', 'PHUKET_UNIVERSE_U1_AGENCY_TERMS_R5_20261014', 'PHUKET_UNIVERSE_U2_EMPTY_CATALOG_R6_20261014', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015'} else 94 if release in {'A8_PROMPT_AUDITOR_R1','A9_REAL_PROJECTS_R1'} else 93 if release=='A7_SAFETY_QUIZ_R1' else 92 if release=='OG20_R1' else 72 if release in {'A5_MENTOR_R1','E1_3_POST_SUBMIT_R1','DESIGN_TYPOGRAPHY_R1'} else 71 if release in {'E2_GUIDES_R1','N15_AGENT_SAFETY_R1','A4_PHUKET_LOCAL_R1','A3_CALCOM_R1'} else 67 if release in {'R158_F1_2_MATCHER_V2','R160_F1_2_PRIVACY_DISCLOSURE'} else 66 if release in {'R156_I1_2_INDEXNOW','R157_I1_3_INDEXABILITY','R158_F1_2_MATCHER_V2','R160_F1_2_PRIVACY_DISCLOSURE'} else 65 if release in {'R145_PWA_INSTALLABILITY','R147_C2_DEPLOYMENT_FILTER_PWA_BACKGROUND','R149_D1_0_WORKSHOP_SHELL','R149_D1_0_VIEWPORT_CLOSEOUT','R151_E1_1_WEB_ANALYTICS','R152_E1_2_CACHE_POLICY','R153_E1_4_INTRO_CALL','R154_E1_5_METADATA','R155_E1_6_MOBILE_HEADER','R156_I1_2_INDEXNOW','R157_I1_3_INDEXABILITY','R158_F1_2_MATCHER_V2','R160_F1_2_PRIVACY_DISCLOSURE'} else 63 if release in {'R143_R136_A1_A8_CLOSEOUT','R144_ICON_CACHE_PARITY'} else 61 if release in {'R115_WORKSHOP_TYPOGRAPHY','R116_MONETARY_TYPOGRAPHY','R117_GLYPH_FALLBACK','R121_SITEMAP_LASTMOD_REFRESH','R130_STATIC_H2_OVERFLOW_GUARD','R142_A9_A11_FOOTER_TOOLCHAIN_PROOF_TRUTH','R143_R136_A1_A8_CLOSEOUT','R144_ICON_CACHE_PARITY','R145_PWA_INSTALLABILITY','R147_C2_DEPLOYMENT_FILTER_PWA_BACKGROUND','R149_D1_0_WORKSHOP_SHELL','R149_D1_0_VIEWPORT_CLOSEOUT','R151_E1_1_WEB_ANALYTICS','R152_E1_2_CACHE_POLICY','R153_E1_4_INTRO_CALL','R154_E1_5_METADATA','R155_E1_6_MOBILE_HEADER','R156_I1_2_INDEXNOW','R157_I1_3_INDEXABILITY','R158_F1_2_MATCHER_V2','R160_F1_2_PRIVACY_DISCLOSURE'} else 59 if release in {'R110C_BRAND_LOGO','R111A_NOSCRIPT_FORM_FALLBACK','R111B_BRAND_MARK_FAVICON','R111C_RU_TITLE_LOCALIZATION','R111D_SITEMAP_LASTMOD','R112_PLATFORM_SHORTCUT_TITLES','R114_BRAND_TOUCH_TARGET','R115_WORKSHOP_TYPOGRAPHY','R116_MONETARY_TYPOGRAPHY','R117_GLYPH_FALLBACK','R121_SITEMAP_LASTMOD_REFRESH','R130_STATIC_H2_OVERFLOW_GUARD','R142_A9_A11_FOOTER_TOOLCHAIN_PROOF_TRUTH','R143_R136_A1_A8_CLOSEOUT','R144_ICON_CACHE_PARITY','R145_PWA_INSTALLABILITY','R147_C2_DEPLOYMENT_FILTER_PWA_BACKGROUND','R149_D1_0_WORKSHOP_SHELL','R149_D1_0_VIEWPORT_CLOSEOUT','R151_E1_1_WEB_ANALYTICS','R152_E1_2_CACHE_POLICY','R153_E1_4_INTRO_CALL','R154_E1_5_METADATA','R155_E1_6_MOBILE_HEADER','R156_I1_2_INDEXNOW','R157_I1_3_INDEXABILITY','R158_F1_2_MATCHER_V2','R160_F1_2_PRIVACY_DISCLOSURE'} else 58;require(manifest.get('file_count')==expected_files,f'{expected_files} release files')
 actual={p.relative_to(LIVE).as_posix():(len(p.read_bytes()),hashlib.sha256(p.read_bytes()).hexdigest()) for p in LIVE.rglob('*') if p.is_file() and p.name!='_release.json'}
 listed={x['path']:(x['size'],x['sha256']) for x in manifest.get('files',[])};require(actual==listed,'manifest exact file bytes');payload=sum(x[0] for x in actual.values());payload_limit=u1.profile()["budgets"]["payload_max_bytes"] if u1.active() else 1200*1024 if release == 'T1_6F2_ADULT_FIRST_TASKS_R1' else 1140*1024 if release in {'E3_2_RU_GLOSSARY_R1','E3_4_AI_SAFETY_AUDIENCE_R1','E3_5_HEADING_STRUCTURE_R1','E3_6_WORKSHOP_HERO_PANEL_R1','T1_6F2_ADULT_FIRST_TASKS_R1', 'PHUKET_UNIVERSE_U1_STATIC_R3_20261014', 'PHUKET_UNIVERSE_U1_AGENCY_TERMS_R5_20261014', 'PHUKET_UNIVERSE_U2_EMPTY_CATALOG_R6_20261014', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015'} else 1120*1024 if release in {'N25_CERTIFICATE_RECORD_R1','E3_8_LEAD_EVENTS_R1','E3_1_RU_SEO_R1','E3_3_H1_ACTION_R1','E3_2_RU_GLOSSARY_R1','E3_4_AI_SAFETY_AUDIENCE_R1','E3_5_HEADING_STRUCTURE_R1','E3_6_WORKSHOP_HERO_PANEL_R1','T1_6F2_ADULT_FIRST_TASKS_R1', 'PHUKET_UNIVERSE_U1_STATIC_R3_20261014', 'PHUKET_UNIVERSE_U1_AGENCY_TERMS_R5_20261014', 'PHUKET_UNIVERSE_U2_EMPTY_CATALOG_R6_20261014', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015'} else 1096*1024 if release=='A9_REAL_PROJECTS_R1' else 1086*1024 if release=='A8_PROMPT_AUDITOR_R1' else 1080*1024 if release in {'OG20_R1','A7_SAFETY_QUIZ_R1'} else 900*1024 if release in {'N15_AGENT_SAFETY_R1','A4_PHUKET_LOCAL_R1','A3_CALCOM_R1','A5_MENTOR_R1','E1_3_POST_SUBMIT_R1','DESIGN_TYPOGRAPHY_R1'} else 850*1024 if release=='E2_GUIDES_R1' else 782*1024 if release=='R160_F1_2_PRIVACY_DISCLOSURE' else 779*1024 if release=='R158_F1_2_MATCHER_V2' else 775*1024 if release=='R157_I1_3_INDEXABILITY' else 763*1024 if release in {'R155_E1_6_MOBILE_HEADER','R156_I1_2_INDEXNOW'} else 749*1024 if release=='R154_E1_5_METADATA' else 701*1024 if release=='R153_E1_4_INTRO_CALL' else 679*1024 if release in {'R151_E1_1_WEB_ANALYTICS','R152_E1_2_CACHE_POLICY'} else 676*1024 if release in {'R149_D1_0_WORKSHOP_SHELL','R149_D1_0_VIEWPORT_CLOSEOUT'} else 636*1024 if release in {'R143_R136_A1_A8_CLOSEOUT','R144_ICON_CACHE_PARITY','R145_PWA_INSTALLABILITY','R147_C2_DEPLOYMENT_FILTER_PWA_BACKGROUND'} else 618*1024 if release=='R142_A9_A11_FOOTER_TOOLCHAIN_PROOF_TRUTH' else 608*1024 if release in {'R115_WORKSHOP_TYPOGRAPHY','R116_MONETARY_TYPOGRAPHY','R117_GLYPH_FALLBACK','R121_SITEMAP_LASTMOD_REFRESH','R130_STATIC_H2_OVERFLOW_GUARD'} else 528384
-if site_a2_mode: payload_limit=site_a2_d4.exact_payload_limit(payload)
+if lt10: payload_limit=lt10_limit
+elif site_a2_mode: payload_limit=site_a2_d4.exact_payload_limit(payload)
 require(payload<=payload_limit,f'payload {payload} > {payload_limit}')
 require(len({('/' if p.name=='index.html' else '/en' if p.relative_to(LIVE).as_posix()=='en.html' else '/'+p.relative_to(LIVE).as_posix()[:-5]) for p in public})==admitted_route_count(),'approved public routes')
 css=read('deploy/live/workshop.css');guard='.labDialog :is(p,.proofConsoleTop,.proofConsoleFoot){display:flex;gap:8px;flex-wrap:wrap}.labDialog :is(a,button){padding:13px}'
