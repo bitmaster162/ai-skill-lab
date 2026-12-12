@@ -2,7 +2,21 @@
 from adult_analytics_lineage import current_release, has_guide_links, r3
 adult = current_release()
 from seo_method_static_release_profile_r1 import verify,SuccessorDeny,ROOT,BUNDLE,RELEASE_ID,active,inherited_gate_family
-result=verify()
+import json
+from guide_route_admission import LT10_RELEASE_ID
+lt10 = json.loads((ROOT / "deploy/live/_release.json").read_bytes()).get("release_id") == LT10_RELEASE_ID
+archived_sources = {}
+if lt10:
+ from lt10_performance import verify as verify_lt10
+ from guide_donor_release import old_method_source
+ verify_lt10(ROOT)
+ archived_sources = old_method_source()
+
+def archive_check(**kwargs):
+ overrides = kwargs.pop("source_overrides", {})
+ return verify(source_overrides={**archived_sources, **overrides}, **kwargs)
+
+result=archive_check()
 assert result["status"]=="CANDIDATE_VALIDATED_NOT_ADMITTED"
 assert result["release_id"]==RELEASE_ID and result["public_routes"]==56
 assert result["production_authority"] is False
@@ -10,7 +24,7 @@ assert result["changed"]==["en/method.html","method.html","sitemap.xml"]
 denied=0
 def reject(note,prefix,**kwargs):
  global denied
- try: verify(**kwargs)
+ try: archive_check(**kwargs)
  except SuccessorDeny as error:
   assert str(error).startswith("SEO_METHOD_RELEASE_DENY:"+prefix),note+":"+str(error)
   denied+=1
@@ -45,6 +59,10 @@ elif adult.active():
    denied += 1
   else:
    raise AssertionError("ancestor release ID accepted for a different active child")
+elif lt10:
+ reject("redirect_release_is_not_the_method_candidate","LIVE_FILESET",require_live=True)
+ en = "app/(en)/en/method/page.tsx"
+ reject("lt10_source_is_not_historical_method_source","SOURCE_SHA",source_overrides={en:(ROOT/en).read_bytes()})
 else:
  reject("old_release_not_live_candidate","LIVE_MANIFEST",require_live=True)
 print(f"SEO_METHOD_STATIC_SUCCESSOR=PASS candidate_files=108 immutable_parent=PASS changed=3 public_routes=56 negative_fixtures={denied} release_authority=DENY")
