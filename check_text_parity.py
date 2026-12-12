@@ -16,6 +16,7 @@ Case, whitespace, quote and dash styles are normalized. Exit code 1 on any viola
 """
 import argparse, difflib, hashlib, json, os, re, sys, time, urllib.request
 from html.parser import HTMLParser
+from pathlib import Path
 
 ROUTES = ["/", "/about", "/build", "/business", "/challenge", "/curriculum", "/family", "/faq", "/kids", "/matcher",
           "/method", "/parents", "/personal", "/phuket", "/pricing", "/privacy", "/projects", "/proof", "/safety",
@@ -180,6 +181,32 @@ def require_site_a2_exact_bytes(manifest_raw: bytes, admission_raw: bytes) -> No
         raise ValueError("SITE_A2_PARITY_STOP exact identity mismatch")
 
 
+
+def lt10_d1_legacy(live):
+    """Inherit D1 only if all 46 current pages equal the reviewed release bytes."""
+    from guide_route_admission import pilot_snapshot_routes
+    from restored_guides_release import MANIFEST_SHA as REVIEWED_SHA, git
+    from site_a2_e3_history import historical_profile, _replay_r6_html
+
+    if live.resolve() != Path(__file__).resolve().parent / "deploy/live":
+        raise ValueError("LT10_D1_DENY wrong release root")
+    if pilot_snapshot_routes(live) is None:
+        raise ValueError("LT10_D1_DENY missing exact release seal")
+    reviewed = git("show", "633540fab2e3e25580b7489efefda098915f22bf:deploy/live/_release.json")
+    if hashlib.sha256(reviewed).hexdigest() != REVIEWED_SHA:
+        raise ValueError("LT10_D1_DENY reviewed manifest digest")
+    pins = {row["path"]: row for row in json.loads(reviewed)["files"]}
+    profile = historical_profile()
+    pages = {}
+    for route in ROUTES:
+        rel = "index.html" if route == "/" else "en.html" if route == "/en" else route[1:] + ".html"
+        raw = (live / rel).read_bytes()
+        if len(raw) != pins[rel]["size"] or hashlib.sha256(raw).hexdigest() != pins[rel]["sha256"]:
+            raise ValueError(f"LT10_D1_DENY reviewed page mismatch: {route}")
+        pages[route] = parse(_replay_r6_html(rel, profile).decode("utf-8"))
+    return pages
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["snapshot", "compare"])
@@ -190,6 +217,9 @@ def main():
     if args.mode == "snapshot":
         json.dump({"routes": cur}, open(args.out, "w", encoding="utf-8"), ensure_ascii=False)
         print(f"snapshot: {len(cur)} routes -> {args.out}"); return
+    lt10_d1_verified = False
+    if args.dir:
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
     # For R7, assert each current page's exact approved U3 patch before
     # running historical D1 parity on the cryptographically pinned R6 text.
     if args.dir:
@@ -198,6 +228,11 @@ def main():
         patch_id = release_meta.get("patch_id")
         r7b_id = "PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015"
         r7_id = "PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015"
+        from guide_route_admission import LT10_RELEASE_ID
+        if release_id == LT10_RELEASE_ID:
+            cur = lt10_d1_legacy(Path(args.dir))
+            lt10_d1_verified = True
+            print(f"D1_LT10_PARITY reviewed_pages={len(cur)}")
         if release_id in {"AISL_SEO_METHOD_R1_DRAFT_20261121", "AISL_ADULT_GA4_OPT_IN_R3_20261121",
                           "AISL_ADULT_GUIDE_DONORS_R1_20261121", "AISL_DIAGNOSTIC_INTENT_R1_20261121", "AISL_DIAGNOSTIC_INTENT_R2_20261121",
                           "AISL_SITEMAP_ROUTE_DATES_R1_20261122", "AISL_CERTIFICATE_DONORS_R2_20261122",
@@ -284,7 +319,8 @@ def main():
     if args.dir:
         release_meta = json.load(open(os.path.join(args.dir, "_release.json"), encoding="utf-8"))
         from seo_method_static_release_profile_r1 import inherited_gate_family
-        inherited_release = inherited_gate_family(release_meta.get("release_id"))
+        inherited_release = ("PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015"
+                             if lt10_d1_verified else inherited_gate_family(release_meta.get("release_id")))
         if inherited_release in {"E3_4_AI_SAFETY_AUDIENCE_R1", "E3_5_HEADING_STRUCTURE_R1",'E3_6_WORKSHOP_HERO_PANEL_R1', 'T1_6F2_ADULT_FIRST_TASKS_R1', 'PHUKET_UNIVERSE_U1_STATIC_R3_20261014', 'PHUKET_UNIVERSE_U1_AGENCY_TERMS_R5_20261014', 'PHUKET_UNIVERSE_U2_EMPTY_CATALOG_R6_20261014', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015'}:
             route_pins = json.load(open(os.path.join(os.path.dirname(__file__), "data/e3_4_ru_route_sha_pins.json"), encoding="utf-8"))
             assert route_pins.get("release") == "E3_4_AI_SAFETY_AUDIENCE_R1"
