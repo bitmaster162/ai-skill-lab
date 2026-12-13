@@ -179,6 +179,16 @@
   ],
   "redirects": [
     {
+      "source": "/diagnostic",
+      "destination": "/start?program=diagnostic#application-form",
+      "permanent": false
+    },
+    {
+      "source": "/en/diagnostic",
+      "destination": "/en/start?program=diagnostic#application-form",
+      "permanent": false
+    },
+    {
       "destination": "https://aiskillab.work/:path*",
       "has": [
         {

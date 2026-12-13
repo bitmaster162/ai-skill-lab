@@ -9,8 +9,10 @@ starts=[ROOT/'start.html',ROOT/'en'/'start.html']; matchers=[ROOT/'matcher.html'
 errors=[]; checks=0
 import site_a1_a2_r2_successor as site_a2
 SUCCESSOR=site_a2.active()
-POST_R31=post_r31.active() or SUCCESSOR
-if POST_R31: (site_a2.verify() if SUCCESSOR else post_r31.check_release())
+from lt10_historical_guides import on_verified_lt10, verified_intent_runtime_pair
+LT10=on_verified_lt10()
+POST_R31=LT10 or post_r31.active() or SUCCESSOR
+if POST_R31 and not LT10: (site_a2.verify() if SUCCESSOR else post_r31.check_release())
 for p in [*starts,*matchers]:
  t=p.read_text(encoding='utf-8')
  for token in ['fetch(', 'XMLHttpRequest', 'localStorage', 'sessionStorage', 'document.cookie', 'sendBeacon(', 'WebSocket(']:
@@ -33,7 +35,7 @@ if form_runtime.count('fetch("/api/lead"')!=1: errors.append('active form runtim
 if POST_R31:
  checks+=3
  if brief.count('fetch("/api/lead"')!=0: errors.append('legacy handler must not submit forms')
- if form_runtime!=(REPO/'public/lead-form-runtime.js').read_text(encoding='utf-8'): errors.append('form runtime shipped/source parity')
+ if not (verified_intent_runtime_pair(REPO) if LT10 else form_runtime==(REPO/'public/lead-form-runtime.js').read_text(encoding='utf-8')): errors.append('form runtime shipped/source parity')
  for page in starts:
   t=page.read_text('utf-8')
   if t.count('src="/lead-form-runtime.js"')!=1: errors.append('separate runtime absent')
@@ -73,7 +75,7 @@ for p in public_html:
  if t.count(analytics_tag)!=1: errors.append(f'{p.relative_to(ROOT)}: analytics script count {t.count(analytics_tag)} != 1')
 for p,privacy in proofs:
  t=p.read_text(encoding='utf-8'); checks+=4
- if (('<b>формы сайта</b><strong>2</strong>' if SUCCESSOR and p.name=='proof.html' and p.parent==ROOT else '<b>public_forms</b><strong>2</strong>') not in t): errors.append(f'{p.relative_to(ROOT)}: public_forms must equal 2')
+ if (('<b>формы сайта</b><strong>2</strong>' if (LT10 or SUCCESSOR) and p.name=='proof.html' and p.parent==ROOT else '<b>public_forms</b><strong>2</strong>') not in t): errors.append(f'{p.relative_to(ROOT)}: public_forms must equal 2')
  if '<b>public_forms</b><strong>0</strong>' in t or '<b>public_forms</b><strong>1</strong>' in t: errors.append(f'{p.relative_to(ROOT)}: stale public_forms count')
  if privacy not in t: errors.append(f'{p.relative_to(ROOT)}: current privacy statement missing')
  if 'first-party lead forms' in t or 'first-party lead forms' in t.lower(): errors.append(f'{p.relative_to(ROOT)}: stale no-form claim')

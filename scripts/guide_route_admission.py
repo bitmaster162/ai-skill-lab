@@ -144,7 +144,15 @@ def restored_guide_routes() -> frozenset[str]:
 
 # Only the existing URLs inherited from these verified snapshots are shared.
 # Matching this route profile is not approval to deploy its content.
+LT10_RELEASE_ID = (
+    "AISL_LT10_CLOSED_PREVIEW_"
+    "300063b8a29e381c9560a89a376c8c504d7d5f168986f9ac65a2d52c6422a32a"
+)
+LT10_MANIFEST_SHA256 = "b6e829229b7d5a354f11607ee1b982788c9fa1ae098b69909d1bd26b54ab44b6"
+
 PILOT_ROUTE_MANIFESTS = {
+    # Exact published bytes only; this profile adds no new canonical routes.
+    LT10_RELEASE_ID: LT10_MANIFEST_SHA256,
     "AISL_R2_NOJS_P2P3_LOCAL_REVIEW_9b5e13d9441e8716cd9306e4ab10d77c35ddfe303b17bb1aba70997624f26425":
         "01b68a85993c20f34614816df735e33af3c0636f4a787386a037fa453e671926",
 }

@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +14,18 @@ const LIVE_PREFIX = LIVE_ROOT + path.sep;
 const manifest = JSON.parse(fs.readFileSync(path.join(LIVE, '_release.json'), 'utf8'));
 const release = manifest.release_id;
 const methodVerified = isVerifiedMethodLineage(ROOT);
-const U3_R7B = methodVerified || release === 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015';
+const lt10 = typeof release === 'string' && release.startsWith('AISL_LT10_CLOSED_PREVIEW_');
+if (lt10) {
+  const proof = spawnSync('python', ['-B', '-c',
+    "import sys; from pathlib import Path; sys.path.insert(0,'scripts'); from lt10_performance import verify; verify(Path.cwd())"
+  ], { cwd: ROOT, encoding: 'utf8', timeout: 80000 });
+  if (proof.error || proof.status !== 0) throw new Error('LT10_TRANSFER_DENY exact performance proof');
+  const profile = fs.readFileSync(path.join(ROOT, 'data/phuket_universe_u3_e38_r7b_profile.json'));
+  if (createHash('sha256').update(profile).digest('hex') !== '4bb0b241618a3d75aee2de39ffd1771279e4d13399e00af2fa45661e57b26d39') {
+    throw new Error('LT10_TRANSFER_DENY profile digest');
+  }
+}
+const U3_R7B = methodVerified || lt10 || release === 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015';
 const U3_R7 = U3_R7B || release === 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015';
 const MAX_HTML_BR = U3_R7 ? 10 * 1024 : ['N15_AGENT_SAFETY_R1','A4_PHUKET_LOCAL_R1','A3_CALCOM_R1','A5_MENTOR_R1','E1_3_POST_SUBMIT_R1','DESIGN_TYPOGRAPHY_R1','OG20_R1','A7_SAFETY_QUIZ_R1','A8_PROMPT_AUDITOR_R1','A9_REAL_PROJECTS_R1','N25_CERTIFICATE_RECORD_R1','E3_8_LEAD_EVENTS_R1','E3_1_RU_SEO_R1','E3_3_H1_ACTION_R1','E3_2_RU_GLOSSARY_R1','E3_4_AI_SAFETY_AUDIENCE_R1','E3_5_HEADING_STRUCTURE_R1','E3_6_WORKSHOP_HERO_PANEL_R1','T1_6F2_ADULT_FIRST_TASKS_R1', 'PHUKET_UNIVERSE_U1_STATIC_R3_20261014', 'PHUKET_UNIVERSE_U1_AGENCY_TERMS_R5_20261014', 'PHUKET_UNIVERSE_U2_EMPTY_CATALOG_R6_20261014'].includes(release) ? 10 * 1024 : ['E2_GUIDES_R1', 'R154_E1_5_METADATA', 'R155_E1_6_MOBILE_HEADER', 'R156_I1_2_INDEXNOW', 'R157_I1_3_INDEXABILITY', 'R158_F1_2_MATCHER_V2', 'R160_F1_2_PRIVACY_DISCLOSURE'].includes(release) ? 15 * 512 : 7 * 1024;
 const U2_R6 = release === 'PHUKET_UNIVERSE_U2_EMPTY_CATALOG_R6_20261014';
@@ -148,7 +161,7 @@ let worstBr = { bytes: 0, route: '' };
 let worstGz = { bytes: 0, route: '' };
 let worstWithFonts = { bytes: 0, route: '', fontBytes: 0 };
 const pages = walk(LIVE).filter((p) => p.endsWith('.html')).sort();
-const expectedR3Pages = methodVerified ? manifest.files.filter(row => row.path.endsWith(".html")).length : 57;
+const expectedR3Pages = (methodVerified || lt10) ? manifest.files.filter(row => row.path.endsWith(".html")).length : 57;
 if (U1_R3 && pages.length !== expectedR3Pages) errors.push("R3 HTML inventory must be " + expectedR3Pages);
 if (release === 'T1_6F2_ADULT_FIRST_TASKS_R1' && pages.length !== 55) errors.push('F2 future HTML surfaces ' + pages.length + ' != 55');
 

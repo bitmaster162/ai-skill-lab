@@ -11,6 +11,14 @@ import xml.etree.ElementTree as ET
 
 import restored_guides_release as release
 from diagnostic_intent_release import historical_workspace
+from lt10_historical_guides import on_verified_lt10, restored_workspace
+
+if on_verified_lt10():
+    with restored_workspace() as archived:
+        subprocess.run([sys.executable, "-B", "scripts/test_restored_guides_release.py"],
+                       cwd=archived, check=True)
+    raise SystemExit(0)
+
 
 
 class Page(HTMLParser):

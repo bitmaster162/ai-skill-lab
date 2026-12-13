@@ -73,6 +73,7 @@ const FUTURE_GUIDE_STATIC_ASSETS = [
 ] as const;
 
 const RESTORED_GUIDE_RELEASE = "AISL_RESTORED_GUIDES_R1_20261122";
+const LT10_RELEASE = "AISL_LT10_CLOSED_PREVIEW_300063b8a29e381c9560a89a376c8c504d7d5f168986f9ac65a2d52c6422a32a";
 const RESTORED_GUIDE_SOURCE_SHA = new Map<string, Record<GuideLocale, string>>([
   ["ai-pilot-for-small-business", {
     ru: "cf7e4c696d27a21116097938af013200daacb6d886c0eb91da0c1da95b07b111",
@@ -161,6 +162,12 @@ function approvedAdditionalGuideSlugs(): string[] | false {
         payload: "f11a64758e9c5661eea55a24b9a98c6c078e17dcdfca8e335bd04c23776d99e5",
         manifest: "66c02d9bda23b0424330596b6e74a14576be0259d31f4e1b5a5f8ba07cb251d5",
       }],
+      [LT10_RELEASE, {
+        count: 116,
+        parent: "c70f71cc58d4977b82600adf5b12db773606542573d28ad309cde4ad39d94799",
+        payload: "300063b8a29e381c9560a89a376c8c504d7d5f168986f9ac65a2d52c6422a32a",
+        manifest: "b6e829229b7d5a354f11607ee1b982788c9fa1ae098b69909d1bd26b54ab44b6",
+      }],
     ]);
     const seal = typeof header.release_id === "string" ? seals.get(header.release_id) : undefined;
     if (seal) {
@@ -192,7 +199,7 @@ function approvedAdditionalGuideSlugs(): string[] | false {
         const bytes = fs.readFileSync(path.join(GUIDE_DIR, `${FUTURE_GUIDE_SLUG}.${locale}.md`));
         if (createHash("sha256").update(bytes).digest("hex") !== FUTURE_GUIDE_SOURCE_SHA[locale]) return false;
       }
-      if (header.release_id === RESTORED_GUIDE_RELEASE) {
+      if (header.release_id === RESTORED_GUIDE_RELEASE || header.release_id === LT10_RELEASE) {
         for (const [slug, digests] of RESTORED_GUIDE_SOURCE_SHA) {
           for (const locale of ["ru", "en"] as const) {
             const assetPath = `${locale === "en" ? "en/" : ""}guides/${slug}.html`;

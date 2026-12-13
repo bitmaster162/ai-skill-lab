@@ -28,7 +28,9 @@ def authorize():
     return historical_profile()
 
 def legacy_r6_html(rel):
-    profile=authorize()
+    return _replay_r6_html(rel, authorize())
+
+def _replay_r6_html(rel, profile):
     if rel not in profile["changed_r6_files"] or not rel.endswith(".html"):
         raise ValueError("SITE_A2_E3_DENY route")
     old=successor.git_blob(R6,"deploy/live/"+rel)

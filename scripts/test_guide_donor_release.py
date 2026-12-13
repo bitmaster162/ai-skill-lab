@@ -5,9 +5,10 @@ import subprocess
 import sys
 
 from adult_analytics_lineage import diagnostic, has_diagnostic_forms
+from lt10_historical_guides import on_verified_lt10
 import guide_donor_release as donor
 
-if has_diagnostic_forms():
+if on_verified_lt10() or has_diagnostic_forms():
     # The donor's fixtures and original verifier run together on their sealed Git parent.
     with diagnostic.parent_guide_workspace() as workspace:
         subprocess.run([sys.executable, "-B", "scripts/test_guide_donor_release.py"],

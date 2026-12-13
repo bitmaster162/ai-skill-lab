@@ -4,8 +4,9 @@ import json
 import adult_analytics_release as release
 import guide_donor_release as child
 from adult_analytics_lineage import has_guide_links
+from lt10_historical_guides import on_verified_lt10
 
-if has_guide_links():
+if on_verified_lt10() or has_guide_links():
     # Execute every original negative fixture against the exact retained R3.
     import subprocess
     import sys

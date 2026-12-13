@@ -42,7 +42,7 @@ jobs:
           from urllib.parse import urlparse
           import sys
           sys.path.insert(0, 'scripts')
-          from guide_route_admission import admitted_route_count, require_route_set
+          from guide_route_admission import admitted_route_count, admitted_routes, require_route_set
           from phuket_release_profile import active as integrated_u1_release
           # Owner-reviewed U1 routes are admitted in Next source only.
           # Historical sealed static routes and SHA-256 source pins stay unchanged.
@@ -80,7 +80,8 @@ jobs:
               missing_u1 = U1_SOURCE_ONLY_ROUTES.difference(rows)
               if missing_u1:
                   raise ValueError(f"U1 source-only pair missing={sorted(missing_u1)}")
-              if integrated_u1_release():
+              u1_in_static = integrated_u1_release() or U1_SOURCE_ONLY_ROUTES <= admitted_routes()
+              if u1_in_static:
                   require_route_set(rows, label="Next renderer R3 complete routes")
               else:
                   require_route_set(
@@ -101,7 +102,7 @@ jobs:
               if lang != expected:
                   bad.append((route, path, lang, expected))
 
-          expected_per_locale = (admitted_route_count() + (0 if integrated_u1_release() else len(U1_SOURCE_ONLY_ROUTES))) // 2
+          expected_per_locale = (admitted_route_count() + (0 if u1_in_static else len(U1_SOURCE_ONLY_ROUTES))) // 2
           if ru != expected_per_locale or en != expected_per_locale:
               raise SystemExit(f"LANG_PARITY_LOCALE_COUNT_FAIL ru={ru} en={en}")
           if bad:

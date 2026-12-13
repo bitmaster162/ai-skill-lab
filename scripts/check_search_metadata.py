@@ -4,6 +4,7 @@ from __future__ import annotations
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
+import hashlib
 import json
 import os
 import re
@@ -13,6 +14,7 @@ import xml.etree.ElementTree as ET
 from datetime import date
 
 from public_origin import PUBLIC_ORIGIN
+from guide_route_admission import LT10_RELEASE_ID, pilot_snapshot_routes
 
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = ROOT / "deploy" / "live"
@@ -20,7 +22,9 @@ ORIGIN = PUBLIC_ORIGIN
 OG_IMAGE = f"{ORIGIN}/og.png"
 RELEASE = json.loads((LIVE / "_release.json").read_text(encoding="utf-8")).get("release_id")
 from seo_method_static_release_profile_r1 import inherited_gate_family
-RELEASE=inherited_gate_family(RELEASE)
+LT10_METADATA_PARENT = "b76fbcf4c42104a057c80d6a6a59df9d936b039a"
+LT10_METADATA = RELEASE == LT10_RELEASE_ID
+RELEASE = "PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015" if LT10_METADATA else inherited_gate_family(RELEASE)
 OG20_META = {
     "/": ("og-ru-home.png", "Освойте AI так, чтобы результат остался у вас."),
     "/en": ("og-en-home.png", "Learn AI so the capability stays with you."),
@@ -284,7 +288,47 @@ def git(*args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 
-def latest_public_html_commit_date(paths: list[Path], errors: list[str]) -> date | None:
+
+def verified_lt10_metadata_parent() -> dict[str, str]:
+    """Preserve the reviewed SEO dates only for the exact live backfill."""
+    from restored_guides_release import MANIFEST_SHA
+    if pilot_snapshot_routes(LIVE) is None:
+        raise ValueError("LT10_METADATA_DENY missing exact release seal")
+    source = LT10_METADATA_PARENT
+    subprocess.run(["git", "merge-base", "--is-ancestor", source, "HEAD"], cwd=ROOT, check=True)
+    def original(rel):
+        return subprocess.check_output(["git", "show", f"{source}:{rel}"], cwd=ROOT)
+    def digest(data):
+        return hashlib.sha256(data).hexdigest()
+    old_raw = original("deploy/live/_release.json")
+    if digest(old_raw) != MANIFEST_SHA:
+        raise ValueError("LT10_METADATA_DENY reviewed manifest digest")
+    old = {row["path"]: row for row in json.loads(old_raw)["files"]}
+    now = {row["path"]: row for row in json.loads((LIVE / "_release.json").read_bytes())["files"]}
+    guide_paths = {"guides/ai-pilot-for-small-business.html", "en/guides/ai-pilot-for-small-business.html"}
+    if old.keys() != now.keys() or {rel for rel in now if now[rel] != old[rel]} != guide_paths | {"vercel.json", "lead-form-runtime.js"}:
+        raise ValueError("LT10_METADATA_DENY unexpected asset delta")
+    for rel in sorted(guide_paths):
+        parent = original("deploy/live/" + rel)
+        current = (LIVE / rel).read_bytes()
+        head = rb"(?s)\A.*?</head>"
+        old_head, new_head = re.match(head, parent), re.match(head, current)
+        if (digest(parent) != old[rel]["sha256"] or not old_head or not new_head
+                or old_head.group() != new_head.group()):
+            raise ValueError(f"LT10_METADATA_DENY changed guide head: {rel}")
+    old_sitemap = original("deploy/live/sitemap.xml")
+    if digest(old_sitemap) != old["sitemap.xml"]["sha256"] or (LIVE / "sitemap.xml").read_bytes() != old_sitemap:
+        raise ValueError("LT10_METADATA_DENY changed sitemap")
+    if (ROOT / "app/sitemap.ts").read_bytes() != original("app/sitemap.ts"):
+        raise ValueError("LT10_METADATA_DENY changed sitemap source")
+    ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    entries = ET.fromstring(old_sitemap).findall(f"{{{ns}}}url")
+    dates = {row.findtext(f"{{{ns}}}loc"): row.findtext(f"{{{ns}}}lastmod") for row in entries}
+    if len(dates) != len(entries) or None in dates or any(not value for value in dates.values()):
+        raise ValueError("LT10_METADATA_DENY malformed reviewed sitemap")
+    return dates
+
+def latest_public_html_commit_date(paths: list[Path], errors: list[str], *, revision: str = 'HEAD') -> date | None:
     try:
         shallow = git("rev-parse", "--is-shallow-repository").lower() == "true"
     except (OSError, subprocess.CalledProcessError) as exc:
@@ -307,7 +351,7 @@ def latest_public_html_commit_date(paths: list[Path], errors: list[str]) -> date
         if not tracked:
             continue
         try:
-            raw = git("log", "-1", "--format=%cs", "--", rel)
+            raw = git("log", "-1", "--format=%cs", revision, "--", rel)
         except subprocess.CalledProcessError as exc:
             errors.append(f"cannot read git history for {rel}: {exc}")
             continue
@@ -326,6 +370,7 @@ def fail(errors: list[str], route: str, msg: str) -> None:
 
 
 def main() -> int:
+    reviewed_dates = verified_lt10_metadata_parent() if LT10_METADATA else {}
     errors: list[str] = []
     public_routes: set[str] = set()
     checked = 0
@@ -606,7 +651,7 @@ def main() -> int:
 
     source_sitemap = (ROOT / "app/sitemap.ts").read_text(encoding="utf-8")
     source_lastmod = re.search(r'const lastModified = "(\d{4}-\d{2}-\d{2})";', source_sitemap)
-    if not source_lastmod or (not published_dates and source_sitemap.count("lastModified,") != 1):
+    if not source_lastmod or (not (published_dates or reviewed_dates) and source_sitemap.count("lastModified,") != 1):
         errors.append("source sitemap must expose one stable lastModified value")
     expected_lastmod = source_lastmod.group(1) if source_lastmod else None
     from phuket_release_profile import active, universe_page, UNIVERSE_ROUTES
@@ -634,7 +679,11 @@ def main() -> int:
             errors.append("R3 exact per-route lastModified expression missing")
     if active():
         public_html_paths = [path for path in public_html_paths if not universe_page(path)]
-    latest_html_date = latest_public_html_commit_date(public_html_paths, errors)
+    # For this byte-proven backfill, use the reviewed source history, not
+    # the later housekeeping commit that brought deployed bytes back into Git.
+    latest_html_date = latest_public_html_commit_date(
+        public_html_paths, errors, revision=LT10_METADATA_PARENT if reviewed_dates else "HEAD"
+    )
     if expected_lastmod and latest_html_date is not None:
         source_lastmod_date = date.fromisoformat(expected_lastmod)
         freshness_date = date(2026, 10, 29) if successor_verified else source_lastmod_date
@@ -643,6 +692,8 @@ def main() -> int:
             freshness_date = date(2026, 11, 21)  # Exact two method URLs verified against the new manifest.
         if certificate_dates:
             freshness_date = date.fromisoformat(certificate_donors.DATE)
+        if reviewed_dates:
+            freshness_date = max(date.fromisoformat(value) for value in reviewed_dates.values())
         if freshness_date < latest_html_date:
             errors.append(
                 f"sitemap lastmod {freshness_date.isoformat()} older than latest public HTML commit {latest_html_date.isoformat()}"
@@ -677,6 +728,8 @@ def main() -> int:
             per_route_lastmod = telegram_card.DATE
         elif (method_dates and loc_text in {ORIGIN + "/method", ORIGIN + "/en/method"}) or loc_text in diagnostic_urls:
             per_route_lastmod = "2026-11-21"
+        if reviewed_dates:
+            per_route_lastmod = reviewed_dates[loc_text]
         if per_route_lastmod and value != per_route_lastmod:
             errors.append(f"sitemap lastmod/source mismatch {loc_text}: {value} != {per_route_lastmod}")
         lastmod_urls.add(loc_text)
