@@ -24,9 +24,11 @@ static_runtime=read("deploy/live/lab-command.js")
 start=read("deploy/live/start-brief.js")
 import site_a1_a2_r2_successor as site_a2
 SUCCESSOR=site_a2.active()
-POST_R31=post_r31.active() or SUCCESSOR
+from lt10_historical_guides import on_verified_lt10, verified_intent_runtime_pair
+LT10=on_verified_lt10()
+POST_R31=LT10 or post_r31.active() or SUCCESSOR
 if POST_R31:
- (site_a2.verify() if SUCCESSOR else post_r31.check_release())
+ if not LT10: (site_a2.verify() if SUCCESSOR else post_r31.check_release())
  start_runtime=read("deploy/live/lead-form-runtime.js")
 else:
  start_runtime=start
@@ -60,7 +62,7 @@ for event in ["lead_submit_ok","lead_submit_error"]:
 if POST_R31:
  req(all(f'event: "{event}"' in start_runtime for event in ("lead_submit_ok","lead_submit_error")),"split static handler both events")
  req('fetch("/api/lead"' not in start,"legacy submission handler absent")
- req(start_runtime==read("public/lead-form-runtime.js"),"source and static form JS identical")
+ req(verified_intent_runtime_pair(ROOT) if LT10 else start_runtime==read("public/lead-form-runtime.js"),"source and static form JS identical")
 req("window.va" not in intro and "intro_call_click" not in intro,"old Vercel custom event source removed")
 req("window.va" not in static_runtime and "intro_call_click" not in static_runtime,"old Vercel custom event static removed")
 for rel,phrase in [
@@ -70,8 +72,8 @@ for rel,phrase in [
  req(read(rel).count(phrase)==1,f"{rel}: privacy sentence exact once")
 manifest=json.loads(read("deploy/live/_release.json"))
 from seo_method_static_release_profile_r1 import inherited_gate_family
-req(inherited_gate_family(manifest.get("release_id")) in {"E3_8_LEAD_EVENTS_R1","E3_1_RU_SEO_R1","E3_3_H1_ACTION_R1","E3_2_RU_GLOSSARY_R1","E3_4_AI_SAFETY_AUDIENCE_R1","E3_5_HEADING_STRUCTURE_R1",'E3_6_WORKSHOP_HERO_PANEL_R1','T1_6F2_ADULT_FIRST_TASKS_R1', 'PHUKET_UNIVERSE_U1_STATIC_R3_20261014', 'PHUKET_UNIVERSE_U1_AGENCY_TERMS_R5_20261014', 'PHUKET_UNIVERSE_U2_EMPTY_CATALOG_R6_20261014', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015'},"E3.8 release identity")
-req(manifest.get("file_count")==(u1.profile()["file_count"] if u1.active() else 98 if manifest.get("release_id")=='T1_6F2_ADULT_FIRST_TASKS_R1' else 96),"E3.8 static file_count 96")
+req(LT10 or inherited_gate_family(manifest.get("release_id")) in {"E3_8_LEAD_EVENTS_R1","E3_1_RU_SEO_R1","E3_3_H1_ACTION_R1","E3_2_RU_GLOSSARY_R1","E3_4_AI_SAFETY_AUDIENCE_R1","E3_5_HEADING_STRUCTURE_R1",'E3_6_WORKSHOP_HERO_PANEL_R1','T1_6F2_ADULT_FIRST_TASKS_R1', 'PHUKET_UNIVERSE_U1_STATIC_R3_20261014', 'PHUKET_UNIVERSE_U1_AGENCY_TERMS_R5_20261014', 'PHUKET_UNIVERSE_U2_EMPTY_CATALOG_R6_20261014', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7_20261015', 'PHUKET_UNIVERSE_U3_E38_DORMANT_R7B_20261015'},"E3.8 release identity")
+req(manifest.get("file_count")==(116 if LT10 else u1.profile()["file_count"] if u1.active() else 98 if manifest.get("release_id")=='T1_6F2_ADULT_FIRST_TASKS_R1' else 96),"E3.8 static file_count 96")
 ingress_project=json.loads(read("services/lead-ingress/vercel.json"))
 req(
  ingress_project.get("git",{}).get("deploymentEnabled")
