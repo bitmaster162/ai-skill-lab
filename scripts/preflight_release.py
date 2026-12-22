@@ -46,6 +46,7 @@ CHECKS = [
     ("python_text_encoding", ["python", "scripts/check_python_text_encoding.py"]),
     ("guide_donor_release", ["python", "-B", "scripts/test_guide_donor_release.py"]),
     ("restored_guides_release", ["python", "-B", "scripts/test_restored_guides_release.py"]),
+    ("r711_ahrefs_safety_release", ["python", "-B", "scripts/test_r711_ahrefs_safety_release.py"]),
     ("diagnostic_intent_browser", ["python", "-B", "scripts/test_diagnostic_intent_browser.py"]),
     ("adult_analytics_release", ["python", "-B", "scripts/test_adult_analytics_release.py"]),
     ("adult_analytics_runtime", ["node", "--test", "scripts/test_adult_analytics_runtime.mjs"]),

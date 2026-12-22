@@ -7,10 +7,15 @@ import sitemap_route_dates_release as sitemap_dates
 import telegram_card_release as telegram_card
 import universe_en_home_release as universe_home
 import restored_guides_release as restored_guides
+import r711_ahrefs_safety_release as r711_ahrefs_safety
+
+
+def has_r711_ahrefs_safety():
+    return r711_ahrefs_safety.active()
 
 
 def has_universe_home():
-    return universe_home.active() or restored_guides.active()
+    return universe_home.active() or restored_guides.active() or r711_ahrefs_safety.active()
 
 
 def has_telegram_card():
@@ -35,6 +40,8 @@ def has_guide_links():
 
 def current_release():
     """Callers must still admit the selected release using active() and verify()."""
+    if r711_ahrefs_safety.active():
+        return r711_ahrefs_safety
     if restored_guides.active():
         return restored_guides
     if universe_home.active():

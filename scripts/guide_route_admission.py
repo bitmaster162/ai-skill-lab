@@ -139,6 +139,13 @@ def _reviewed_future_guide_slugs() -> tuple[str, ...]:
 def restored_guide_routes() -> frozenset[str]:
     """The successor manifest identifies the four reviewed guide URLs."""
     from restored_guides_release import NEW_ROUTES, active
+    from r711_ahrefs_safety_release import active as r711_active
+    return frozenset(NEW_ROUTES) if (active() or r711_active()) else frozenset()
+
+
+def r711_routes() -> frozenset[str]:
+    """The atomic successor manifest identifies the bilingual R711 URLs."""
+    from r711_ahrefs_safety_release import NEW_ROUTES, active
     return frozenset(NEW_ROUTES) if active() else frozenset()
 
 
@@ -187,7 +194,7 @@ def admitted_routes(
             return pilot
     if approved_slugs is None and active():
         verify_integrity()
-        return BASELINE_ROUTES | ADULT_ROUTES | UNIVERSE_ROUTES | restored_guide_routes()
+        return BASELINE_ROUTES | ADULT_ROUTES | UNIVERSE_ROUTES | restored_guide_routes() | r711_routes()
     slugs = (
         tuple(APPROVED_ADDITIONAL_GUIDE_SLUGS) + _reviewed_future_guide_slugs()
         if approved_slugs is None else tuple(approved_slugs)

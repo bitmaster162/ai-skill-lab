@@ -118,12 +118,16 @@ def main():
                 problems.append(f'{route}: hreflang {lang} mismatch {parser.alternates.get(lang)!r} != {expected!r}')
 
     config=json.loads((LIVE/'vercel.json').read_text(encoding='utf-8'))
-    expected_redirects=[{
-        'source':'/:path*',
-        'has':[{'type':'host','value':'ai-skill-lab.vercel.app'}],
-        'destination':PUBLIC_ORIGIN+'/:path*',
-        'permanent':True,
-    }]
+    expected_redirects=[
+        {'source':'/diagnostic','destination':'/start?program=diagnostic#application-form','permanent':False},
+        {'source':'/en/diagnostic','destination':'/en/start?program=diagnostic#application-form','permanent':False},
+        {
+            'source':'/:path*',
+            'has':[{'type':'host','value':'ai-skill-lab.vercel.app'}],
+            'destination':PUBLIC_ORIGIN+'/:path*',
+            'permanent':True,
+        },
+    ]
     if config.get('redirects') != expected_redirects:
         problems.append(f'legacy public host redirect mismatch: {config.get("redirects")!r}')
 

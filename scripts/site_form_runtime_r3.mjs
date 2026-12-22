@@ -15,7 +15,7 @@ class Element {
   addEventListener(type, fn) { const a = this.handlers.get(type) || []; a.push(fn); this.handlers.set(type, a); }
   async trigger(type) { for (const fn of this.handlers.get(type) || []) await fn({ preventDefault() {} }); }
 }
-function fixture({ locale = 'en', audience = 'adult', response = 'ok', missing = '', fault = false, defer = false } = {}) {
+function fixture({ locale = 'en', audience = 'adult', response = 'ok', missing = '', fault = false, defer = false, search = '' } = {}) {
   const audienceNode = new Element(audience);
   const submit = new Element(); submit.disabled = true;
   const readiness = new Element();
@@ -28,6 +28,9 @@ function fixture({ locale = 'en', audience = 'adult', response = 'ok', missing =
   const form = new Element(); form.dataset = { leadState: 'unready' }; form.attributes = {};
   form.elements = { namedItem: (name) => name === 'audience' ? audienceNode : null };
   const values = { name: 'Synthetic Adult', contact: 'synthetic@example.invalid', goal: 'Offline validation only', locale, program: '', sourcePath: locale === 'en' ? '/en/start' : '/start', website: '' };
+  const languageLink = new Element();
+  const options = { adult: { defaultSelected: true }, business: { defaultSelected: false } };
+  audienceNode.querySelector = (selector) => options[selector.match(/value="(adult|business)"/)?.[1]] ?? null;
   const selectors = new Map([
     ['button[type="submit"]', submit], ['[data-lead-readiness]', readiness],
     ['[data-lead-direct-contact] a', direct], ['[data-lead-message]', message],
@@ -35,7 +38,7 @@ function fixture({ locale = 'en', audience = 'adult', response = 'ok', missing =
     ['input[name="adultConfirmation"]', adult],
   ]);
   form.querySelector = (s) => missing === s ? null : selectors.get(s) || null;
-  form.setAttribute = (k, v) => { form.attributes[k] = v; if (k === 'data-lead-state') form.dataset.leadState = v; };
+  form.setAttribute = (k, v) => { form.attributes[k] = v; if (k === 'data-lead-state') form.dataset.leadState = v; if (k === 'data-lead-bound') form.dataset.leadBound = v; };
   form.checkValidity = () => privacy.checked && (!adult.required || adult.checked) && Boolean(values.name && values.contact && values.goal);
   form.reset = () => { audienceNode.value = 'adult'; adult.checked = false; privacy.checked = false; values.name = ''; values.contact = ''; values.goal = ''; };
   if (fault) audienceNode.addEventListener = () => { throw new Error('synthetic initialization fault'); };
@@ -58,7 +61,14 @@ function fixture({ locale = 'en', audience = 'adult', response = 'ok', missing =
   };
   class CustomEvent { constructor(type, init) { this.type = type; this.detail = init.detail; } }
   const context = vm.createContext({
-    document: { documentElement: { lang: locale }, querySelector: (s) => s === 'form#application-form' ? form : null },
+    document: { documentElement: { lang: locale }, querySelector: (s) => {
+      if (s === 'form#application-form') return form;
+      if (s === "form#application-form[data-lead-bound='true']" && form.dataset.leadBound === 'true') return form;
+      if (s.startsWith('header a.workshopUtility')) return languageLink;
+      return null;
+    } },
+    location: { pathname: values.sourcePath, search },
+    URLSearchParams, addEventListener() {},
     fetch: missing === 'fetch' ? undefined : fetch,
     FormData: missing === 'FormData' ? undefined : FormDataMock,
     CustomEvent, dispatchEvent: (e) => { events.push({ type: e.type, detail: { ...e.detail } }); return true; }, console,
@@ -68,7 +78,7 @@ function fixture({ locale = 'en', audience = 'adult', response = 'ok', missing =
   const load = () => vm.runInContext(source, context, { filename: 'lead-form-runtime.js', timeout: 1000 });
   load(); cases++;
   eq(posts.length, 0, 'never fetch during initialization');
-  return { form, submit, readiness, direct, message, success, audienceNode, adult, adultWrap, privacy, values, posts, events, load, release: () => release(), send: () => form.trigger('submit') };
+  return { languageLink, form, submit, readiness, direct, message, success, audienceNode, adult, adultWrap, privacy, values, posts, events, load, release: () => release(), send: () => form.trigger('submit') };
 }
 for (const locale of ['ru', 'en']) {
   for (const audience of ['adult', 'parent', 'teen']) {
@@ -118,12 +128,17 @@ for (const locale of ['ru', 'en']) {
   const privacy = fixture({ locale }); privacy.privacy.checked = false; await privacy.send();
   eq(privacy.posts.length, 0, 'privacy consent is mandatory');
   const twice = fixture({ locale }); twice.load();
-  eq(twice.form.handlers.get('submit').length, 1, 'second script load adds no listener');
+  eq(twice.form.handlers.get('submit').filter((fn) => fn.name === 'onSubmit').length, 1, 'second script load adds no submission listener');
   await twice.send(); eq(twice.posts.length, 1, 'second script load no duplicate request');
   const busy = fixture({ locale, defer: true }); const pending = busy.send();
   eq(busy.submit.disabled, true, 'pending disables button'); eq(busy.form.attributes['aria-busy'], 'true', 'pending aria-busy');
   await busy.send(); eq(busy.posts.length, 1, 'double submit prevented');
   busy.release(); await pending; eq(busy.posts.length, 1, 'one completed request');
+  const biz = fixture({ locale, search: '?program=diagnostic&audience=business' });
+  eq(biz.audienceNode.value, 'business', 'business intent selects business audience');
+  eq(biz.languageLink.href, (locale === 'ru' ? '/en/start' : '/start') + '?program=diagnostic&audience=business#application-form', 'language link preserves diagnostic and business intent');
+  await biz.send(); eq(biz.posts.length, 1, 'business intent emits one request');
+  eq(JSON.parse(biz.posts[0].init.body).audience, 'business', 'business audience sent in payload');
 }
 console.log(`site_r3_form_runtime_cases=${cases} assertions=${checks} real_network_calls=0`);
 console.log('SITE_R3_FORM_RUNTIME_PASS');

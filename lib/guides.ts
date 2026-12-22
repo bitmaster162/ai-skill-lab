@@ -73,6 +73,9 @@ const FUTURE_GUIDE_STATIC_ASSETS = [
 ] as const;
 
 const RESTORED_GUIDE_RELEASE = "AISL_RESTORED_GUIDES_R1_20261122";
+const R711_AHREFS_SAFETY_RELEASE = "AISL_R711_AHREFS_SAFETY_R1_20261222";
+const R711_EN_ADULT_GUIDE_SOURCE_SHA = "3f81a7039d2ceb0be94db697bb8ca0131dfb1e20a5d28291f9677596a156cab1";
+const R711_EN_ADULT_GUIDE_STATIC_ASSET = ["en/guides/ai-first-tasks-for-adults.html", 21125, "2e09ea2b6336275171636dd4f9c8f710405497530024e106f1780c9957d33d8f"] as const;
 const RESTORED_GUIDE_SOURCE_SHA = new Map<string, Record<GuideLocale, string>>([
   ["ai-pilot-for-small-business", {
     ru: "cf7e4c696d27a21116097938af013200daacb6d886c0eb91da0c1da95b07b111",
@@ -161,6 +164,12 @@ function approvedAdditionalGuideSlugs(): string[] | false {
         payload: "f11a64758e9c5661eea55a24b9a98c6c078e17dcdfca8e335bd04c23776d99e5",
         manifest: "66c02d9bda23b0424330596b6e74a14576be0259d31f4e1b5a5f8ba07cb251d5",
       }],
+      [R711_AHREFS_SAFETY_RELEASE, {
+        count: 118,
+        parent: "66c02d9bda23b0424330596b6e74a14576be0259d31f4e1b5a5f8ba07cb251d5",
+        payload: "986632195c748446468be689a0ebf8a8d615285fe86d6c63439bf052f1de2dda",
+        manifest: "99023d128b8029026a10b8d0114ac2109875f86b640af78858013d373ea75d0a",
+      }],
     ]);
     const seal = typeof header.release_id === "string" ? seals.get(header.release_id) : undefined;
     if (seal) {
@@ -184,15 +193,21 @@ function approvedAdditionalGuideSlugs(): string[] | false {
         indexed.set(rel, { size: asset.size as number, sha256: asset.sha256 });
       }
       if (indexed.size !== seal.count) return false;
-      for (const [assetPath, expectedSize, expectedSHA] of FUTURE_GUIDE_R7_STATIC_ASSETS) {
+      const expectedAdultAssets = header.release_id === R711_AHREFS_SAFETY_RELEASE
+        ? [FUTURE_GUIDE_R7_STATIC_ASSETS[0], R711_EN_ADULT_GUIDE_STATIC_ASSET]
+        : FUTURE_GUIDE_R7_STATIC_ASSETS;
+      for (const [assetPath, expectedSize, expectedSHA] of expectedAdultAssets) {
         const item = indexed.get(assetPath);
         if (!item || item.size !== expectedSize || item.sha256 !== expectedSHA) return false;
       }
       for (const locale of ["ru", "en"] as const) {
         const bytes = fs.readFileSync(path.join(GUIDE_DIR, `${FUTURE_GUIDE_SLUG}.${locale}.md`));
-        if (createHash("sha256").update(bytes).digest("hex") !== FUTURE_GUIDE_SOURCE_SHA[locale]) return false;
+        const expectedSourceSha = header.release_id === R711_AHREFS_SAFETY_RELEASE && locale === "en"
+          ? R711_EN_ADULT_GUIDE_SOURCE_SHA
+          : FUTURE_GUIDE_SOURCE_SHA[locale];
+        if (createHash("sha256").update(bytes).digest("hex") !== expectedSourceSha) return false;
       }
-      if (header.release_id === RESTORED_GUIDE_RELEASE) {
+      if (header.release_id === RESTORED_GUIDE_RELEASE || header.release_id === R711_AHREFS_SAFETY_RELEASE) {
         for (const [slug, digests] of RESTORED_GUIDE_SOURCE_SHA) {
           for (const locale of ["ru", "en"] as const) {
             const assetPath = `${locale === "en" ? "en/" : ""}guides/${slug}.html`;

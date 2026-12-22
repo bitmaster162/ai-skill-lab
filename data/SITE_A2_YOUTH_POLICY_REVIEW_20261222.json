@@ -1,0 +1,52 @@
+{
+  "age_range": "13–18",
+  "controls_confirmed": [
+    "study hours",
+    "quiet hours"
+  ],
+  "historical_review_preserved": "data/SITE_A2_YOUTH_POLICY_REVIEW_20261029.json",
+  "official_sources": [
+    {
+      "http_note": "Verified canonical URL retained verbatim",
+      "url": "https://help.openai.com/en/articles/8313401"
+    },
+    {
+      "http_note": "Original FAQ URL retained verbatim for check_youth_policy_freshness.py; current redirect target noted in title attribute",
+      "redirect_title_note": "https://help.openai.com/en/articles/12315553-managing-parental-controls-in-chatgpt",
+      "url": "https://help.openai.com/en/articles/12315553-parental-controls-on-chatgpt-faq/"
+    }
+  ],
+  "review_date": "2026-12-22",
+  "schema": "ai-skill-lab.youth-policy-review.v1",
+  "supersedes_freshness_date": "2026-10-29",
+  "surfaces": {
+    "app/(en)/en/safety/page.tsx": {
+      "bytes_after": 4096,
+      "bytes_before": 4004,
+      "sha256_after": "54a20436a77be75196d64e96902665be6a5faa179c82c537af8504e1e62ba630",
+      "sha256_before": "d4f9465c9e56d0133c6a118738e25e614b057d2e5f0a45db4cce602f25c159a4",
+      "verified_date": "2026-12-22"
+    },
+    "app/(ru)/safety/page.tsx": {
+      "bytes_after": 6538,
+      "bytes_before": 6447,
+      "sha256_after": "a3d6a18c765003556fd9c7684c1220e0c015bbae7a5ead5db1fe0b3489ea8fe4",
+      "sha256_before": "f937b0361e4131f87c1f3beedbd9b0f98856ea0bc28d4e5e9871e6715cf579d0",
+      "verified_date": "2026-12-22"
+    },
+    "deploy/live/en/safety.html": {
+      "bytes_after": 11788,
+      "bytes_before": 11696,
+      "sha256_after": "5c90cf3f9d16ab5dfe85fa42f6f213eafb3871ac0f06544e84ff8c6fae31e741",
+      "sha256_before": "8ddf95e7ff0faeb65298e67ebcfc8aaa7ca0e233a2fef7de8c752df09b125067",
+      "verified_date": "2026-12-22"
+    },
+    "deploy/live/safety.html": {
+      "bytes_after": 14934,
+      "bytes_before": 14843,
+      "sha256_after": "192d4692717017e3c6a8549165d7c9542327c2254aefb2a60777e02f14690976",
+      "sha256_before": "cd246655865fb50e09791752bfc40c0bf929cd220db0e999cfe097f94f69897c",
+      "verified_date": "2026-12-22"
+    }
+  }
+}

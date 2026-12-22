@@ -5,7 +5,7 @@ alternate: /guides/ai-first-tasks-for-adults
 lang: en
 title: "Where should adults start with AI? First practical tasks"
 seo_title: "Where should adults start with AI? First practical tasks"
-description: "How to start using AI for everyday work, write your first prompt and verify a draft without exposing confidential data."
+description: "How to start using AI for everyday work, write your first prompt and verify a draft without exposing confidential data or relying on unchecked answers."
 reviewed: 2026-10-08
 next_review: 2027-01-08
 related: [/en/personal, /en/curriculum]
