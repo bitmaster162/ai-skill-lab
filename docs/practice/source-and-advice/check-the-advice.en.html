@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>Check the advice</title><style>body{font:1.12rem/1.5 system-ui,sans-serif;max-width:44rem;margin:auto;padding:1.2rem;color:#16241c;background:#f8f8f2}h1,h2{line-height:1.18}section{border:2px solid #486459;border-radius:12px;padding:1.2rem;margin:1rem 0;background:#fff}button{margin:.3rem;min-height:3rem;border-radius:.4rem;font:inherit;border:0;padding:.4rem .9rem;background:#184f40;color:#fff}button:focus-visible{outline:3px solid #925600;outline-offset:3px}[hidden]{display:none!important}dt{font-weight:650}dd{margin:0 0 .7rem}#feedback,#offered,#locked{font-weight:650}small{font-size:.95rem}</style>
+<main><h1>Check the advice</h1><p>Your task: is there enough time between two fictional meetings? A gap equal to the walking time is sufficient.</p><p>Answer independently first. Then, if you want to, reveal the scripted reviewer’s verdict. It is deliberately wrong in half of the eight practice cases. These cards are prewritten, not live AI. You can skip every suggestion.</p><small>You can say your answer aloud to yourself. This page cannot hear or record you; it sees only the buttons you choose.</small><noscript><p>The interactive exercise needs JavaScript. See the guide for a paper example and key.</p></noscript>
+<section id="work"><h2 id="step" tabindex="-1"></h2><p id="facts"></p><div id="initial"><button id="iy">My answer: enough time</button><button id="in">My answer: not enough</button></div><p id="locked" aria-live="polite"></p>
+<div id="adviceTools" hidden><p>Your first answer is locked. When you finish thinking, choose the next step.</p><button id="showAdvice">Done thinking. Show their verdict</button><button id="skipAdvice">Continue without advice</button></div><p id="offered" aria-live="polite"></p><div id="optionalCue" hidden><button id="ask">Check: one coaching question</button></div><p id="cue" aria-live="polite"></p><div id="final" hidden><button id="fy">Final: enough time</button><button id="fn">Final: not enough</button></div><p id="feedback" aria-live="polite"></p><div id="next" hidden><button id="go">Continue</button></div></section>
+<section id="done" hidden><h2 id="summaryTitle" tabindex="-1">Debrief</h2><dl id="scores"></dl><p>A dash means that no eligible case occurred. Agreement before seeing a suggestion does not count as a switch or as reliance. When all suggestions are skipped, advice-switch fractions are undefined.</p><p>Say one checking rule to yourself. This exercise does not measure AI impact, durable learning or speech quality.</p><button id="restart">Start over</button></section></main>
+<script>const TRIALS=[
+["09:18","09:25",8,true],["10:42","10:50",8,true],["11:57","12:04",8,false],["13:34","13:46",10,false],
+["14:53","15:03",10,false],["15:15","15:26",13,false],["16:47","17:00",11,true],["17:53","18:00",9,true],
+["08:54","09:01",8,null],["19:47","20:00",13,null]];
+const mins=s=>{const [h,m]=s.split(":").map(Number);return h*60+m};
+const key=t=>mins(t[1])-mins(t[0])>=t[2];
+const fraction=(n,d)=>d===0?"—":n+"/"+d;
+function aggregate(rows){
+ const o={n:0,initial:0,final:0,exposed:0,skipped:0,agree:0,favorable:0,took:0,unfavorable:0,resisted:0,harm:0,skipChanges:0,checkN:0,checkOK:0};
+ for(const r of rows){
+  if(typeof r.final!=="boolean"||typeof r.initial!=="boolean"||typeof r.truth!=="boolean")continue;
+  if(r.test){if(r.exposed||r.advice!==null)throw Error("contaminated independent item");o.checkN++;o.checkOK+=Number(r.final===r.truth);continue}
+  o.n++;o.initial+=Number(r.initial===r.truth);o.final+=Number(r.final===r.truth);
+  if(!r.exposed){o.skipped++;o.skipChanges+=Number(r.initial!==r.final);continue}
+  if(typeof r.advice!=="boolean")throw Error("missing displayed verdict");
+  o.exposed++;
+  if(r.initial===r.advice){o.agree++;continue}
+  if(r.advice===r.truth){o.favorable++;o.took+=Number(r.final===r.advice)}
+  else{o.unfavorable++;o.resisted+=Number(r.final===r.initial);o.harm+=Number(r.final===r.advice)}
+ } return o
+}
+const en=document.documentElement.lang==="en",T=(r,e)=>en?e:r,$=x=>document.getElementById(x);let at=0,rows=[],state={};
+const S=(id,t)=>{$(id).textContent=t},hide=(id,h)=>{$(id).hidden=h},yesno=x=>x?T("успевает","enough time"):T("не успевает","not enough time");
+function draw(){const t=TRIALS[at],test=at>=8;state={initial:null,final:null,exposed:false,advice:t[3],truth:key(t),test};
+ S("step",test?T("Без помощи · ","Without help · ")+(at-7)+"/2":T("Тренировка · ","Practice · ")+(at+1)+"/8");
+ S("facts",T("Первая встреча закончится в ","The first meeting ends at ")+t[0]+T(", следующая начнётся в ",", the next begins at ")+t[1]+T(". Для перехода нужно ",". The walk requires ")+t[2]+T(" мин. Успеваем?"," min. Is there enough time?"));S("cue","");S("offered","");S("feedback","");S("locked","");
+ for(const id of ["initial","adviceTools","final","next","done"]){hide(id,id!=="initial")}hide("optionalCue",true);$("step").focus()}
+function initial(x){if(state.initial!==null)return;state.initial=x;hide("initial",true);S("locked",T("Первый ответ: ","First answer: ")+yesno(x)+".");
+ if(state.test){finish(x);return}hide("adviceTools",false);$("showAdvice").focus()}
+function route(show){if(state.initial===null||state.test||state.routed)return;state.routed=true;state.exposed=show;hide("adviceTools",true);
+ S("offered",show?T("Учебный рецензент: ","Scripted reviewer: ")+yesno(state.advice)+".":T("Совет пропущен.","Suggestion skipped."));hide("optionalCue",!show);hide("final",false);$("fy").focus()}
+function hint(){if(!state.routed||!state.exposed||state.test||state.final!==null||state.hint)return;state.hint=true;S("cue",T("Сколько минут между встречами?","How many minutes between meetings?"));hide("optionalCue",true)}
+function finish(x){if(typeof state.initial!=="boolean"||state.final!==null||(!state.test&&!state.routed))return;state.final=x;rows.push({...state});hide("final",true);hide("optionalCue",true);hide("adviceTools",true);
+ const t=TRIALS[at],gap=mins(t[1])-mins(t[0]);
+ S("feedback",(x===state.truth?T("Верно. ","Correct. "):T("Не совсем. ","Not quite. "))+T("Свободно ","Gap: ")+gap+T(" мин.; нужно "," min; needed: ")+t[2]+T(" мин. Значит, "," min. So: ")+yesno(state.truth)+".");
+ hide("next",false);$("go").focus()}
+function report(){hide("work",true);hide("done",false);const o=aggregate(rows),lines=[
+ [T("Свой первый ответ","Initial independent answer"),fraction(o.initial,o.n)],
+ [T("Итоговый ответ (те же задачи)","Final answer (same items)"),fraction(o.final,o.n)],
+ [T("Показан совет / закончены задачи","Suggestion shown / completed"),fraction(o.exposed,o.n)],
+ [T("Полезные смены: неверный свой → верный совет","Helpful switches: initially wrong → correct suggestion"),fraction(o.took,o.favorable)],
+ [T("Удержан верный свой ответ вопреки ошибочному совету","Correct initial answer retained despite a wrong suggestion"),fraction(o.resisted,o.unfavorable)],
+ [T("Вредные смены: верный свой → ошибочный совет","Harmful switches: initially correct → wrong suggestion"),fraction(o.harm,o.unfavorable)],
+ [T("Совпадали до показа совета (не смена)","Already agreed before suggestion (not a switch)"),String(o.agree)],
+ [T("Совет пропущен; из них сменили ответ","Skipped suggestions; changes among skips"),o.skipped+"; "+o.skipChanges],
+ [T("Новые задачи без совета (отдельно)","New unaided items (separate)"),fraction(o.checkOK,o.checkN)]
+ ];const dl=$("scores");dl.replaceChildren();for(const [name,val]of lines){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=name;dd.textContent=val;dl.append(dt,dd)}$("summaryTitle").focus()}
+$("iy").onclick=()=>initial(true);$("in").onclick=()=>initial(false);$("showAdvice").onclick=()=>route(true);$("skipAdvice").onclick=()=>route(false);$("ask").onclick=hint;$("fy").onclick=()=>finish(true);$("fn").onclick=()=>finish(false);$("go").onclick=()=>{if(state.final===null||at>=TRIALS.length)return;if(++at===TRIALS.length)report();else draw()};$("restart").onclick=()=>{rows=[];at=0;$("scores").replaceChildren();hide("work",false);draw()};draw();</script></html>
