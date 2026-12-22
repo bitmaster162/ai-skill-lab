@@ -83,9 +83,10 @@ for route in sorted(release.NEW_ROUTES):
     assert page.alternates["x-default"] == release.ORIGIN + ru_route
     assert translated in page.links
     assert ("/en/phuket" if lang == "en" else "/phuket") in page.links
-    assert "https://www.dot.go.th" in page.links
-    assert "https://spa-services.hss.moph.go.th/permit/spa/establishment" in page.links
-    assert "https://bitevo.work/phuket-ai-workflow" in page.links
+    parsed_links = {(urlsplit(u).scheme, urlsplit(u).netloc, urlsplit(u).path) for u in page.links}
+    assert ("https", "www.dot.go.th", "") in parsed_links
+    assert ("https", "spa-services.hss.moph.go.th", "/permit/spa/establishment") in parsed_links
+    assert ("https", "bitevo.work", "/phuket-ai-workflow") in parsed_links
 
 # Verify live SEO_AHREFS_ONLY_20261216_R1 parity
 assert (release.LIVE / "lead-form-runtime.js").read_bytes() == (release.ROOT / "public/lead-form-runtime.js").read_bytes()
