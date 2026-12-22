@@ -1,0 +1,79 @@
+{
+  "canonical_url": "https://aiskillab.work/phuket-service-legality-check",
+  "date_modified": "2026-11-29",
+  "files": {
+    "build_r711.py": {
+      "bytes": 38742,
+      "sha256": "8f73f6dd40f56546a596062d57ae053886ad24aee5272fa536ecff704ba2b801"
+    },
+    "page.tsx": {
+      "bytes": 16129,
+      "sha256": "cb1d3002d191262c09aaa7b3e589830aeeae4f0aaf09900ad17a0fc3537d98a2"
+    },
+    "phuket-service-legality-check.html": {
+      "bytes": 20971,
+      "sha256": "24d47251e338cb338d576dc88417f5d868d3b3ba2d69561d0aa5399822abfea8"
+    },
+    "verify_r711.py": {
+      "bytes": 7605,
+      "sha256": "502bd03088d812902844fd414e293fd9a29389a6f72c81010bb7001d69cc5dce"
+    }
+  },
+  "h1": "Как проверить легальность сервиса на Пхукете",
+  "jsonld_csp_script_hashes": [
+    "'sha256-OoY3621f+69MdKLViBQN4PigB5zflMKDEl2Vv1SZMAk='",
+    "'sha256-mrQYQmqWV/ePw1Bkr1pmv/mEc/Had3TsROq2CN4EdQc='",
+    "'sha256-pJGQTPj78KWFy+PFgRl3tlb2ZrvJkjMMHvGihIjahXw='"
+  ],
+  "lang": "ru",
+  "live_vs_main_116_summary": {
+    "guide_238_pairs_preserved": [
+      "/guides/ai-start-for-adults",
+      "/en/guides/ai-start-for-adults",
+      "/guides/ai-safety-for-kids",
+      "/en/guides/ai-safety-for-kids",
+      "/guides/ai-pilot-for-small-business",
+      "/en/guides/ai-pilot-for-small-business",
+      "/guides/ai-first-tasks-for-adults",
+      "/en/guides/ai-first-tasks-for-adults"
+    ],
+    "http_served_diffs": [
+      "en/guides/ai-first-tasks-for-adults.html",
+      "en/guides/ai-pilot-for-small-business.html",
+      "guides/ai-pilot-for-small-business.html",
+      "lead-form-runtime.js"
+    ],
+    "live_release_id": "SEO_AHREFS_ONLY_20261216_R1",
+    "live_release_manifest_sha256": "6b43efaa083ea233ba52405a794c6445372b642fcc21b76f0b99d177c104f597",
+    "manifest_diff_count": 5,
+    "non_http_config_diff": [
+      "vercel.json"
+    ],
+    "origin_main_head": "b76fbcf4c42104a57c80d6a6a59df9d936b039a",
+    "origin_main_release_id": "AISL_RESTORED_GUIDES_R1_20261122",
+    "paths_matched": "116/116"
+  },
+  "meta_description": "Как проверить юрлицо, лицензию и получателя оплаты на Пхукете до депозита: официальные реестры Таиланда (DBD, DOT, MOPH) и шаблон сверки с ИИ.",
+  "meta_description_len": 142,
+  "open_promotion_gates": [
+    "HOLD D02: reconcile live SEO_AHREFS_ONLY_20261216_R1 (incl. vercel.json) before promoting into deploy/live/",
+    "Owner decision: RU-only route exemption vs EN counterpart for next-renderer-language-parity.yml and guide_route_admission.py",
+    "Owner explicit approval required before merge or vercel --prod deploy"
+  ],
+  "route": "/phuket-service-legality-check",
+  "schema": "ai-skill-lab.release-candidate.r711.v1",
+  "seo_title": "Как проверить легальность сервиса на Пхукете | AI Skill Lab",
+  "seo_title_len": 59,
+  "sitemap_entry": "<url><loc>https://aiskillab.work/phuket-service-legality-check</loc><lastmod>2026-11-29</lastmod></url>",
+  "sources_checked_date": "2026-12-03",
+  "status": "RELEASE_HOLD_DRAFT_CANDIDATE_NOT_ADMITTED",
+  "tags": [
+    "Пхукет",
+    "Проверка контрагентов",
+    "Реестры Таиланда",
+    "Практический ИИ",
+    "AI Skill Lab"
+  ],
+  "target_deploy_path": "deploy/live/phuket-service-legality-check.html",
+  "target_next_path": "app/(ru)/phuket-service-legality-check/page.tsx"
+}
