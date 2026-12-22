@@ -11,6 +11,12 @@ import xml.etree.ElementTree as ET
 
 import restored_guides_release as release
 from diagnostic_intent_release import historical_workspace
+import r711_ahrefs_safety_release as r711_child
+
+if r711_child.active():
+    with historical_workspace(r711_child.PARENT_COMMIT, ["deploy/live", "scripts", "components", "lib", "app", "public", "guides", "data", "docs", "README.md"]) as parent:
+        subprocess.run([sys.executable, "-B", "scripts/test_restored_guides_release.py"], cwd=parent, check=True)
+    raise SystemExit(0)
 
 
 class Page(HTMLParser):

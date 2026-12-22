@@ -96,6 +96,8 @@ jobs:
         run: python -B scripts/test_guide_donor_release.py
       - name: Verify the four restored guides and archived release fixtures
         run: python -B scripts/test_restored_guides_release.py
+      - name: Verify the atomic R711, Ahrefs parity and safety freshness successor
+        run: python -B scripts/test_r711_ahrefs_safety_release.py
       - name: Install the offline browser fixture driver
         run: pip install --disable-pip-version-check playwright==1.55.0
       - name: Follow diagnostic CTAs and verify mocked form intent in Chrome

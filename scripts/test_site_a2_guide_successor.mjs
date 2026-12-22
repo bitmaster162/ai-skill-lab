@@ -31,6 +31,10 @@ const liveManifest = readFileSync(path.join(repo, "deploy/live/_release.json"));
 const originalManifest = execFileSync("git", ["show",
   "b40470c884715ec580edd0beefb175d50ea0e660:deploy/live/_release.json"], { cwd: repo });
 const originalAdmission = readFileSync(path.join(repo, "data/SITE_A1_A2_R2_METADATA_SUCCESSOR_ADMISSION_V2_20261026.json"));
+const frozenEnAdultGuide = execFileSync("git", ["show",
+  "b40470c884715ec580edd0beefb175d50ea0e660:guides/aiskillab/ai-first-tasks-for-adults.en.md"], { cwd: repo });
+const frozenEnAdultGuidePath = path.join(repo, "guides/aiskillab/ai-first-tasks-for-adults.en.md");
+const frozenOverrides = new Map([[frozenEnAdultGuidePath, frozenEnAdultGuide]]);
 const digest = bytes => createHash("sha256").update(bytes).digest("hex");
 assert.equal(digest(originalManifest), "79ecdcd892a308ef3ae93b6f551a4c01e59e9a584eee39764daba5498df11889");
 assert.equal(digest(originalAdmission), "fb4a04354f1a99a2d2d0cc7b5364403b2b520406660cdeb9d4ce3eaf865c7034");
@@ -65,7 +69,7 @@ function guideRoutes(manifestBytes, admissionBytes, overrides = new Map()) {
 }
 
 test("exact new successor yields both RU and EN guide routes", () => {
-  assert.deepEqual(guideRoutes(originalManifest, originalAdmission), { ru: true, en: true });
+  assert.deepEqual(guideRoutes(originalManifest, originalAdmission, frozenOverrides), { ru: true, en: true });
 });
 test("tampered manifest denies both guide routes", () => {
   const altered = Buffer.from(originalManifest);
@@ -93,15 +97,15 @@ for (const [label, revision, manifestSha] of [
     const atRevision = rel => execFileSync("git", ["show", revision + ":" + rel], {cwd:repo});
     const prior = atRevision("deploy/live/_release.json");
     assert.equal(digest(prior), manifestSha);
-    const files = new Map();
+    const files = new Map([[frozenEnAdultGuidePath, frozenEnAdultGuide]]);
     for (const row of JSON.parse(prior).files) {
       const rel = "deploy/live/" + row.path;
       const file = path.join(repo, rel);
       if (digest(readFileSync(file)) !== row.sha256) files.set(file, atRevision(rel));
     }
     assert.deepEqual(guideRoutes(prior, originalAdmission, files), {ru:true, en:true});
-    assert.ok(files.size > 0, "the live release must differ from this frozen parent");
-    assert.deepEqual(guideRoutes(prior, originalAdmission), {ru:false, en:false});
+    assert.ok(files.size > 1, "the live release must differ from this frozen parent");
+    assert.deepEqual(guideRoutes(prior, originalAdmission, frozenOverrides), {ru:false, en:false});
   });
 }
 test("the sealed live successor admits both existing guide locales", () => {

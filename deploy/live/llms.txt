@@ -19,6 +19,7 @@ Do not infer guarantees or commercial terms from this index.
 - [RU](https://aiskillab.work/parents) [EN](https://aiskillab.work/en/parents)
 - [RU](https://aiskillab.work/family) [EN](https://aiskillab.work/en/family)
 - [RU](https://aiskillab.work/phuket) [EN](https://aiskillab.work/en/phuket)
+- [RU](https://aiskillab.work/phuket-service-legality-check) [EN](https://aiskillab.work/en/phuket-service-legality-check)
 
 ## Interactive tools
 - [RU](https://aiskillab.work/matcher) [EN](https://aiskillab.work/en/matcher)

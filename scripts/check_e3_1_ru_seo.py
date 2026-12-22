@@ -144,8 +144,8 @@ def main() -> int:
         successor_e3.authorize()
     if post_active:
         post_r31.check_release()  # Full candidate proof before any historical comparison.
-    from guide_route_admission import restored_guide_routes
-    restored_ru = {route for route in restored_guide_routes() if not route.startswith("/en/")}
+    from guide_route_admission import restored_guide_routes, r711_routes
+    restored_ru = {route for route in (restored_guide_routes() | r711_routes()) if not route.startswith("/en/")}
     for path in sorted(LIVE.rglob("*.html")):
         if u1.universe_page(path): continue
         route = route_for(path)

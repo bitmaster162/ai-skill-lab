@@ -48,7 +48,7 @@ def source_sha(root, path):
 def admit(root):
     import site_a1_a2_r2_successor as successor
     from seo_method_static_release_profile_r1 import active as method_active, verify as method_verify, NEW_MANIFEST_SHA
-    from adult_analytics_lineage import current_release, has_diagnostic_forms, has_route_dates, restored_guides
+    from adult_analytics_lineage import current_release, has_diagnostic_forms, has_route_dates, restored_guides, r711_ahrefs_safety
     adult = current_release()
     if adult.active():
         rows = {r["path"]: r["sha256"] for r in adult.verify()["files"]}
@@ -59,7 +59,9 @@ def admit(root):
         if has_diagnostic_forms():
             shell = "components/workshop/WorkshopShell.tsx"
             result[shell] = adult.source_sha(shell)
-        if restored_guides.active():
+        if r711_ahrefs_safety.active():
+            result["README.md"] = r711_ahrefs_safety.source_sha("README.md")
+        elif restored_guides.active():
             result["README.md"] = restored_guides.source_sha("README.md")
         if has_route_dates():
             result["app/sitemap.ts"] = adult.source_sha("app/sitemap.ts")
@@ -183,7 +185,15 @@ def d5_safety_source(root, rel):
     successor.verify()
     review=json.loads((root/"data/SITE_A2_YOUTH_POLICY_REVIEW_20261029.json").read_bytes())
     expected=review["surfaces"][actual[rel]]["sha256_after"]
-    from adult_analytics_lineage import certificate_donors, has_certificate_links
+    from adult_analytics_lineage import certificate_donors, has_certificate_links, r711_ahrefs_safety
+    if r711_ahrefs_safety.active() and root.resolve() == r711_ahrefs_safety.ROOT:
+        parent = r711_ahrefs_safety.original(actual[rel])
+        if sha(parent) != sha(certificate_donors.amended(actual[rel])):
+            raise ValueError("SITE_A2_D5_DENY parent safety source")
+        expected = r711_ahrefs_safety.source_sha(actual[rel])
+        if review.get("review_date")!="2026-10-29" or source_sha(root,actual[rel])!=expected:
+            raise ValueError("SITE_A2_D5_DENY source evidence")
+        return expected
     if has_certificate_links() and root.resolve() == certificate_donors.ROOT:
         # The policy itself retains its reviewed parent bytes and review date.
         parent = certificate_donors.original(actual[rel])

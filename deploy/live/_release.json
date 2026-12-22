@@ -1,5 +1,5 @@
 {
-  "file_count": 116,
+  "file_count": 118,
   "files": [
     {
       "path": "404.html",
@@ -118,13 +118,13 @@
     },
     {
       "path": "en/guides/ai-first-tasks-for-adults.html",
-      "sha256": "5831839b802f7755adaf8d17420e0b6cbc8ee5445713924b92dfa29c1325a20b",
-      "size": 20997
+      "sha256": "2e09ea2b6336275171636dd4f9c8f710405497530024e106f1780c9957d33d8f",
+      "size": 21125
     },
     {
       "path": "en/guides/ai-pilot-for-small-business.html",
-      "sha256": "eee69b48d498df6a3ba6477a4d225d6923a2de804708417b6f0c54d02c5bea22",
-      "size": 22542
+      "sha256": "80cd1abc1376fea4d43bf67a894997cf646839ee994fc000829654d249165a9f",
+      "size": 22630
     },
     {
       "path": "en/guides/ai-safety-for-kids.html",
@@ -162,6 +162,11 @@
       "size": 15536
     },
     {
+      "path": "en/phuket-service-legality-check.html",
+      "sha256": "9a369c2b3629735e58d9e507bddf4cc3cb77f777a516d7a8b46457d439745ec6",
+      "size": 16405
+    },
+    {
       "path": "en/phuket-universe.html",
       "sha256": "74f02c92d9595673c289b6dc714a32c8fa099f565fa7272194967fd6befdb9ba",
       "size": 24859
@@ -193,8 +198,8 @@
     },
     {
       "path": "en/safety.html",
-      "sha256": "8ddf95e7ff0faeb65298e67ebcfc8aaa7ca0e233a2fef7de8c752df09b125067",
-      "size": 11696
+      "sha256": "5c90cf3f9d16ab5dfe85fa42f6f213eafb3871ac0f06544e84ff8c6fae31e741",
+      "size": 11788
     },
     {
       "path": "en/start.html",
@@ -273,8 +278,8 @@
     },
     {
       "path": "guides/ai-pilot-for-small-business.html",
-      "sha256": "ec63bec22f1ce238525f10946b4df83b86db9325ace40b2c5579fca0332e5d99",
-      "size": 32954
+      "sha256": "d359b4b65e38ce82604e31c2302dbd519ed856aa452b63876b681f5496c5354a",
+      "size": 33042
     },
     {
       "path": "guides/ai-safety-for-kids.html",
@@ -313,13 +318,13 @@
     },
     {
       "path": "lead-form-runtime.js",
-      "sha256": "cb0582dcccfb813112b06c70f9ab2638586af346383f2f9c919e4bea94b1cc17",
-      "size": 4743
+      "sha256": "03d8f49bd3015ebe6dbb5a55ce64165775fddb0b37b6e679e1eece0ba31660d6",
+      "size": 6972
     },
     {
       "path": "llms.txt",
-      "sha256": "5b084e3ca99aaee6e2090eb6e1ddf27868a0444aea6c4ed8cc47e00e27cbbc0c",
-      "size": 3525
+      "sha256": "30e6fab1cc4a2dd51eab2b1d0dc1ad8b0984f42cc8b937156c56f7e61070761d",
+      "size": 3648
     },
     {
       "path": "logo.png",
@@ -467,6 +472,11 @@
       "size": 3342
     },
     {
+      "path": "phuket-service-legality-check.html",
+      "sha256": "6d440600439cba3881ef037a601dda8ed03d5061c08a7cf10e5c82609a4f0d78",
+      "size": 21414
+    },
+    {
       "path": "phuket-universe-events.js",
       "sha256": "e29a7b8dab7963c1c0dff2d76682e72cb99a9f752461fa2c60c63df02ba54dd5",
       "size": 1964
@@ -533,8 +543,8 @@
     },
     {
       "path": "safety.html",
-      "sha256": "cd246655865fb50e09791752bfc40c0bf929cd220db0e999cfe097f94f69897c",
-      "size": 14843
+      "sha256": "192d4692717017e3c6a8549165d7c9542327c2254aefb2a60777e02f14690976",
+      "size": 14934
     },
     {
       "path": "site.webmanifest",
@@ -543,8 +553,8 @@
     },
     {
       "path": "sitemap.xml",
-      "sha256": "232305ab57fec5a42fddfcbb02a85c738a7ddef513bfc42b79a7e0d7f36fffbe",
-      "size": 5325
+      "sha256": "cbf33d8ec1c3f1797e903fdfcb6df7be4a0810aefe40dca3b106b236268fb67b",
+      "size": 5534
     },
     {
       "path": "start-brief.js",
@@ -573,8 +583,8 @@
     },
     {
       "path": "vercel.json",
-      "sha256": "691fa69c52d689ece2ded370065690a72d37ceea648a2952b0fd13db4865773f",
-      "size": 12728
+      "sha256": "8a00cc15cfc92b8cf4c4b6c8298505b54fef77b843460ee491f35fd4497da631",
+      "size": 13276
     },
     {
       "path": "workshop.css",
@@ -582,9 +592,9 @@
       "size": 41174
     }
   ],
-  "parent_manifest_sha256": "ba386c11a929a0a668e5d7d0be72dd272e93fcf924e11d7cd505c2354c9e4c5a",
-  "patch_id": "AISL_RESTORED_GUIDES_R1_20261122",
-  "payload_sha256": "f11a64758e9c5661eea55a24b9a98c6c078e17dcdfca8e335bd04c23776d99e5",
-  "release_id": "AISL_RESTORED_GUIDES_R1_20261122",
+  "parent_manifest_sha256": "66c02d9bda23b0424330596b6e74a14576be0259d31f4e1b5a5f8ba07cb251d5",
+  "patch_id": "AISL_R711_AHREFS_SAFETY_R1_20261222",
+  "payload_sha256": "986632195c748446468be689a0ebf8a8d615285fe86d6c63439bf052f1de2dda",
+  "release_id": "AISL_R711_AHREFS_SAFETY_R1_20261222",
   "schema": "ai-skill-lab.static-release.v1"
 }
