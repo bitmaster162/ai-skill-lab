@@ -43,6 +43,14 @@ Practical Sidenote — 3-Minute Self-Audit Before You Start:
 
 If you answered “no” to two questions, choose one missing step and try it on a real task. [Individual training](/en/personal) can help you practise finding sources, checking outputs and handling data.
 
+## How to continue a task in another chat
+
+Before moving to another chat, write four lines: objective, fixed constraints, last verified result and open question. Use only fictional or de-identified data and necessary excerpts, rather than the entire conversation.
+
+For example: a three-item plan is needed; no new dates may be added; the first two items were checked; the third needs clarification. Ask the AI to restate the constraints and open question first, then compare the reply with your own card. Correct anything it missed before continuing.
+
+Record two results separately: whether the constraints were preserved and whether the third item stayed open. This checks context handoff, not independent skill mastery. Do not treat a summary as proof of completed work.
+
 ## Check one skill tomorrow
 
 Use fictional notes about a small meeting: a known time, one task and one unknown fact. Write an AI request yourself that contains four items:

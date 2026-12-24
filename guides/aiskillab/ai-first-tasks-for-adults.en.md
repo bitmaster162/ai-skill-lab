@@ -40,6 +40,12 @@ In AI Skill Lab's adult programme, this approach means working from a task towar
 
 Start with **one** option. Check outside information, especially recent information, against the primary source: a coherent explanation does not prove that every fact is correct. AI Skill Lab's learning path explicitly includes sources, checks for errors, edge cases and uncertainty. [S02](/en/curriculum)
 
+### Check an unusual case
+
+**Practice example; all figures are fictional.** First ask the AI to compare two tasks involving the same ten pages: option A takes 30 minutes, option B takes 40 minutes. All else being equal, A is faster.
+
+Then change only the data for B: 20 minutes, but the number of pages is missing. Ask the AI to identify the missing quantity instead of picking the faster option for the same amount of work. Check both answers yourself. One successful check does not prove the assistant handles every exception correctly.
+
 ## One prompt with a clear structure
 
 OpenAI recommends clearly specifying the task, context and desired format, and refining your prompt through conversation when necessary. You do not need a 'secret' set of commands: specific requirements are more useful than a vague request. [S03](https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt) [S04](https://openai.com/academy/getting-started/)
