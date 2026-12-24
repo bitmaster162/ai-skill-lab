@@ -92,6 +92,10 @@ As adult users move beyond basic chat windows to AI browsers, email plugins, and
 
 In [one-to-one sessions](/en/personal), choose a real task and save a baseline example. Repeat the task with your new workflow, then compare time spent and errors against the baseline. The [curriculum](/en/curriculum) and [method](/en/method) describe how to structure the work.
 
+**Practice: compare the same examples, not just the final score.** Before comparing an old and a new workflow, choose the same examples and acceptance conditions. Imagine eight fictional checks: three pass both ways, three fail both ways, one fails the old way but passes the new way, and one passes the old way but fails the new way. Both workflows pass 4/8. The new way fixes one of the four old failures (25%) but introduces an error in one of the four old successes (25%). Inspect both changed cases before choosing what to do next.
+
+These two percentages have different denominators: old failures and old successes. If either group is empty, its percentage is not applicable, not zero. A missing paired result is unknown; report how many pairs were actually checked. Do not switch the example set or acceptance conditions halfway through the comparison. Measure time separately for comparable, acceptable outputs; this invented exercise proves no real performance or learning gain.
+
 | Practical Learning Track | Typical Starting Point ("Before") | What We Build Together 1:1 | Example project to agree before starting |
 | --- | --- | --- | --- |
 | 1. Communications | Manual follow-up emails. | Draft a reply from meeting notes. | Tested templates and a review checklist. |
