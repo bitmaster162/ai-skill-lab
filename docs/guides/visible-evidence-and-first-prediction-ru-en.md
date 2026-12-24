@@ -64,7 +64,14 @@ This practice complements [Independent review literacy](independent-review-liter
 
 Новый вымышленный макет: «Зал А; воскресенье; начало 14:00; принести [обрезано]».
 
-Снова запишите видимое и неизвестное. Ожидается 3/3 прочитанных факта (место, день, время) и 1/1 обоснованное неизвестное (предмет), без догадок и отказов от читаемого. Сравните подход, а не только уверенность. Это самопроверка, не доказательство улучшения способности к зрению, памяти или обучению.
+Какие поля можно подтвердить и какие неизвестны? Сначала самостоятельно запишите ответ с основаниями; не смотрите ключ и не используйте подсказку. Если ключ уже видели, пометьте попытку как ознакомительную, а не независимую.
+
+<details>
+<summary>Ключ только после самостоятельной попытки</summary>
+
+Ожидается 3/3 прочитанных факта (место, день, время) и 1/1 обоснованное неизвестное (предмет), без догадок и отказов от читаемого. Сравните подход, а не только уверенность. Одна самостоятельная попытка — самопроверка, не доказательство устойчивого улучшения зрения, памяти или обучения.
+
+</details>
 
 ## English
 
@@ -128,7 +135,14 @@ A lucky guess before checking is not established knowledge. UNKNOWN with a speci
 
 Use a new fictional notice: “Hall A; Sunday; starts 14:00; bring [cropped].”
 
-Record visible and unknown facts again. Expected: 3/3 readable facts (place, day, time) and 1/1 justified unknown (item), no unsupported guesses or refusals of readable facts. Compare your method, not only your confidence. This is self-assessment, not evidence of improved vision, memory, or learning.
+Which fields are supported and which are unknown? First record your answer and reasons independently; do not look at the key or use hints. If you have already seen the key, label the attempt familiarisation rather than independent.
+
+<details>
+<summary>Key only after your independent attempt</summary>
+
+Expected: 3/3 readable facts (place, day, time) and 1/1 justified unknown (item), no unsupported guesses or refusals of readable facts. Compare your method, not only your confidence. One independent attempt is self-assessment, not proof of lasting gains in vision, memory, or learning.
+
+</details>
 
 ## Границы / Limits
 
