@@ -24,11 +24,11 @@
 <details>
 <summary>Сверка после самостоятельной попытки</summary>
 
-Оба набора стоят 20 условных единиц за карточку. По этому критерию они равны. Качество неизвестно, поскольку нет сведений о предмете и результате проверки. Сначала сохраните свой исходный ответ, затем отметьте, исправился ли он и использовали ли вы подсказку.
+Оба набора стоят 20 условных единиц за карточку. По цене одной карточки они равны. Качество неизвестно, поскольку нет сведений о предмете и результате проверки. Сначала сохраните свой исходный ответ, затем отметьте, исправился ли он и использовали ли вы подсказку.
 
 </details>
 
-Если есть только заявление «проверено», запишите «неизвестно, что и кем проверено»; это не ошибка, а честная граница знания. Если факты противоречат друг другу, не сглаживайте противоречие.
+Если есть только заявление «проверено», запишите «неизвестно, что и кем проверено»; это не ошибка: сведений недостаточно для вывода. Если факты противоречат друг другу, не сглаживайте противоречие.
 
 **Ещё одна проверка: правильный итог с неверными шагами.** Было 8 вымышленных карточек, добавили 5, затем убрали 5. В черновике написано: `8 + 5 = 12`; `12 − 5 = 8`. Проверьте отдельно итог и каждое показанное равенство, не глядя на сверку.
 
@@ -39,9 +39,9 @@
 
 </details>
 
-### 4. Проверьте перенос на следующий день
+### 4. Проверьте себя на следующий день без ИИ
 
-Решите новую похожую задачу с другими числами и условиями без помощи ИИ. Снова запишите ответ, обоснование и уверенность. Сравнивайте не только скорость, но и точность фактов, наличие обоснования и способность признать отсутствие данных. Отдельно записывайте, пользовались ли вы подсказкой.
+Решите новую похожую вымышленную задачу без помощи ИИ. Набор A содержит 8 карточек за 96 условных единиц, набор B — 5 за 65. Какой набор дешевле за одну карточку? У B написано «качество проверено», но не указано, что проверяли и каков результат. Доказывает ли это лучшее качество? Снова запишите ответ, обоснование и уверенность. Сравнивайте не только скорость, но и точность фактов, наличие обоснования и способность признать отсутствие данных. Отдельно записывайте, пользовались ли вы подсказкой.
 
 Пример формы:
 
@@ -77,7 +77,7 @@ Ask AI: “Compare the options on the same criteria. Separate the observed fact,
 <details>
 <summary>Check after your independent attempt</summary>
 
-Both kits cost 20 imaginary units per card. They tie on that criterion. Quality is unknown because nothing establishes what was checked or the result. Preserve your initial answer first; then note any correction and whether you used a hint.
+Both kits cost 20 imaginary units per card. They cost the same per card. Quality is unknown because nothing establishes what was checked or the result. Preserve your initial answer first; then note any correction and whether you used a hint.
 
 </details>
 
@@ -92,9 +92,9 @@ The final result of 8 is correct, but both displayed equalities are wrong: `8 + 
 
 </details>
 
-### 4. Test transfer the next day
+### 4. Try again the next day without AI
 
-Solve a new, similar task with different numbers and conditions without AI. Record the answer, reason and confidence again. Compare not just speed but factual accuracy, the quality of your reason, and your ability to acknowledge missing data. Record any assistance separately.
+Solve a new, similar fictional task without AI. Kit A has 8 cards for 96 imaginary units, and kit B has 5 for 65. Which kit costs less per card? B says “quality checked” but does not explain what was checked or the result. Does that establish better quality? Record the answer, reason and confidence again. Compare not just speed but factual accuracy, the quality of your reason, and your ability to acknowledge missing data. Record any assistance separately.
 
 Example log:
 
