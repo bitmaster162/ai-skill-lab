@@ -56,6 +56,8 @@ This practice complements [Independent review literacy](independent-review-liter
 
 </details>
 
+**Дополнительная арифметическая проверка вероятностей.** До раскрытия можно отдельно записать вероятность одного двоичного события: «В папке А есть все три требуемых материала». Пусть два вымышленных прогноза заранее дали 0,7 и 0,9 (70% и 90%). После проверки обозначьте подтверждённое «да» как 1, «нет» как 0. Квадрат ошибки — (p − исход)². При «да» ошибки составят 0,09 и 0,01; при «нет» — 0,49 и 0,81. Меньше — лучше для конкретного исхода; более уверенный прогноз дороже ошибается. Для набора заранее заданных разных случаев, одинакового для двух способов прогноза, можно усреднить такую квадратичную ошибку (двоичный вариант оценки Брайера). Один случай не доказывает калибровку вероятностей. Если прогноз или проверенный исход отсутствует, отметьте UNKNOWN, а не подставляйте 0 или 0,5; сравнивайте только точно сопоставимые пары и укажите пропуски. Здесь оцениваются вымышленные прогнозы, не люди или реальные модели.
+
 ### 3. Завтра проверьте перенос без подсказки
 
 Новый вымышленный макет: «Зал А; воскресенье; начало 14:00; принести [обрезано]».
@@ -115,6 +117,8 @@ In this fictional outcome all three required materials in A open and match the r
 A lucky guess before checking is not established knowledge. UNKNOWN with a specific verification needed was justified. Compare the original record with the outcome rather than rewriting it in hindsight.
 
 </details>
+
+**Optional probability arithmetic.** Before the reveal, state a probability for one yes/no event: “Folder A contains all three required materials.” Suppose two fictional forecasts recorded 0.7 and 0.9 (70% and 90%) beforehand. After checking, encode verified yes as 1 and no as 0. Squared error is (p − outcome)². For yes the errors are 0.09 and 0.01; for no they are 0.49 and 0.81. Lower is better for that specific outcome; a more confident forecast pays a larger cost when wrong. Across a prespecified set of distinct cases shared by both forecasting methods, average these squared errors (the binary form of the Brier score). One case does not establish probability calibration. If a forecast or verified outcome is missing, mark it UNKNOWN rather than substituting 0 or 0.5; compare exactly matched pairs and report missing cases. This scores fictional forecasts, not people or real models.
 
 ### 3. Check transfer tomorrow without hints
 
