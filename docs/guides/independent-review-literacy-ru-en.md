@@ -30,6 +30,15 @@
 
 Если есть только заявление «проверено», запишите «неизвестно, что и кем проверено»; это не ошибка, а честная граница знания. Если факты противоречат друг другу, не сглаживайте противоречие.
 
+**Ещё одна проверка: правильный итог с неверными шагами.** Было 8 вымышленных карточек, добавили 5, затем убрали 5. В черновике написано: `8 + 5 = 12`; `12 − 5 = 8`. Проверьте отдельно итог и каждое показанное равенство, не глядя на сверку.
+
+<details>
+<summary>Сверка</summary>
+
+Итог 8 верен, но оба показанных равенства ошибочны: `8 + 5 = 13`, а `12 − 5 = 7`. Правильный итог не подтверждает обоснование; если промежуточное вычисление не показано, оно остаётся непроверенным.
+
+</details>
+
 ### 4. Проверьте перенос на следующий день
 
 Решите новую похожую задачу с другими числами и условиями без помощи ИИ. Снова запишите ответ, обоснование и уверенность. Сравнивайте не только скорость, но и точность фактов, наличие обоснования и способность признать отсутствие данных. Отдельно записывайте, пользовались ли вы подсказкой.
@@ -73,6 +82,15 @@ Both kits cost 20 imaginary units per card. They tie on that criterion. Quality 
 </details>
 
 If you see only the label “verified”, write “what was checked, and by whom, is unknown”. Acknowledging missing data is useful. Do not smooth out conflicting facts.
+
+**One more check: a correct result with incorrect steps.** Start with 8 fictional cards, add 5 and then remove 5. A draft says: `8 + 5 = 12`; `12 − 5 = 8`. Check the final result and each displayed equality separately, without opening the answer check.
+
+<details>
+<summary>Answer check</summary>
+
+The final result of 8 is correct, but both displayed equalities are wrong: `8 + 5 = 13`, and `12 − 5 = 7`. A correct result does not establish the reason for it; an intermediate calculation that was not shown remains unverified.
+
+</details>
 
 ### 4. Test transfer the next day
 

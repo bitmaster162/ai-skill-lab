@@ -85,6 +85,8 @@ After the second pass, compare the result with the source material again. The nu
 
 Do not enter passwords, API keys or other secrets in practice prompts, even when the processing of ordinary data is permitted. OpenAI recommends not sharing API keys or placing them in client applications and repositories. [S10](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety) Do not share financial account details, confidential documents or other people's personal data without appropriate permission and an understanding of the processing terms. Public or anonymised examples are enough for initial exercises.
 
+If you are unsure whether you may share the original notes, create a new example from scratch: keep the task structure and invent the events and numbers. Replacing names in a real record does not establish permission to share it. Leave the original and related details out of the practice chat. A wholly fictional example is enough.
+
 If you use ChatGPT, check **Data Controls** separately: OpenAI describes settings that let you control the use of conversations to improve models, including **Improve the model for everyone**. The settings available depend on your account; turning off training does not replace the rules for handling confidential data. [S05](https://help.openai.com/en/articles/7730893-data-usage-for-openai-models)
 
 Start with a **draft**, not an autonomous action. Sending emails, changing files, publishing and accessing other services are separate actions: it is important to define permissions, confirmation and a way to verify the result in advance. This principle is consistent with AI Skill Lab's published rules for controlling an agent's external effects. [S01](/en/personal)
