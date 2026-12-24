@@ -38,6 +38,8 @@
 
 Наконец, различайте число подготовленных материалов, число прошедших проверку и наблюдение за тем, чему научился человек. Одно измерение не заменяет другое.
 
+**Дополнительный вымышленный пример для веб-страницы.** В 10:00 и в 11:00 проверяющий получил по одному адресу точно одинаковое содержимое страницы. Это два наблюдения содержания в указанное время, а не доказательство одного и того же развёртывания: разные выпуски могут отдавать одинаковые байты. Запишите адрес, время наблюдения и точную проверенную редакцию/отпечаток содержимого; идентификатор неизменяемого развёртывания и состав пакета связывайте отдельно, если они действительно проверены. Если известен только текст или снимок экрана, так и назовите объём проверки. Без записи о развёртывании не объявляйте текущий выпуск установленным по совпадению содержимого. Пример не описывает состояние реального сайта.
+
 ## Перед выпуском
 
 - У обеих версий одна исходная редакция и проверяемый фрагмент.
@@ -90,6 +92,8 @@ Write “check requested” when there is only a request, and “checked” when
 Do not use color as the sole carrier of important status information. Include wording or another meaningful visible cue. [WCAG 2.2, Success Criterion 1.4.1 Use of Color](https://www.w3.org/TR/2024/REC-WCAG22-20241212/#use-of-color) states this principle for web content. It is a design reference here, not a claim that a finished item conforms to the standard.
 
 Finally, distinguish the number of materials prepared, the number that passed review, and observations of what someone learned. One measure does not substitute for another.
+
+**Optional fictional webpage example.** At 10:00 and 11:00 a reviewer receives exactly identical page content at the same address. These are two observations of content at those times, not proof of the same deployment: distinct releases can serve identical bytes. Record the address, observation time and exact checked content edition/digest; bind the immutable deployment ID and package contents separately when actually verified. If only text or a screenshot was observed, label that narrower scope. Without deployment evidence, do not declare the current release established from matching content. This example describes no actual website state.
 
 ## Before release
 
