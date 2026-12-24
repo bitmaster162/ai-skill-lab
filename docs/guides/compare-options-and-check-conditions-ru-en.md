@@ -19,7 +19,7 @@ A bilingual, five-minute practice for adult learners. It extends [Independent re
 
 ### 2. Изменяйте один фактор за раз
 
-Сравните ещё четыре версии случая. Обязательные условия остаются прежними.
+Случай 1 — исходный; сравните с ним четыре дополнительные версии. Обязательные условия остаются прежними. До сверки назовите пару строк, где изменился только факт об офлайн-работе, и пару, где изменилось только предпочтение. Не сравнивайте строки 1 и 4 как изменение одного фактора: там различаются оба условия.
 
 | Случай | Что поменяли | Предпочтение |
 |---|---|---|
@@ -38,7 +38,7 @@ A bilingual, five-minute practice for adult learners. It extends [Independent re
 4. Оба подходят; А предпочтителен (15 вместо 18 минут).
 5. А подходит; Б не подходит. Это не тот же статус, что отсутствие подтверждения.
 
-Вы сравниваете заданные свойства, а не фактическую пользу обучения.
+Для проверки одного изменения: 1 ↔ 2 или 3 ↔ 4 — меняется только факт об офлайн-работе; 1 ↔ 3 или 2 ↔ 4 — только предпочтение. Строка 5 отдельно показывает разницу между неизвестным и подтверждённым отрицательным фактом (сравните 1 ↔ 5). В паре 1 ↔ 4 выбран A в обоих случаях, но основания различны. Такое сравнение не позволяет отделить влияние каждого изменения. Вы сравниваете заданные свойства, а не доказываете фактическую пользу обучения.
 
 </details>
 
@@ -84,7 +84,7 @@ Try independently before receiving a hint. Which material is eligible now? What 
 
 ### 2. Change one factor at a time
 
-Compare four additional versions of the case. The mandatory conditions stay fixed.
+Case 1 is the baseline; compare four additional versions. The mandatory conditions stay fixed. Before checking the answers, identify one pair of rows where only the offline fact changes and another where only the preference changes. Do not treat rows 1 and 4 as a single-factor change: both conditions differ.
 
 | Case | Change | Preference |
 |---|---|---|
@@ -103,7 +103,7 @@ Compare four additional versions of the case. The mandatory conditions stay fixe
 4. Both are eligible; A is preferred (15 versus 18 minutes).
 5. A is eligible; B is ineligible. This is not the same status as missing confirmation.
 
-You are comparing stated properties, not actual learning effectiveness.
+To isolate a single change, compare 1 ↔ 2 or 3 ↔ 4 for the offline fact, and 1 ↔ 3 or 2 ↔ 4 for the preference. Row 5 separately illustrates unknown versus confirmed negative evidence (compare 1 ↔ 5). Rows 1 and 4 both select A, but for different reasons. Comparing them does not isolate either change. You are comparing stated properties, not establishing actual learning effectiveness.
 
 </details>
 
