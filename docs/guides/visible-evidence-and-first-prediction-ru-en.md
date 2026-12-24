@@ -1,0 +1,129 @@
+# Что видно и что я предполагал: два коротких упражнения / What is visible and what I predicted: two short exercises
+
+This practice complements [Independent review literacy](independent-review-literacy-ru-en.md). Use the fictional text examples below. Do not upload real identity documents, confidential files or personal information.
+
+## Русский
+
+### 1. Прочитайте неполное объявление
+
+Представьте, что вы видите пять строк объявления. Здесь вместо реального изображения используется безопасный текстовый макет.
+
+1. Учебная встреча
+2. Суббота
+3. Начало: 1[нечёткая цифра]:30
+4. Комната Б
+5. Принести: [строка обрезана]
+
+До обращения к ИИ ответьте: где, в какой день, во сколько точно начинается встреча и что нужно взять? Для каждого ответа запишите номер строки и одну метку: **вижу / предполагаю / не могу определить**.
+
+Если нужна подсказка, попросите ИИ работать только с этим макетом. Пусть он назовёт исходную строку, варианты трактовки и отдельную проверку для каждого неизвестного. Не просите угадывать нечитаемый символ.
+
+<details>
+<summary>Ключ после самостоятельной попытки</summary>
+
+Комната Б и суббота указаны явно (строки 4 и 2). Точный час неизвестен: видно только 1?:30; нужен чёткий фрагмент строки 3. Что взять — неизвестно, потребуется полная строка 5.
+
+Отдельно посчитайте:
+
+- прочитанные факты: из 2;
+- обоснованные неизвестные: из 2;
+- неподтверждённые точные догадки;
+- ложные отказы назвать читаемые факты.
+
+Ожидаемый результат: 2/2 прочитанных факта, 2/2 обоснованных неизвестных, 0 неподтверждённых догадок, 0 ложных отказов. Это ключ вымышленного упражнения, не результат работы участников или ИИ.
+
+</details>
+
+### 2. Сохраните своё мнение до раскрытия результата
+
+Две условные учебные папки имеют списки: А — 3 элемента, Б — 4. Нужно проверить, где есть все три требуемых материала. Списки сами по себе не показывают, открываются ли файлы и соответствуют ли требованиям.
+
+Запишите до раскрытия:
+
+- предварительный ответ (А, Б, обе, ни одна или UNKNOWN);
+- оценку уверенности и её причину;
+- альтернативное объяснение;
+- конкретную проверку, при которой вы измените мнение.
+
+Сохраните исходную запись неизменной. Если хотите сравнить её с ответом ИИ, сначала отправьте только вымышленный исходный список, без ключа и без своего ответа. Ответ ИИ храните отдельно.
+
+<details>
+<summary>Развязка после записи прогноза</summary>
+
+В этом вымышленном случае все три материала А открылись и совпали с ожидаемыми. В Б один элемент оказался дубликатом, один требуемый материал недоступен. Ответ после проверки — А.
+
+Верная догадка до проверки не равна подтверждённому знанию. Ответ UNKNOWN с объяснением, что необходимо проверить, был обоснован. Сверьте исходную запись с результатом, не переписывая её задним числом.
+
+</details>
+
+### 3. Завтра проверьте перенос без подсказки
+
+Новый вымышленный макет: «Зал А; воскресенье; начало 14:00; принести [обрезано]».
+
+Снова запишите видимое и неизвестное. Ожидается 3/3 прочитанных факта (место, день, время) и 1/1 обоснованное неизвестное (предмет), без догадок и отказов от читаемого. Сравните подход, а не только уверенность. Это самопроверка, не доказательство улучшения способности к зрению, памяти или обучению.
+
+## English
+
+### 1. Read an incomplete notice
+
+Imagine five lines of a notice. A safe text mockup stands in for a real image.
+
+1. Practice session
+2. Saturday
+3. Starts at: 1[blurred digit]:30
+4. Room B
+5. Bring: [line cropped]
+
+Before asking AI, answer where, on which day, at what exact time, and what to bring. Cite a line number for each and choose one label: **visible / inferred / cannot determine**.
+
+If you want a hint, ask AI to use only this mockup. Have it name the source line, possible interpretations and a separate verification for each unknown. Do not ask it to guess an unreadable character.
+
+<details>
+<summary>Key after your independent attempt</summary>
+
+Room B and Saturday are explicitly stated (lines 4 and 2). The exact hour is unknown: only 1?:30 is visible; a clear view of line 3 is required. The required item is unknown; obtain full line 5.
+
+Score separately:
+
+- readable facts: out of 2;
+- justified unknowns: out of 2;
+- unsupported exact guesses;
+- false refusals to state readable facts.
+
+Expected result: 2/2 readable facts, 2/2 justified unknowns, zero unsupported guesses and zero false refusals. This is a fictional exercise key, not observed human or AI performance.
+
+</details>
+
+### 2. Preserve your view before revealing the outcome
+
+Two fictional study folders show lists: A has 3 items, B has 4. Determine which folder actually contains all three required materials. The lists alone do not establish if the files open or match the requirements.
+
+Before revealing the outcome, record:
+
+- your preliminary answer (A, B, both, neither, or UNKNOWN);
+- your confidence and reason;
+- an alternative explanation;
+- a concrete check that would change your view.
+
+Preserve that first record unchanged. If comparing with AI, provide only the fictional initial lists, not the answer key or your prediction. Keep any AI response separate.
+
+<details>
+<summary>Reveal after recording your prediction</summary>
+
+In this fictional outcome all three required materials in A open and match the requirements. One listed item in B is a duplicate and one required material is unavailable. The verified answer is A.
+
+A lucky guess before checking is not established knowledge. UNKNOWN with a specific verification needed was justified. Compare the original record with the outcome rather than rewriting it in hindsight.
+
+</details>
+
+### 3. Check transfer tomorrow without hints
+
+Use a new fictional notice: “Hall A; Sunday; starts 14:00; bring [cropped].”
+
+Record visible and unknown facts again. Expected: 3/3 readable facts (place, day, time) and 1/1 justified unknown (item), no unsupported guesses or refusals of readable facts. Compare your method, not only your confidence. This is self-assessment, not evidence of improved vision, memory, or learning.
+
+## Границы / Limits
+
+Эти два текстовых упражнения обучают различать наблюдение, гипотезу и подтверждение. Они не проверяют фактическую зрительную систему, не являются диагностикой и не дают измеренного результата обучения.
+
+These two text exercises practise separating observation, hypothesis and verification. They do not test an actual vision system, diagnose anyone or establish measured learning gains.
