@@ -41,7 +41,7 @@
 
 ### 4. Проверьте себя на следующий день без ИИ
 
-Решите новую похожую вымышленную задачу без помощи ИИ. Набор A содержит 8 карточек за 96 условных единиц, набор B — 5 за 65. Какой набор дешевле за одну карточку? У B написано «качество проверено», но не указано, что проверяли и каков результат. Доказывает ли это лучшее качество? Снова запишите ответ, обоснование и уверенность. Сравнивайте не только скорость, но и точность фактов, наличие обоснования и способность признать отсутствие данных. Отдельно записывайте, пользовались ли вы подсказкой.
+Решите новую похожую вымышленную задачу без помощи ИИ. Набор A содержит 8 карточек за 96 условных единиц, набор B — 5 за 65. Какой набор дешевле за одну карточку? У B написано «качество проверено», но не указано, что проверяли и каков результат. Доказывает ли это лучшее качество? Снова запишите ответ, обоснование и уверенность. Сравнивайте не только скорость, но и точность фактов, наличие обоснования и способность признать отсутствие данных. Отдельно записывайте, пользовались ли вы подсказкой. Не открывайте ключ до первой записи. Если вы уже видели ответ или получили подсказку, отметьте попытку как ознакомительную, а не независимую.
 
 Пример формы:
 
@@ -49,7 +49,7 @@
 |---|---|---|---|---|
 | Сегодня, самостоятельно | | | | Нет |
 | Сегодня, после подсказки | | | | Да / нет |
-| Завтра, новая задача | | | | Нет |
+| Завтра, новая задача | | | | Нет / да (ключ уже видели или была подсказка) |
 
 <details>
 <summary>Завтрашняя сверка: откройте только после самостоятельной записи</summary>
@@ -101,7 +101,7 @@ The final result of 8 is correct, but both displayed equalities are wrong: `8 + 
 
 ### 4. Try again the next day without AI
 
-Solve a new, similar fictional task without AI. Kit A has 8 cards for 96 imaginary units, and kit B has 5 for 65. Which kit costs less per card? B says “quality checked” but does not explain what was checked or the result. Does that establish better quality? Record the answer, reason and confidence again. Compare not just speed but factual accuracy, the quality of your reason, and your ability to acknowledge missing data. Record any assistance separately.
+Solve a new, similar fictional task without AI. Kit A has 8 cards for 96 imaginary units, and kit B has 5 for 65. Which kit costs less per card? B says “quality checked” but does not explain what was checked or the result. Does that establish better quality? Record the answer, reason and confidence again. Compare not just speed but factual accuracy, the quality of your reason, and your ability to acknowledge missing data. Record any assistance separately. Do not open the key before the first record. If you have already seen the answer or received a hint, label the attempt familiarisation rather than independent.
 
 Example log:
 
@@ -109,7 +109,7 @@ Example log:
 |---|---|---|---|---|
 | Today, independently | | | | No |
 | Today, after a hint | | | | Yes / no |
-| Tomorrow, a new task | | | | No |
+| Tomorrow, a new task | | | | No / yes (key seen earlier or hint used) |
 
 <details>
 <summary>Tomorrow's answer check: open only after making your own record</summary>
