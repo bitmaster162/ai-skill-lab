@@ -43,6 +43,21 @@ Practical Sidenote — 3-Minute Self-Audit Before You Start:
 
 If you answered “no” to two questions, choose one missing step and try it on a real task. [Individual training](/en/personal) can help you practise finding sources, checking outputs and handling data.
 
+## Check one skill tomorrow
+
+Use fictional notes about a small meeting: a known time, one task and one unknown fact. Write an AI request yourself that contains four items:
+
+1. The goal.
+2. Source material you are allowed to use.
+3. The output format.
+4. What must be checked or left unknown.
+
+Write your attempt first. If stuck, ask AI just one guiding question, then revise the request yourself.
+
+The next day, do the same exercise on a new comparable example without opening your old prompt or using AI. Keep the new example unseen until the test: ask someone to prepare fictional notes and reveal them only before you begin. Record separately how many of the four items you completed without help, the result after a hint, and the number of hints. Do not combine these outcomes into a single score.
+
+This is a personal skill check, not an intelligence rating or proof of learning effectiveness. The method draws on research on [retrieval practice](https://doi.org/10.1111/j.1467-9280.2006.01693.x) and [transfer to new tasks](https://doi.org/10.1037/a0019902); this particular mini-exercise has not been separately tested.
+
 ## What AI Cannot Do: Honest Boundaries vs. Marketing Hype
 
 The [European Commission](https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers) gives a practical example: staff using AI for ad copy or translation should understand that the tool can invent facts.
