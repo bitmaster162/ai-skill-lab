@@ -26,6 +26,8 @@ This bilingual practice guide complements [One claim, two languages](one-claim-t
 - **Финальный ролик:** отдельно закрепите новую версию и идентификатор или контрольную сумму. Полностью просмотрите и прослушайте именно её. Сверьте смысл, произношение, начало и конец реплик, адрес и финальный призыв.
 - **Выпуск:** старый допуск и факт готовности текста не разрешают публиковать другой файл. Решение о выпуске отдельное.
 
+**Состав исходника и производного материала.** В вымышленном редактируемом макете есть текст, шрифт и изображение. Если для новой текстовой версии независимо проверено, что она содержит только текст (без исходного шрифта и изображения), запишите состав обеих редакций раздельно и отметьте два исключённых компонента. Не переносите на весь макет разрешение или ссылку на лицензию одного шрифта: сначала сверьте, к какой точной редакции компонента относится свидетельство. Права на сам текст требуют своей проверки; отсутствие найденных препятствий не равно разрешению на выпуск.
+
 ### 3. Карточка проверки новой редакции
 
 | Проверяемое | Результат |
@@ -63,6 +65,8 @@ An editor reports that the new video revision changes only the closing call to a
 - **Usage rights:** reuse prior rights evidence only when the exact image, voice or other asset and its permitted use are confirmed unchanged. A new insert or an unknown relationship to the earlier asset requires separate review. A hash helps identify an asset; it is not permission. For each destination and revision, record the asset, intended use and evidence that the use is permitted. For example, a fictional rights card covers internal training viewing only or destination A; an editor's release approval for destination B does not expand that permission. If use at B is unverified, B remains on HOLD even when the file matches. This is a permission-scope exercise, not a legal conclusion.
 - **Final video:** record the exact new revision and its ID or checksum. Watch and listen to that revision in full. Check meaning, pronunciation, cue boundaries, address and the closing call to action.
 - **Release:** earlier acceptance and text readiness do not authorize publication of another file. Release is a separate decision.
+
+**Inventory of the editable source and its derivative.** A fictional editable layout contains text, a font and an image. If the new text-only version is independently verified to contain only text (without the source font and image), record both revisions' component inventories separately and mark the two omitted components. Do not carry one font's permission or licence link over to the entire layout: check which exact component edition the evidence covers. The text itself still needs its own rights check; no detected obstacle is not release approval.
 
 ### 3. New-revision review card
 
