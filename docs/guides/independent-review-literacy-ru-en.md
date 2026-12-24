@@ -8,7 +8,7 @@
 
 Возьмите нейтральную задачу: сравните два вымышленных предложения по одинаковым критериям. Например, один учебный набор содержит 6 карточек за 120 условных единиц, другой — 9 за 180. В одном из описаний есть слово «проверено», но не указано, что именно проверяли.
 
-До подсказки запишите собственный выбор, причину и степень уверенности. Не отправляйте личные сведения или настоящие договоры в учебный чат.
+До подсказки ответьте на два вопроса: какой набор дешевле в пересчёте на карточку (A, B или одинаково)? Доказывает ли слово «проверено», что качество лучше? Запишите ответы, причины и уверенность отдельно; сохраните первую попытку как есть. Не отправляйте личные сведения или настоящие договоры в учебный чат.
 
 ### 2. Проверьте не впечатление, а основание
 
@@ -18,7 +18,15 @@
 
 - **Ответ:** что вы выбрали?
 - **Обоснование:** какое конкретное условие или факт поддерживает выбор?
-- **Уверенность:** что заставило бы вас изменить решение?
+- **Уверенность:** оцените её от 0 до 100.
+- **Что изменило бы решение?** Назовите один новый факт, который действительно имеет значение.
+
+<details>
+<summary>Сверка после самостоятельной попытки</summary>
+
+Оба набора стоят 20 условных единиц за карточку. По этому критерию они равны. Качество неизвестно, поскольку нет сведений о предмете и результате проверки. Сначала сохраните свой исходный ответ, затем отметьте, исправился ли он и использовали ли вы подсказку.
+
+</details>
 
 Если есть только заявление «проверено», запишите «неизвестно, что и кем проверено»; это не ошибка, а честная граница знания. Если факты противоречат друг другу, не сглаживайте противоречие.
 
@@ -44,7 +52,7 @@
 
 Use a neutral task: compare two fictional offers on the same criteria. For example, one study kit has 6 cards for 120 imaginary units and another has 9 for 180. One description says “verified” without explaining what was verified.
 
-Before receiving a hint, record your choice, reason, and confidence. Do not enter personal information or real contracts into a learning chat.
+Before receiving a hint, answer two questions: which kit costs less per card (A, B, or a tie)? Does the word “verified” establish better quality? Record the answers, reasons and confidence separately; preserve your first attempt unchanged. Do not enter personal information or real contracts into a learning chat.
 
 ### 2. Check the basis, not the impression
 
@@ -54,7 +62,15 @@ Ask AI: “Compare the options on the same criteria. Separate the observed fact,
 
 - **Answer:** what did you choose?
 - **Reason:** which concrete condition or fact supports the choice?
-- **Confidence:** what would make you change your mind?
+- **Confidence:** rate it from 0 to 100.
+- **What would change your mind?** Name one new fact that would matter to your decision.
+
+<details>
+<summary>Check after your independent attempt</summary>
+
+Both kits cost 20 imaginary units per card. They tie on that criterion. Quality is unknown because nothing establishes what was checked or the result. Preserve your initial answer first; then note any correction and whether you used a hint.
+
+</details>
 
 If you see only the label “verified”, write “what was checked, and by whom, is unknown”. Acknowledging missing data is useful. Do not smooth out conflicting facts.
 
