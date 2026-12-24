@@ -35,10 +35,13 @@ This bilingual practice guide complements [One claim, two languages](one-claim-t
 | Тезис, версия источника, соответствующие строки RU/EN | Совпадает / изменён / неизвестно |
 | Материал, редакция, площадка и разрешённое использование по каждой вставке | Подтверждено / неизвестно |
 | Точная пара «ролик — субтитры», новый хеш или ID | Связана / не связана / неизвестно |
+| Интервалы субтитров внутри точной итоговой шкалы времени | Подтверждено / за границей / неизвестно |
 | Содержание и границы слышимой речи, финальная фраза | Проверено человеком / дефект / не проверено |
 | Решение для этой версии | Годится для следующей стадии / исправить конкретный дефект / HOLD |
 
 Не выдавайте читаемый субтитр или автоматическую расшифровку за слуховую проверку. Если важный звук, права или наблюдение неизвестны, остановитесь на подготовке. Не создавайте повторную редакцию только ради новой отметки о работе.
+
+**Учебная проверка границ:** положительная длительность и правильный порядок строк ещё не доказывают попадание в окончательный ролик. В вымышленной новой версии длительностью 6,0 с интервал 4,0–6,8 с сам по себе корректен, но выходит за конец ролика. Отметьте HOLD, если граница нарушена или точная итоговая шкала времени неизвестна; не обрезайте строку автоматически. Даже попадание интервала внутрь шкалы не подтверждает синхронизацию со слышимой речью.
 
 **Самопроверка:** если в таблице выше изменить только первый английский перенос строки, нужен ли новый источник тезиса? Ответ: не обязательно, если содержание и источник действительно те же. Но тайминг, читаемость и фактическое медиа новой редакции остаются отдельной проверкой.
 
@@ -75,10 +78,13 @@ An editor reports that the new video revision changes only the closing call to a
 | Claim, source edition, matching RU/EN cues | Same / changed / unknown |
 | Asset, revision, destination and permitted use for each insert | Confirmed / unknown |
 | Exact video-caption pair, new hash or ID | Bound / not bound / unknown |
+| Caption intervals within the exact final media timeline | Confirmed / out of bounds / unknown |
 | Actual speech and cue boundaries, closing line | Human-checked / defect / not checked |
 | Decision for this revision | Ready for next stage / repair a specific defect / HOLD |
 
 Do not present legible captions or automated transcription as human listening. When important audio, rights or a necessary observation is unknown, stop at preparation. Do not make another revision merely to obtain a new completion label.
+
+**Fictional boundary check:** positive cue length and correct order do not establish that cues fit the final video. In a fictional new 6.0-second revision, the 4.0–6.8-second cue is internally valid but extends past the video. Mark HOLD if a boundary is violated or the exact final timeline is unknown; do not truncate the cue automatically. Even an in-bounds cue is not proof of synchronisation with audible speech.
 
 **Self-check:** if only the first English line break changes, is a new claim source required? Not necessarily, if the claim and its exact source truly remain the same. Timing, legibility and the actual new media still require separate review.
 
