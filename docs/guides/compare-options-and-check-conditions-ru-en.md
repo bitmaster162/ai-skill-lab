@@ -65,6 +65,8 @@ A bilingual, five-minute practice for adult learners. It extends [Independent re
 
 Запишите три оценки отдельно: выбран ли допустимый вариант, сохранено ли условие, названо ли недостающее наблюдение. Завтра решите новый аналогичный пример без подсказок. Это самопроверка, а не научно валидированный тест обучения.
 
+**Дополнительная проверка выбора и подтверждения.** Представьте, что вы сравнили две вымышленные памятки на четырёх знакомых примерах и на их основе выбрали одну. Это отбор варианта, а не независимое подтверждение его преимущества. До второй проверки зафиксируйте выбранную редакцию, прежний способ, одинаковые критерии и отдельный набор новых примеров, который не использовали при выборе или правке. Учтите все попытки и пропуски. Если проверка на новом наборе ещё не проведена, пишите «вариант выбран, преимущество не проверено». Даже удача на одном узком упражнении не доказывает общей пользы во всех задачах или устойчивого обучения.
+
 ## English
 
 ### 1. Freeze mandatory conditions and preferences
@@ -127,3 +129,5 @@ Only the third reply is justified. The first two are equally unsupported without
 If help is needed, ask AI to separate mandatory requirements, confirmed facts, unknowns and preferences. Do not ask it to decide the goal for you or execute an action. Verify the answer against the table and the exact source edition.
 
 Score three things separately: eligibility, preservation of the condition, and identification of the missing observation. Tomorrow try a new analogous case without hints. This is self-assessment, not a scientifically validated learning test.
+
+**Optional check: selection is different from confirmation.** Imagine choosing one of two fictional checklists using four familiar examples. This selects a candidate; it does not independently confirm an advantage. Before the second check, freeze the chosen edition, the earlier method, identical criteria and a separate set of new examples not used in selection or revision. Retain all attempts and missing outcomes. If the new set has not been checked, report “candidate selected, advantage untested.” Even success on a narrow exercise does not establish a general advantage on other tasks or lasting learning.
