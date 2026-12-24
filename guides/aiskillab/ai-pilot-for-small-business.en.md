@@ -86,6 +86,22 @@ Four pilot stages:
 | Decision Gate: Revise | Operational value is demonstrated, but bounded issues in template quality, data inputs, or review rules need adjustment before rollout. |
 | Decision Gate: Stop | The pilot stops (STOP) if source data does not cover the task, data rights are unclear, no internal owner is available, or human verification takes as long as the manual process. Document the stop decision and hand over the materials listed in the agreed scope. |
 
+### Before handoff: one evidence card
+
+Do not accept a prototype on the strength of a polished screenshot or the word “done.” Ask to see one specific change, the reason for it, the exact version of the result and its corresponding test example. Source material, preview, production version and result verification are different things. See [how the site was built](/en/build).
+
+**Practice example: all data and results are fictional.** A team practises turning two anonymised enquiries into cards for a manager. No real enquiries were processed or sent.
+
+| What to record | Example |
+| --- | --- |
+| Change and reason | In “example-1”, the card invented a date when none was provided. In “example-2”, that field is marked “unknown”. |
+| What is handed over | The text of two practice enquiries, the “example-1” and “example-2” cards, and a sheet comparing expected and observed results. All refer to the same example. |
+| What was checked in this example | For an enquiry with a date, the card keeps it; for one without a date, it shows “unknown”. The practice sheet marks both checks as passed for “example-2”. |
+| What was not checked | Handoff to a real CRM, sending to people, reliability on new data, or time savings at work. Neither practice check establishes these outcomes. |
+| Owner decision | Admit “example-2” to further review, not operational use. The owner should repeat the checks for the version they accept. |
+
+In a real pilot, attach the materials for the exact version being checked. If the material or test result is missing, leave the status “not checked”. A different version requires another check; a successful practice example does not demonstrate client value.
+
 ## EU AI Act Article 4 (AI Literacy) Context: What Applied on 2 February 2025 and What Changed Under the July 2026 Digital Omnibus
 
 For providers and deployers within the scope of the EU AI Act, Article 4 addresses the AI literacy of people operating AI systems on their behalf.
