@@ -25,6 +25,10 @@ Suppose your team already uses a chatbot. Before a manager goes on leave, see wh
 
 - Record the input, the AI’s task, the human check, the acceptance criterion, the stop condition and the owner. [Business programme](/en/business).
 
+**A short handoff check.** Take a new comparable fictional enquiry and the current version of the instructions. A colleague who did not write them should, without the author's hints, understand the input and expected card, leave unknown facts unknown, identify the human decision owner and state what must not be sent automatically.
+
+Record the instruction version, the result and any unclear step. If the author's explanation is needed, improve the instructions and repeat the exercise with a fresh example. One successful exercise supports only that exercise, not whole-team readiness or permission to automate.
+
 ## First-Task Selection Matrix: 5 Verifiable Criteria and Stop Signals
 
 | Criterion | When to try it | When to defer |
@@ -115,6 +119,17 @@ For providers and deployers within the scope of the EU AI Act, Article 4 address
 - Commission guidance says Article 4 requires neither a certificate nor an AI officer. Organisations may keep a record of training.
 
 Scope boundary: [AI Skill Lab](/en) provides practical team training, hallucination-verification drills, and written workflow operating notes, but does not provide legal advice, does not issue "EU AI Act compliance certificates," and does not guarantee regulatory compliance.
+
+### What should you choose: training, workflow review or a pilot?
+
+Before choosing a format, try one fictional or anonymised task in an already approved work environment.
+
+- The input and acceptance criteria are clear and the tool is available, but the employee cannot write the request or check the answer: start with skills practice.
+- The data source, desired output or decision owner is undefined: clarify the workflow first. Training alone will not fill those gaps.
+- The employee can confidently prepare a checked draft, but the next step needs a new integration or external action: discuss only a bounded pilot with separately agreed access, review and stopping rules.
+- If the result cannot be checked safely, keep the process manual.
+
+Do not automatically buy more lessons or tools: let the cause determine the next step.
 
 ## Pre-Call Readiness Checklist (6 Brief Inputs) and Active Formats
 
