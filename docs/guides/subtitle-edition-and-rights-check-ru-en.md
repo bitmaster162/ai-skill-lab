@@ -1,0 +1,85 @@
+# Субтитры после монтажа: смысл, права и точная редакция / Captions after an edit: meaning, rights and the exact revision
+
+This bilingual practice guide complements [One claim, two languages](one-claim-two-languages-ru-en.md). It uses a fictional caption example, not a finished video or a measured accessibility result.
+
+## Русский
+
+### 1. Сначала сравните смысл, потом строки
+
+Для каждой мысли назначьте простой идентификатор, укажите версию источника, исходный фрагмент и важные условия. Количество строк субтитров может меняться между языками без изменения смысла. Сопоставляйте все строки, раскрывающие один тезис, а не только их порядковые номера.
+
+**Учебный пример (вымышленные фразы):**
+
+| Тезис | RU | EN | Вывод по тексту |
+|---|---|---|---|
+| C1 | Не отправляем автоматически | Do not send / automatically | Две строки EN передают один тезис |
+| C1 | Не отправляем автоматически | Send / automatically | Потеря отрицания меняет смысл |
+
+Косая черта здесь обозначает условный перенос строки. Это не проверка реальных тайм-кодов. Даже правильный текст не доказывает, что зритель услышит именно его.
+
+### 2. Не переносите допуск старой версии целиком
+
+Редактор заявил, что в новой редакции ролика изменился только финальный призыв. Сверка текста подтверждает только изменения в тексте.
+
+- **Источник тезиса:** прежнюю проверку можно использовать после подтверждения той же редакции источника, фрагмента и условий.
+- **Права:** прежнюю проверку можно использовать только при подтверждённой идентичности конкретного изображения, голоса или другого материала и неизменном объёме разрешения. Новая вставка либо неизвестная связь с прежним материалом требует отдельной проверки. Хеш помогает установить идентичность, но не является разрешением.
+- **Финальный ролик:** отдельно закрепите новую версию и идентификатор или контрольную сумму. Полностью просмотрите и прослушайте именно её. Сверьте смысл, произношение, начало и конец реплик, адрес и финальный призыв.
+- **Выпуск:** старый допуск и факт готовности текста не разрешают публиковать другой файл. Решение о выпуске отдельное.
+
+### 3. Карточка проверки новой редакции
+
+| Проверяемое | Результат |
+|---|---|
+| Тезис, версия источника, соответствующие строки RU/EN | Совпадает / изменён / неизвестно |
+| Материал и разрешённое использование по каждой вставке | Подтверждено / неизвестно |
+| Точная пара «ролик — субтитры», новый хеш или ID | Связана / не связана / неизвестно |
+| Содержание и границы слышимой речи, финальная фраза | Проверено человеком / дефект / не проверено |
+| Решение для этой версии | Годится для следующей стадии / исправить конкретный дефект / HOLD |
+
+Не выдавайте читаемый субтитр или автоматическую расшифровку за слуховую проверку. Если важный звук, права или наблюдение неизвестны, остановитесь на подготовке. Не создавайте повторную редакцию только ради новой отметки о работе.
+
+**Самопроверка:** если в таблице выше изменить только первый английский перенос строки, нужен ли новый источник тезиса? Ответ: не обязательно, если содержание и источник действительно те же. Но тайминг, читаемость и фактическое медиа новой редакции остаются отдельной проверкой.
+
+## English
+
+### 1. Compare meaning first, then cues
+
+Give each claim a simple identifier and record the source edition, supporting passage and essential conditions. Caption cue counts can differ between languages without changing meaning. Match all cues expressing the same claim, not merely their sequence numbers.
+
+**Practice example (fictional phrases):**
+
+| Claim | RU | EN | Text-only conclusion |
+|---|---|---|---|
+| C1 | Не отправляем автоматически | Do not send / automatically | Two EN cues express one proposition |
+| C1 | Не отправляем автоматически | Send / automatically | Losing negation changes the meaning |
+
+The slash denotes an illustrative line break, not verified timing. Correct text does not establish what viewers will actually hear.
+
+### 2. Do not carry over an earlier approval wholesale
+
+An editor reports that the new video revision changes only the closing call to action. A text comparison establishes only changes within the text.
+
+- **Claim source:** reuse the prior check after verifying the same source edition, supporting passage and conditions.
+- **Usage rights:** reuse prior rights evidence only when the exact image, voice or other asset and its permitted use are confirmed unchanged. A new insert or an unknown relationship to the earlier asset requires separate review. A hash helps identify an asset; it is not permission.
+- **Final video:** record the exact new revision and its ID or checksum. Watch and listen to that revision in full. Check meaning, pronunciation, cue boundaries, address and the closing call to action.
+- **Release:** earlier acceptance and text readiness do not authorize publication of another file. Release is a separate decision.
+
+### 3. New-revision review card
+
+| Check | Result |
+|---|---|
+| Claim, source edition, matching RU/EN cues | Same / changed / unknown |
+| Asset and permitted use for each insert | Confirmed / unknown |
+| Exact video-caption pair, new hash or ID | Bound / not bound / unknown |
+| Actual speech and cue boundaries, closing line | Human-checked / defect / not checked |
+| Decision for this revision | Ready for next stage / repair a specific defect / HOLD |
+
+Do not present legible captions or automated transcription as human listening. When important audio, rights or a necessary observation is unknown, stop at preparation. Do not make another revision merely to obtain a new completion label.
+
+**Self-check:** if only the first English line break changes, is a new claim source required? Not necessarily, if the claim and its exact source truly remain the same. Timing, legibility and the actual new media still require separate review.
+
+## Method boundary / Границы метода
+
+[W3C PROV-DM, derivation and revision (2013)](https://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-derivation) provides a useful vocabulary for separating source and derived revisions. The review card above is an editorial practice, not a certification of accessibility, a legal conclusion about usage rights, evidence of a published video, or a validated learning test.
+
+Эта карточка помогает редактору отделить происхождение материала от наблюдения конкретного результата. Она не подтверждает соответствие стандартам доступности, права использования без отдельной проверки, факт публикации или эффективность обучения.
