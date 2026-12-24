@@ -1,0 +1,80 @@
+# Проверяй результат, а не уверенность ИИ / Check the result, not the AI's confidence
+
+## Русский
+
+**Цель.** За 10–15 минут научиться различать ответ, доказательство и собственное понимание. Это учебное упражнение, а не обещание, что ИИ или человек после него станет точнее.
+
+### 1. Сначала решите сами
+
+Возьмите нейтральную задачу: сравните два вымышленных предложения по одинаковым критериям. Например, один учебный набор содержит 6 карточек за 120 условных единиц, другой — 9 за 180. В одном из описаний есть слово «проверено», но не указано, что именно проверяли.
+
+До подсказки запишите собственный выбор, причину и степень уверенности. Не отправляйте личные сведения или настоящие договоры в учебный чат.
+
+### 2. Проверьте не впечатление, а основание
+
+Попросите ИИ: «Сравни варианты по одинаковым критериям. Отдельно покажи наблюдаемый факт, вывод и то, чего мы не знаем. Не придумывай недостающие сведения». Не воспринимайте авторитетную формулировку или красивое оформление как подтверждение. Если сравниваете два ответа, по возможности сначала уберите не относящиеся к задаче ярлыки автора, но **не убирайте** сведения, которые меняют содержание: дату, цену, условие или исключение.
+
+### 3. Разделите три результата
+
+- **Ответ:** что вы выбрали?
+- **Обоснование:** какое конкретное условие или факт поддерживает выбор?
+- **Уверенность:** что заставило бы вас изменить решение?
+
+Если есть только заявление «проверено», запишите «неизвестно, что и кем проверено»; это не ошибка, а честная граница знания. Если факты противоречат друг другу, не сглаживайте противоречие.
+
+### 4. Проверьте перенос на следующий день
+
+Решите новую похожую задачу с другими числами и условиями без помощи ИИ. Снова запишите ответ, обоснование и уверенность. Сравнивайте не только скорость, но и точность фактов, наличие обоснования и способность признать отсутствие данных. Отдельно записывайте, пользовались ли вы подсказкой.
+
+Пример формы:
+
+| Попытка | Ответ | Обоснование | Уверенность 0–100 | Подсказка использована? |
+|---|---|---|---|---|
+| Сегодня, самостоятельно | | | | Нет |
+| Сегодня, после подсказки | | | | Да / нет |
+| Завтра, новая задача | | | | Нет |
+
+Для самооценки: 0 — нет ответа; 1 — ответ есть, но основания нет; 2 — ответ связан с конкретными проверяемыми условиями. Отметьте отдельно факт, который требует проверки. Это учебная шкала, а не научно валидированный тест.
+
+## English
+
+**Goal.** In 10–15 minutes, practise separating an answer, its evidence, and your own understanding. This is a learning exercise, not a promise that AI or a person will become more accurate.
+
+### 1. Try independently first
+
+Use a neutral task: compare two fictional offers on the same criteria. For example, one study kit has 6 cards for 120 imaginary units and another has 9 for 180. One description says “verified” without explaining what was verified.
+
+Before receiving a hint, record your choice, reason, and confidence. Do not enter personal information or real contracts into a learning chat.
+
+### 2. Check the basis, not the impression
+
+Ask AI: “Compare the options on the same criteria. Separate the observed fact, the inference, and what we do not know. Do not invent missing details.” Treat neither authoritative wording nor polished presentation as confirmation. When comparing two answers, hide irrelevant author labels at first if possible, but **retain** content-changing information such as dates, prices, conditions and exceptions.
+
+### 3. Separate three outcomes
+
+- **Answer:** what did you choose?
+- **Reason:** which concrete condition or fact supports the choice?
+- **Confidence:** what would make you change your mind?
+
+If you see only the label “verified”, write “what was checked, and by whom, is unknown”. Acknowledging missing data is useful. Do not smooth out conflicting facts.
+
+### 4. Test transfer the next day
+
+Solve a new, similar task with different numbers and conditions without AI. Record the answer, reason and confidence again. Compare not just speed but factual accuracy, the quality of your reason, and your ability to acknowledge missing data. Record any assistance separately.
+
+Example log:
+
+| Attempt | Answer | Reason | Confidence 0–100 | Used a hint? |
+|---|---|---|---|---|
+| Today, independently | | | | No |
+| Today, after a hint | | | | Yes / no |
+| Tomorrow, a new task | | | | No |
+
+For self-assessment: 0 — no answer; 1 — answer without a reason; 2 — answer grounded in concrete, checkable conditions. Separately note any fact that needs verification. This is a practice rubric, not a scientifically validated test.
+
+## Research background / Научный контекст
+
+- A. Tversky and D. Kahneman (1974), *Judgment under Uncertainty: Heuristics and Biases*, Science. [DOI 10.1126/science.185.4157.1124](https://doi.org/10.1126/science.185.4157.1124). Research on judgment under uncertainty motivates checking whether an initial impression influences a later judgment.
+- A. Tomkins, M. Zhang and W. D. Heavlin (2017), *Reviewer bias in single- versus double-blind peer review*, PNAS. [DOI 10.1073/pnas.1707323114](https://doi.org/10.1073/pnas.1707323114). A conference peer-review experiment illustrates that identity information can influence evaluation under specific conditions.
+
+These studies motivate the exercise design; they do not establish that this particular AI practice improves learning, decision quality, or performance. The examples and rubric are fictional and educational. / Эти работы обосновывают подход к конструированию упражнения, но не доказывают его эффективность для обучения с ИИ, качества решений или продуктивности. Примеры и шкала вымышлены и предназначены для обучения.
