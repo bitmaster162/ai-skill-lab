@@ -15,6 +15,8 @@ A bilingual, five-minute practice for adult learners. It extends [Independent re
 
 Ответьте сами до подсказки. Какой материал подходит сейчас? Что именно могло бы изменить выбор? Не оценивайте неизвестное условие числом и не приравнивайте его к отрицательному факту.
 
+**Дополнительный учебный пример: необязательное не равно неизвестному.** Для проверки вымышленного документа заранее выделены 85 баллов за общие обязательные критерии (все обязательные условия должны быть пройдены) и 15 за оформление, только если оно отдельно задано. В документе A общая часть пройдена на 85/85, оформление не задано — неприменимо (N/A), не ноль. Документ B тоже набрал 85/85 в общей части и 15/15 за дополнительное оформление. Сравнивайте общую часть; считать A как 85/100, а B как 100/100 и сравнивать эти итоги некорректно. Не превращайте отключённые баллы в новый общий процент задним числом. Если подтверждение обязательного условия отсутствует, решение ожидает проверки, даже если оформление идеально. До новой оценки запишите согласованные критерии и веса. Оцениваются только вымышленные документы, не люди.
+
 ### 2. Изменяйте один фактор за раз
 
 Сравните ещё четыре версии случая. Обязательные условия остаются прежними.
@@ -75,6 +77,8 @@ You want a study material for 20 independent minutes without internet access. Ma
 | B | 18 | 8 | Included | Not stated |
 
 Try independently before receiving a hint. Which material is eligible now? What exact fact could change your choice? Do not invent a score for an unknown condition or treat it as a confirmed negative.
+
+**Optional practice: not assigned is different from unknown.** A fictional document has 85 points available for common required criteria (all mandatory conditions must pass) and 15 for formatting only when assigned in advance. Document A passes the common part at 85/85; formatting was not assigned, so it is not applicable (N/A), not zero. Document B also scores 85/85 on the common part and 15/15 for extra formatting. Compare the common part; reporting A as 85/100 and B as 100/100 would not be a like-for-like overall comparison. Do not silently renormalize disabled points into a new total. An unverified mandatory condition leaves the decision pending, even if formatting is perfect. Agree on the active criteria and weights before a new evaluation. This rates fictional documents only, not people.
 
 ### 2. Change one factor at a time
 
