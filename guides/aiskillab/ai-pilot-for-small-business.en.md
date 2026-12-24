@@ -106,6 +106,14 @@ Do not accept a prototype on the strength of a polished screenshot or the word �
 
 In a real pilot, attach the materials for the exact version being checked. If the material or test result is missing, leave the status “not checked”. A different version requires another check; a successful practice example does not demonstrate client value.
 
+### What exactly does the percentage measure?
+
+**Fictional practice, not a measured pilot.** A team checks a complete batch of 100 practice cards: 98 are acceptable and two contain errors. The success rate is 98% of cards. If the team had set an illustrative target of at least 99% for this batch, one erroneous card would be the maximum; two do not meet that target. None of this tells us how many minutes the process was available.
+
+Now imagine that a different log shows the tool available at 99 of 100 check-in points. That is 99% of the observations, not necessarily 99% of elapsed time. To report time availability, you need the defined observation window and measured intervals; for example, a known one-minute interruption in a fully measured 100-minute window. Do not convert an event failure count to minutes, or a missing observation to a success.
+
+In the pilot's evidence card, write the measurement unit, exact set or time window, count of confirmed results and errors, and any unknowns before the percentage. If the required set or measured duration is incomplete, state which part remains unknown instead of claiming that a target was met. These invented numbers set no real service target or results.
+
 ## EU AI Act Article 4 (AI Literacy) Context: What Applied on 2 February 2025 and What Changed Under the July 2026 Digital Omnibus
 
 For providers and deployers within the scope of the EU AI Act, Article 4 addresses the AI literacy of people operating AI systems on their behalf.
