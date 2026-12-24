@@ -6,15 +6,15 @@
 
 ### 1. Сначала решите сами
 
-Возьмите нейтральную задачу: сравните два вымышленных предложения по одинаковым критериям. Например, один учебный набор содержит 6 карточек за 120 условных единиц, другой — 9 за 180. В одном из описаний есть слово «проверено», но не указано, что именно проверяли.
+Возьмите простой пример. Сравните два вымышленных учебных набора: набор A содержит 6 карточек за 120 условных единиц, набор B — 9 за 180. В одном из описаний есть слово «проверено», но не указано, что именно проверяли.
 
-До подсказки ответьте на два вопроса: какой набор дешевле в пересчёте на карточку (A, B или одинаково)? Доказывает ли слово «проверено», что качество лучше? Запишите ответы, причины и уверенность отдельно; сохраните первую попытку как есть. Не отправляйте личные сведения или настоящие договоры в учебный чат.
+До подсказки ответьте на два вопроса: в каком наборе одна карточка обходится дешевле (A, B или одинаково)? Доказывает ли слово «проверено», что качество лучше? Запишите ответы, причины и насколько вы уверены в каждом ответе. Сохраните первую запись без изменений, даже после подсказки или проверки. Не отправляйте личные сведения или настоящие договоры в учебный чат.
 
 ### 2. Проверьте не впечатление, а основание
 
-Попросите ИИ: «Сравни варианты по одинаковым критериям. Отдельно покажи наблюдаемый факт, вывод и то, чего мы не знаем. Не придумывай недостающие сведения». Не воспринимайте авторитетную формулировку или красивое оформление как подтверждение. Если сравниваете два ответа, по возможности сначала уберите не относящиеся к задаче ярлыки автора, но **не убирайте** сведения, которые меняют содержание: дату, цену, условие или исключение.
+Попросите ИИ: «Посчитай цену одной карточки в каждом наборе. Покажи, что известно из описания, какой вывод можно сделать и чего мы пока не знаем. Не придумывай недостающие сведения». Не воспринимайте авторитетную формулировку или красивое оформление как подтверждение. Если сравниваете два ответа, по возможности сначала прочитайте их без имени автора или названия ИИ, если это не важно для задачи. **Не убирайте** дату, цену, условия или исключения: они могут менять смысл.
 
-### 3. Разделите три результата
+### 3. Запишите четыре вещи
 
 - **Ответ:** что вы выбрали?
 - **Обоснование:** какое конкретное условие или факт поддерживает выбор?
@@ -51,7 +51,7 @@
 | Сегодня, после подсказки | | | | Да / нет |
 | Завтра, новая задача | | | | Нет |
 
-Для самооценки: 0 — нет ответа; 1 — ответ есть, но основания нет; 2 — ответ связан с конкретными проверяемыми условиями. Отметьте отдельно факт, который требует проверки. Это учебная шкала, а не научно валидированный тест.
+Для самооценки: 0 — нет ответа; 1 — ответ есть, но основания нет; 2 — ответ связан с конкретными проверяемыми условиями. Отметьте отдельно факт, который требует проверки. Эта простая шкала нужна для практики. Её точность как научного теста не проверена.
 
 ## English
 
@@ -59,15 +59,15 @@
 
 ### 1. Try independently first
 
-Use a neutral task: compare two fictional offers on the same criteria. For example, one study kit has 6 cards for 120 imaginary units and another has 9 for 180. One description says “verified” without explaining what was verified.
+Start with a simple example. Compare two fictional study kits: kit A has 6 cards for 120 imaginary units and kit B has 9 for 180. One description says “verified” without explaining what was verified.
 
-Before receiving a hint, answer two questions: which kit costs less per card (A, B, or a tie)? Does the word “verified” establish better quality? Record the answers, reasons and confidence separately; preserve your first attempt unchanged. Do not enter personal information or real contracts into a learning chat.
+Before receiving a hint, answer two questions: which kit costs less per card (A, B, or a tie)? Does the word “verified” establish better quality? Record your answers, reasons and how sure you are about each answer. Keep your first record unchanged, including after a hint or review. Do not enter personal information or real contracts into a learning chat.
 
 ### 2. Check the basis, not the impression
 
-Ask AI: “Compare the options on the same criteria. Separate the observed fact, the inference, and what we do not know. Do not invent missing details.” Treat neither authoritative wording nor polished presentation as confirmation. When comparing two answers, hide irrelevant author labels at first if possible, but **retain** content-changing information such as dates, prices, conditions and exceptions.
+Ask AI: “Calculate the price of one card in each kit. Show what the descriptions tell us, what we can conclude and what we still do not know. Do not invent missing details.” Treat neither authoritative wording nor polished presentation as confirmation. When comparing two answers, if possible, read them first without the author's name or AI model name when that information does not matter to the task. **Keep** dates, prices, conditions and exceptions: they may change the meaning.
 
-### 3. Separate three outcomes
+### 3. Write down four things
 
 - **Answer:** what did you choose?
 - **Reason:** which concrete condition or fact supports the choice?
@@ -104,11 +104,11 @@ Example log:
 | Today, after a hint | | | | Yes / no |
 | Tomorrow, a new task | | | | No |
 
-For self-assessment: 0 — no answer; 1 — answer without a reason; 2 — answer grounded in concrete, checkable conditions. Separately note any fact that needs verification. This is a practice rubric, not a scientifically validated test.
+For self-assessment: 0 — no answer; 1 — answer without a reason; 2 — answer grounded in concrete, checkable conditions. Separately note any fact that needs verification. This simple scale is for practice. Its accuracy as a scientific test has not been established.
 
 ## Research background / Научный контекст
 
 - A. Tversky and D. Kahneman (1974), *Judgment under Uncertainty: Heuristics and Biases*, Science. [DOI 10.1126/science.185.4157.1124](https://doi.org/10.1126/science.185.4157.1124). Research on judgment under uncertainty motivates checking whether an initial impression influences a later judgment.
 - A. Tomkins, M. Zhang and W. D. Heavlin (2017), *Reviewer bias in single- versus double-blind peer review*, PNAS. [DOI 10.1073/pnas.1707323114](https://doi.org/10.1073/pnas.1707323114). A conference peer-review experiment illustrates that identity information can influence evaluation under specific conditions.
 
-These studies motivate the exercise design; they do not establish that this particular AI practice improves learning, decision quality, or performance. The examples and rubric are fictional and educational. / Эти работы обосновывают подход к конструированию упражнения, но не доказывают его эффективность для обучения с ИИ, качества решений или продуктивности. Примеры и шкала вымышлены и предназначены для обучения.
+These studies explain why we chose this exercise; they do not establish that this particular AI practice improves learning, decision quality, or performance. The examples and rubric are fictional and educational. / Эти работы объясняют, почему мы выбрали такое упражнение, но не доказывают его эффективность для обучения с ИИ, качества решений или продуктивности. Примеры и шкала вымышлены и предназначены для обучения.

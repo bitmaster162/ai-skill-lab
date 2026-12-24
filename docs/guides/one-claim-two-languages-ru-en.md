@@ -4,9 +4,9 @@
 
 ## 1. Начните с одной точной редакции
 
-Запишите исходный тезис, название источника, дату или версию, раздел и нужный фрагмент. Если документ обновился, проверьте этот фрагмент снова. Не заменяйте прежний источник похожим текстом только из-за совпадения названий.
+Запишите исходную мысль или правило, название источника, дату или версию, раздел и точные слова, на которые вы опираетесь. Если документ обновился, проверьте этот фрагмент снова. Не заменяйте прежний источник похожим текстом только из-за совпадения названий.
 
-Разделы 5.2.1 и 5.2.2 модели [W3C PROV-DM (2013)](https://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-derivation) разделяют происхождение производного материала и его редакции. Это полезный принцип для журнала источников, но запись о происхождении сама по себе не подтверждает истинность тезиса.
+Разделы 5.2.1 и 5.2.2 модели [W3C PROV-DM (2013)](https://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-derivation) разделяют происхождение производного материала и его редакции. Это помогает записывать, откуда взялась новая формулировка и как она менялась. Но такая запись сама по себе не доказывает, что исходное утверждение верно.
 
 ## 2. Сравните смысл, а не длину перевода
 
@@ -16,25 +16,25 @@
 - при каком условии;
 - разрешено, обязательно или запрещено;
 - количество и единица;
-- ограничение области действия: «только», «для всех», «не».
+- на кого или на что распространяется правило: не потерялись ли слова «только», «для всех» или «не».
 
 **Вымышленный пример:** правило учебной мастерской — «Во время занятия можно прикрепить одну бумажную скрепку только к листу без надписей».
 
-Исправный английский вариант: “During the session, you may attach one paper clip only to a sheet without writing.”
+Английский вариант с тем же смыслом: “During the session, you may attach one paper clip only to a sheet without writing.”
 
 Вариант “Attach a paper clip to any sheet” меняет разрешение на указание и убирает ограничение. Даже если он короче, это не равнозначная инструкция.
 
 ## 3. Обновляйте обе версии после изменения источника
 
-Если в новой редакции «лист без надписей» заменили на «неиспользованный лист», обе версии нужно перечитать и сопоставить с новой редакцией. Эти выражения могут иметь разную область применения. Не переносите автоматически прежний допуск на следующий текст.
+Если в новой редакции «лист без надписей» заменили на «неиспользованный лист», обе версии нужно перечитать и сопоставить с новой редакцией. Эти выражения могут обозначать разные листы. Не переносите прежнюю отметку проверки автоматически: сначала сверьте новые слова и условия.
 
-Если изменилось только оформление, можно сохранить формулировку после проверки, что существенные условия не изменились. Пара языковых версий относится к одной теме; новый заголовок или язык сам по себе не создаёт нового тезиса.
+Если изменилось только оформление, можно сохранить формулировку после проверки, что существенные условия не изменились. Если смысл и исходная редакция совпадают, это один тезис на двух языках, даже с разными заголовками.
 
-## 4. Назовите статус и границу результата
+## 4. Скажите, что уже проверено, а что ещё нет
 
-Пишите «проверка запрошена», если есть только запрос; «проверено» — когда имеется подходящий результат проверки. Отдельно обозначайте расчётную оценку, прямое наблюдение и недостающие сведения.
+Пишите «проверка запрошена», если есть только запрос; «проверено» — когда имеется подходящий результат проверки. Отдельно укажите, что рассчитали или оценили, что наблюдали сами и чего пока не знаете.
 
-Не кодируйте важные статусы только цветом. Добавляйте слова или другие понятные видимые признаки. [WCAG 2.2, критерий 1.4.1 Use of Color](https://www.w3.org/TR/2024/REC-WCAG22-20241212/#use-of-color) формулирует этот принцип для веб-контента. В данном чек-листе это ориентир для редакционного дизайна, а не заявление о соответствии готового материала стандарту.
+Не обозначайте важный статус проверки только цветом. Добавьте слова, например «Проверено» или «Ещё не проверено», либо другой понятный видимый признак. [WCAG 2.2, критерий 1.4.1 Use of Color](https://www.w3.org/TR/2024/REC-WCAG22-20241212/#use-of-color) формулирует этот принцип для веб-контента. В данном чек-листе это ориентир для редакционного дизайна, а не заявление о соответствии готового материала стандарту.
 
 Наконец, различайте число подготовленных материалов, число прошедших проверку и наблюдение за тем, чему научился человек. Одно измерение не заменяет другое.
 
@@ -45,7 +45,7 @@
 - У обеих версий одна исходная редакция и проверяемый фрагмент.
 - Все существенные условия, числа, единицы и ограничения сохранены.
 - Если источник изменился, обе версии перепроверены.
-- Статус назван словами, запрос не выдан за результат.
+- Понятно, что только запрошено, а что подтверждено результатом проверки.
 - Всё неизвестное отмечено как неизвестное.
 - Права на материалы и фактический вид готового текста проверяются отдельно.
 
@@ -59,9 +59,9 @@ How to preserve a source's meaning when making a short text, card or caption in 
 
 ## 1. Start with one exact edition
 
-Record the source claim, source title, date or version, section and relevant passage. If the document changes, check that passage again. Do not replace the earlier source with a similar text solely because their titles match.
+Record the original statement or rule, source title, date or version, section and exact words you rely on. If the document changes, check that passage again. Do not replace the earlier source with a similar text solely because their titles match.
 
-Sections 5.2.1 and 5.2.2 of [W3C PROV-DM (2013)](https://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-derivation) distinguish derivation relationships and revisions. This is a useful idea for a source log, but recording provenance does not itself establish that a claim is true.
+Sections 5.2.1 and 5.2.2 of [W3C PROV-DM (2013)](https://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-derivation) distinguish derivation relationships and revisions. This helps record where new wording came from and how it changed. But that record alone does not show that the original statement is true.
 
 ## 2. Compare meaning, not translation length
 
@@ -71,7 +71,7 @@ Check five elements in each language:
 - under which condition;
 - permission, obligation or prohibition;
 - quantity and unit;
-- scope restrictions such as “only,” “all” or negation.
+- who or what the rule applies to: have words like “only,” “all” or “not” been preserved?
 
 **Fictional example:** a workshop rule says, “During the session, you may attach one paper clip only to a sheet without writing.”
 
@@ -81,15 +81,15 @@ A meaning-preserving Russian version: «Во время занятия можн�
 
 ## 3. Recheck both versions after a source revision
 
-If “sheet without writing” becomes “unused sheet” in a revised source, reread both language versions and compare them with that edition. The expressions can have different scopes. Do not automatically carry an earlier approval to new wording.
+If “sheet without writing” becomes “unused sheet” in a revised source, reread both language versions and compare them with that edition. The two expressions may describe different sheets. Do not carry the earlier check over automatically: first compare the new wording and conditions.
 
-If only formatting changed, wording can remain after confirming that the substantive conditions are unchanged. Two language versions belong to one content family; a new hook or language does not itself create a new claim.
+If only formatting changed, wording can remain after confirming that the substantive conditions are unchanged. If the meaning and source edition match, it is one claim in two languages, even with different titles.
 
-## 4. Name the status and the boundary of a result
+## 4. Say what has been checked and what has not
 
-Write “check requested” when there is only a request, and “checked” when the corresponding check result exists. Mark calculated estimates, direct observations and missing information separately.
+Write “check requested” when there is only a request, and “checked” when the corresponding check result exists. Separately note what you calculated or estimated, what you observed directly, and what you still do not know.
 
-Do not use color as the sole carrier of important status information. Include wording or another meaningful visible cue. [WCAG 2.2, Success Criterion 1.4.1 Use of Color](https://www.w3.org/TR/2024/REC-WCAG22-20241212/#use-of-color) states this principle for web content. It is a design reference here, not a claim that a finished item conforms to the standard.
+Do not show an important check status by color alone. Add words such as “Checked” or “Not checked yet”, or another meaningful visible cue. [WCAG 2.2, Success Criterion 1.4.1 Use of Color](https://www.w3.org/TR/2024/REC-WCAG22-20241212/#use-of-color) states this principle for web content. It is a design reference here, not a claim that a finished item conforms to the standard.
 
 Finally, distinguish the number of materials prepared, the number that passed review, and observations of what someone learned. One measure does not substitute for another.
 
@@ -100,7 +100,7 @@ Finally, distinguish the number of materials prepared, the number that passed re
 - Both versions point to one exact source edition and checkable passage.
 - Essential conditions, quantities, units and restrictions remain intact.
 - Both versions have been checked against a revised source.
-- Status is explicit in words; a request is not presented as an outcome.
+- It is clear what was only requested and what a check result confirms.
 - Unknown information stays marked as unknown.
 - Rights and the actual appearance of the final text are checked separately.
 
