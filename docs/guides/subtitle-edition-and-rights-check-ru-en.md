@@ -22,7 +22,7 @@ This bilingual practice guide complements [One claim, two languages](one-claim-t
 Редактор заявил, что в новой редакции ролика изменился только финальный призыв. Сверка текста подтверждает только изменения в тексте.
 
 - **Источник тезиса:** прежнюю проверку можно использовать после подтверждения той же редакции источника, фрагмента и условий.
-- **Права:** прежнюю проверку можно использовать только при подтверждённой идентичности конкретного изображения, голоса или другого материала и неизменном объёме разрешения. Новая вставка либо неизвестная связь с прежним материалом требует отдельной проверки. Хеш помогает установить идентичность, но не является разрешением.
+- **Права:** прежнюю проверку можно использовать только при подтверждённой идентичности конкретного изображения, голоса или другого материала и неизменном объёме разрешения. Новая вставка либо неизвестная связь с прежним материалом требует отдельной проверки. Хеш помогает установить идентичность, но не является разрешением. Для каждой площадки и редакции отдельно запишите материал, предполагаемый способ использования и свидетельство, что оно допускается. Например, в вымышленной карточке разрешён только внутренний учебный просмотр или площадка А; отметка редактора о выпуске на площадке Б не расширяет это разрешение. Если допустимость Б не подтверждена, Б — HOLD, даже при совпадении файла. Это пример проверки границ разрешения, не правовое заключение.
 - **Финальный ролик:** отдельно закрепите новую версию и идентификатор или контрольную сумму. Полностью просмотрите и прослушайте именно её. Сверьте смысл, произношение, начало и конец реплик, адрес и финальный призыв.
 - **Выпуск:** старый допуск и факт готовности текста не разрешают публиковать другой файл. Решение о выпуске отдельное.
 
@@ -31,7 +31,7 @@ This bilingual practice guide complements [One claim, two languages](one-claim-t
 | Проверяемое | Результат |
 |---|---|
 | Тезис, версия источника, соответствующие строки RU/EN | Совпадает / изменён / неизвестно |
-| Материал и разрешённое использование по каждой вставке | Подтверждено / неизвестно |
+| Материал, редакция, площадка и разрешённое использование по каждой вставке | Подтверждено / неизвестно |
 | Точная пара «ролик — субтитры», новый хеш или ID | Связана / не связана / неизвестно |
 | Содержание и границы слышимой речи, финальная фраза | Проверено человеком / дефект / не проверено |
 | Решение для этой версии | Годится для следующей стадии / исправить конкретный дефект / HOLD |
@@ -60,7 +60,7 @@ The slash denotes an illustrative line break, not verified timing. Correct text 
 An editor reports that the new video revision changes only the closing call to action. A text comparison establishes only changes within the text.
 
 - **Claim source:** reuse the prior check after verifying the same source edition, supporting passage and conditions.
-- **Usage rights:** reuse prior rights evidence only when the exact image, voice or other asset and its permitted use are confirmed unchanged. A new insert or an unknown relationship to the earlier asset requires separate review. A hash helps identify an asset; it is not permission.
+- **Usage rights:** reuse prior rights evidence only when the exact image, voice or other asset and its permitted use are confirmed unchanged. A new insert or an unknown relationship to the earlier asset requires separate review. A hash helps identify an asset; it is not permission. For each destination and revision, record the asset, intended use and evidence that the use is permitted. For example, a fictional rights card covers internal training viewing only or destination A; an editor's release approval for destination B does not expand that permission. If use at B is unverified, B remains on HOLD even when the file matches. This is a permission-scope exercise, not a legal conclusion.
 - **Final video:** record the exact new revision and its ID or checksum. Watch and listen to that revision in full. Check meaning, pronunciation, cue boundaries, address and the closing call to action.
 - **Release:** earlier acceptance and text readiness do not authorize publication of another file. Release is a separate decision.
 
@@ -69,7 +69,7 @@ An editor reports that the new video revision changes only the closing call to a
 | Check | Result |
 |---|---|
 | Claim, source edition, matching RU/EN cues | Same / changed / unknown |
-| Asset and permitted use for each insert | Confirmed / unknown |
+| Asset, revision, destination and permitted use for each insert | Confirmed / unknown |
 | Exact video-caption pair, new hash or ID | Bound / not bound / unknown |
 | Actual speech and cue boundaries, closing line | Human-checked / defect / not checked |
 | Decision for this revision | Ready for next stage / repair a specific defect / HOLD |
