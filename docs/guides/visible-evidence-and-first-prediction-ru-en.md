@@ -45,7 +45,7 @@ This practice complements [Independent review literacy](independent-review-liter
 - альтернативное объяснение;
 - конкретную проверку, при которой вы измените мнение.
 
-Сохраните исходную запись неизменной. Если хотите сравнить её с ответом ИИ, сначала отправьте только вымышленный исходный список, без ключа и без своего ответа. Ответ ИИ храните отдельно.
+Сохраните исходную запись неизменной. Если хотите сравнить её с ответом ИИ, сначала отправьте только вымышленный исходный список, без ключа и без своего ответа. Ответ ИИ храните отдельно. Если хотите выполнить дополнительную проверку вероятности, до раскрытия отдельно запишите число от 0 до 1 для события «В папке А есть все три требуемых материала». Не присваивайте вероятность задним числом.
 
 <details>
 <summary>Развязка после записи прогноза</summary>
@@ -54,11 +54,11 @@ This practice complements [Independent review literacy](independent-review-liter
 
 Верная догадка до проверки не равна подтверждённому знанию. Ответ UNKNOWN с объяснением, что необходимо проверить, был обоснован. Сверьте исходную запись с результатом, не переписывая её задним числом.
 
-</details>
-
 **Что именно опроверг один пример?** Если исходная гипотеза до раскрытия звучала «любая папка со списком из трёх или более пунктов содержит все три нужных открывающихся материала», то вымышленная Б с четырьмя пунктами и недоступным материалом — контрпример к этому общему правилу. Но А проходит проверку: нельзя заключать, что все такие папки неполны. Более узкое утверждение только о списках ровно из трёх пунктов не опровергается примером Б: он вне его условий. Единственный успешный пример А согласуется с узким утверждением, но не доказывает его для всех папок. Сохраните исходную гипотезу и фактическую проверку отдельно; суженную после опыта гипотезу пометьте как новую, ещё не подтверждённую.
 
-**Дополнительная арифметическая проверка вероятностей.** До раскрытия можно отдельно записать вероятность одного двоичного события: «В папке А есть все три требуемых материала». Пусть два вымышленных прогноза заранее дали 0,7 и 0,9 (70% и 90%). После проверки обозначьте подтверждённое «да» как 1, «нет» как 0. Квадрат ошибки — (p − исход)². При «да» ошибки составят 0,09 и 0,01; при «нет» — 0,49 и 0,81. Меньше — лучше для конкретного исхода; более уверенный прогноз дороже ошибается. Для набора заранее заданных разных случаев, одинакового для двух способов прогноза, можно усреднить такую квадратичную ошибку (двоичный вариант оценки Брайера). Один случай не доказывает калибровку вероятностей. Если прогноз или проверенный исход отсутствует, отметьте UNKNOWN, а не подставляйте 0 или 0,5; сравнивайте только точно сопоставимые пары и укажите пропуски. Здесь оцениваются вымышленные прогнозы, не люди или реальные модели.
+**Дополнительная арифметическая проверка вероятностей.** Если вероятность события «В папке А есть все три требуемых материала» записана до раскрытия, сопоставьте её с исходом. После раскрытия это уже не независимый прогноз. Пусть два вымышленных прогноза заранее дали 0,7 и 0,9 (70% и 90%). После проверки обозначьте подтверждённое «да» как 1, «нет» как 0. Квадрат ошибки — (p − исход)². При «да» ошибки составят 0,09 и 0,01; при «нет» — 0,49 и 0,81. Меньше — лучше для конкретного исхода; более уверенный прогноз дороже ошибается. Для набора заранее заданных разных случаев, одинакового для двух способов прогноза, можно усреднить такую квадратичную ошибку (двоичный вариант оценки Брайера). Один случай не доказывает калибровку вероятностей. Если прогноз или проверенный исход отсутствует, отметьте UNKNOWN, а не подставляйте 0 или 0,5; сравнивайте только точно сопоставимые пары и укажите пропуски. Здесь оцениваются вымышленные прогнозы, не люди или реальные модели.
+
+</details>
 
 ### 3. Завтра проверьте перенос без подсказки
 
@@ -116,7 +116,7 @@ Before revealing the outcome, record:
 - an alternative explanation;
 - a concrete check that would change your view.
 
-Preserve that first record unchanged. If comparing with AI, provide only the fictional initial lists, not the answer key or your prediction. Keep any AI response separate.
+Preserve that first record unchanged. If comparing with AI, provide only the fictional initial lists, not the answer key or your prediction. Keep any AI response separate. If you want to try the optional probability check, record a number from 0 to 1 for the event “Folder A contains all three required materials” before revealing the result. Do not assign a probability in hindsight.
 
 <details>
 <summary>Reveal after recording your prediction</summary>
@@ -125,11 +125,11 @@ In this fictional outcome all three required materials in A open and match the r
 
 A lucky guess before checking is not established knowledge. UNKNOWN with a specific verification needed was justified. Compare the original record with the outcome rather than rewriting it in hindsight.
 
-</details>
-
 **What exactly did one counterexample refute?** Suppose the prereveal hypothesis was “Every folder with a list of at least three entries contains all three required usable materials.” Fictional B has four entries and an unavailable item, so it refutes that universal rule as stated. A still passes; this does not establish that every such folder fails. A narrower rule about lists of exactly three entries is not refuted by B, which falls outside that scope. A's one success is consistent with the narrower rule, not proof of it for all folders. Preserve the original hypothesis and observed check separately; label any narrower post-reveal hypothesis as a new one that has not yet been established.
 
-**Optional probability arithmetic.** Before the reveal, state a probability for one yes/no event: “Folder A contains all three required materials.” Suppose two fictional forecasts recorded 0.7 and 0.9 (70% and 90%) beforehand. After checking, encode verified yes as 1 and no as 0. Squared error is (p − outcome)². For yes the errors are 0.09 and 0.01; for no they are 0.49 and 0.81. Lower is better for that specific outcome; a more confident forecast pays a larger cost when wrong. Across a prespecified set of distinct cases shared by both forecasting methods, average these squared errors (the binary form of the Brier score). One case does not establish probability calibration. If a forecast or verified outcome is missing, mark it UNKNOWN rather than substituting 0 or 0.5; compare exactly matched pairs and report missing cases. This scores fictional forecasts, not people or real models.
+**Optional probability arithmetic.** If you recorded a probability for the event “Folder A contains all three required materials” before the reveal, compare it with the outcome. A probability assigned after the reveal is not an independent forecast. Suppose two fictional forecasts recorded 0.7 and 0.9 (70% and 90%) beforehand. After checking, encode verified yes as 1 and no as 0. Squared error is (p − outcome)². For yes the errors are 0.09 and 0.01; for no they are 0.49 and 0.81. Lower is better for that specific outcome; a more confident forecast pays a larger cost when wrong. Across a prespecified set of distinct cases shared by both forecasting methods, average these squared errors (the binary form of the Brier score). One case does not establish probability calibration. If a forecast or verified outcome is missing, mark it UNKNOWN rather than substituting 0 or 0.5; compare exactly matched pairs and report missing cases. This scores fictional forecasts, not people or real models.
+
+</details>
 
 ### 3. Check transfer tomorrow without hints
 
