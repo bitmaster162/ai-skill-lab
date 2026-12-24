@@ -51,7 +51,14 @@
 | Сегодня, после подсказки | | | | Да / нет |
 | Завтра, новая задача | | | | Нет |
 
-Для самооценки: 0 — нет ответа; 1 — ответ есть, но основания нет; 2 — ответ связан с конкретными проверяемыми условиями. Отметьте отдельно факт, который требует проверки. Эта простая шкала нужна для практики. Её точность как научного теста не проверена.
+<details>
+<summary>Завтрашняя сверка: откройте только после самостоятельной записи</summary>
+
+A: 96 ÷ 8 = 12; B: 65 ÷ 5 = 13. Значит, A дешевле за одну карточку. Слово «качество проверено» не доказывает лучшего качества без сведений о предмете и результате проверки. Сохраните первую запись; отдельно отметьте совпадение каждого из двух ответов со сверкой и любые исправления.
+
+</details>
+
+Оцените правильность каждого ответа отдельно от качества обоснования. Для обоснования: 0 — нет ответа; 1 — ответ есть, но основания нет; 2 — ответ связан с конкретными проверяемыми условиями. Даже ответ с обоснованием может быть ошибочным. Отметьте отдельно факт, который требует проверки. Эта простая шкала нужна для практики; её точность как научного теста не проверена. Одна новая задача не доказывает устойчивый навык.
 
 ## English
 
@@ -104,7 +111,14 @@ Example log:
 | Today, after a hint | | | | Yes / no |
 | Tomorrow, a new task | | | | No |
 
-For self-assessment: 0 — no answer; 1 — answer without a reason; 2 — answer grounded in concrete, checkable conditions. Separately note any fact that needs verification. This simple scale is for practice. Its accuracy as a scientific test has not been established.
+<details>
+<summary>Tomorrow's answer check: open only after making your own record</summary>
+
+A: 96 ÷ 8 = 12; B: 65 ÷ 5 = 13. Kit A therefore costs less per card. “Quality checked” does not establish better quality without information on what was checked and the result. Keep your first record; separately mark whether each of the two answers matches the check and any corrections.
+
+</details>
+
+Assess the correctness of each answer separately from the quality of its reason. For reasoning: 0 — no answer; 1 — answer without a reason; 2 — answer grounded in concrete, checkable conditions. An answer can have a reason and still be wrong. Separately note any fact that needs verification. This simple scale is for practice; its accuracy as a scientific test has not been established. One new task does not establish a durable skill.
 
 ## Research background / Научный контекст
 
