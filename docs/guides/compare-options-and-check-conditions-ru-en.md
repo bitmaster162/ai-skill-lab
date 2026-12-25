@@ -38,7 +38,7 @@ A bilingual, five-minute practice for adult learners. It extends [Independent re
 4. Оба подходят; А предпочтителен (15 вместо 18 минут).
 5. А подходит; Б не подходит. Это не тот же статус, что отсутствие подтверждения.
 
-Для проверки одного изменения: 1 ↔ 2 или 3 ↔ 4 — меняется только факт об офлайн-работе; 1 ↔ 3 или 2 ↔ 4 — только предпочтение. Строка 5 отдельно показывает разницу между неизвестным и подтверждённым отрицательным фактом (сравните 1 ↔ 5). В паре 1 ↔ 4 выбран A в обоих случаях, но основания различны. Такое сравнение не позволяет отделить влияние каждого изменения. Вы сравниваете заданные свойства, а не доказываете фактическую пользу обучения.
+Для проверки одного изменения: 1 ↔ 2 или 3 ↔ 4 — меняется только факт об офлайн-работе; 1 ↔ 3 или 2 ↔ 4 — только предпочтение. Строка 5 отдельно показывает разницу между неизвестным и подтверждённым отрицательным фактом (сравните 1 ↔ 5). В паре 1 ↔ 4 выбран A в обоих случаях, но основания различны. Такое сравнение не позволяет отделить влияние каждого изменения. Сравните ещё пары 1 ↔ 3 и 2 ↔ 4: одно и то же изменение предпочтения в первой паре не меняет выбор, во второй меняет Б на А. Значит, эффект предпочтения в этой заданной таблице зависит от подтверждения обязательного условия. Проверка одного фактора только при исходном состоянии может скрыть такое взаимодействие. В реальном эксперименте проверяют комбинации уровней и оценивают неопределённость; эта таблица иллюстрирует логическую зависимость, не статистический эффект ([NIST, взаимодействия факторов](https://itl.nist.gov/div898/handbook/ppc/section4/ppc423.htm)). Вы сравниваете заданные свойства, а не доказываете фактическую пользу обучения.
 
 </details>
 
@@ -103,7 +103,7 @@ Case 1 is the baseline; compare four additional versions. The mandatory conditio
 4. Both are eligible; A is preferred (15 versus 18 minutes).
 5. A is eligible; B is ineligible. This is not the same status as missing confirmation.
 
-To isolate a single change, compare 1 ↔ 2 or 3 ↔ 4 for the offline fact, and 1 ↔ 3 or 2 ↔ 4 for the preference. Row 5 separately illustrates unknown versus confirmed negative evidence (compare 1 ↔ 5). Rows 1 and 4 both select A, but for different reasons. Comparing them does not isolate either change. You are comparing stated properties, not establishing actual learning effectiveness.
+To isolate a single change, compare 1 ↔ 2 or 3 ↔ 4 for the offline fact, and 1 ↔ 3 or 2 ↔ 4 for the preference. Row 5 separately illustrates unknown versus confirmed negative evidence (compare 1 ↔ 5). Rows 1 and 4 both select A, but for different reasons. Comparing them does not isolate either change. Compare 1 ↔ 3 with 2 ↔ 4: the same preference change does not change the selection in the first pair but switches B to A in the second. The preference effect in this stated table therefore depends on whether the mandatory condition has been verified. A one-factor check only at baseline can miss such an interaction. Real experiments test combinations of factor levels and quantify uncertainty; this table illustrates a logical dependency, not a statistical effect ([NIST, factor interactions](https://itl.nist.gov/div898/handbook/ppc/section4/ppc423.htm)). You are comparing stated properties, not establishing actual learning effectiveness.
 
 </details>
 
