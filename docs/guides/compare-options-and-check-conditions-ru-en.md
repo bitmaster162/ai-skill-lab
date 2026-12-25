@@ -1,6 +1,6 @@
 # Сравните варианты и проверьте условия / Compare options and verify conditions
 
-A bilingual, five-minute practice for adult learners. It extends [Independent review literacy](independent-review-literacy-ru-en.md) and [One claim, two languages](one-claim-two-languages-ru-en.md). Everything below is fictional. Do not use real account settings, client records or confidential documents.
+A bilingual, five-minute practice for adult learners. It extends [Independent review literacy](independent-review-literacy-ru-en.md) and [One claim, two languages](one-claim-two-languages-ru-en.md). The practice cases are fictional; the documented service-limit example is labelled and dated. Do not use real account settings, client records or confidential documents.
 
 ## Русский
 
@@ -58,6 +58,8 @@ A bilingual, five-minute practice for adult learners. It extends [Independent re
 Допустим третий вариант. Первые два без наблюдения одинаково необоснованны. Условие из документа не сообщает, выполнено ли оно сейчас. Совпадение названия продукта не разрешает переносить свойство Pro на Basic.
 
 </details>
+
+**Пример проверки реальных условий (справка на 25.12.2026).** Лимит размера файла не равен лимиту его анализа. Например, аудиофайл 8 минут и 10 МБ укладывается в указанное OpenAI ограничение 512 МБ, но превышает отдельную границу 6 минут для GPT-6 Instant в Chat; GPT-6.2 в Chat не поддерживает распознавание загруженных записей ([справка OpenAI](https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt)). Согласно справке Gemini Apps обычный общий лимит аудио 10 минут, расширенный 3 часа относится к AI Pro/Ultra ([Google](https://support.google.com/gemini/answer/14903178)). Перед выбором инструмента проверьте формат, размер, длительность, модель, тариф и среду; успешное прикрепление не доказывает, что вся запись распознана. Это пример заявленных условий, не тест конкретных аккаунтов и не совет покупать подписку.
 
 ### 4. Подсказка и проверка
 
@@ -123,6 +125,8 @@ Which reply is justified?
 Only the third reply is justified. The first two are equally unsupported without an observation. A documented condition does not establish whether it is satisfied now. A shared product name does not justify transferring a Pro property to Basic.
 
 </details>
+
+**Documented conditions (checked 25 Dec 2026).** A file-size limit is not an analysis-duration limit. An eight-minute, 10 MB audio file falls below OpenAI’s stated 512 MB ceiling but exceeds the separate six-minute duration cap for GPT-6 Instant in Chat; GPT-6.2 in Chat lacks uploaded-audio understanding and transcription ([OpenAI documentation](https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt)). Gemini Apps documents a standard total audio duration of 10 minutes, extended to three hours on AI Pro or Ultra ([Google](https://support.google.com/gemini/answer/14903178)). Recheck format, size, duration, model, plan and surface before choosing. Successful attachment does not prove that the whole recording was understood. This compares published conditions, not specific accounts, and is not a subscription recommendation.
 
 ### 4. Hint and review
 
