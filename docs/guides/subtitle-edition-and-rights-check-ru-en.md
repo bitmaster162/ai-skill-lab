@@ -50,6 +50,8 @@ This bilingual practice guide complements [One claim, two languages](one-claim-t
 
 **Самопроверка:** если в таблице выше изменить только первый английский перенос строки, нужен ли новый источник тезиса? Ответ: не обязательно, если содержание и источник действительно те же. Но тайминг, читаемость и фактическое медиа новой редакции остаются отдельной проверкой.
 
+**Проверка ограничения на узком экране.** Для готовой редакции посмотрите кадр в масштабе 320 пикселей по ширине и с типичными элементами интерфейса проигрывателя. Вымышленный исходный тезис — «Метод может помочь в этих условиях». Если условие исчезло за краем кадра или скрыто полосой управления, это меняет смысл: HOLD даже при верном тексте файла субтитров. Если этап «Проверка» ошибочно показан как «Проверено», также HOLD. Если полная фраза и корректный статус видны, засчитывайте лишь визуальную проверку данного кадра; просмотр всех переходов, слуховая сверка, права и разрешение на выпуск остаются отдельными. 320 пикселей — локальный практический тест; [WCAG 2.2 SC 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) задаёт ориентир для веб-макета и предусматривает исключение для двумерного содержимого, включая видео. Этот тест не устанавливает соответствие WCAG.
+
 ## English
 
 ### 1. Compare meaning first, then cues
@@ -97,6 +99,8 @@ Do not present legible captions or automated transcription as human listening. W
 **Fictional boundary check:** positive cue length and correct order do not establish that cues fit the final video. In a fictional new 6.0-second revision, the 4.0–6.8-second cue is internally valid but extends past the video. Mark HOLD if a boundary is violated or the exact final timeline is unknown; do not truncate the cue automatically. Even an in-bounds cue is not proof of synchronisation with audible speech.
 
 **Self-check:** if only the first English line break changes, is a new claim source required? Not necessarily, if the claim and its exact source truly remain the same. Timing, legibility and the actual new media still require separate review.
+
+**Check the qualifier on a narrow screen.** Inspect the exact rendered edition at 320 pixels wide and with typical player controls. Fictional source claim: “A method may help in this setting.” If the qualifier is cropped or covered by player controls, the meaning changes: HOLD even when the caption file is textually correct. An incorrect “Verified” badge in place of “Checking” also yields HOLD. If the full phrase and correct status remain visible, credit only that frame's visual check; transition review, listening, rights and release authorization remain separate. The 320-pixel exercise is a local practical test; [WCAG 2.2 SC 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) concerns web layout and includes exceptions for two-dimensional content such as video. This exercise does not establish WCAG conformance.
 
 ## Method boundary / Границы метода
 
