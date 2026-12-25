@@ -18,6 +18,8 @@ This practice complements [Independent review literacy](independent-review-liter
 
 Если нужна подсказка, попросите ИИ работать только с этим макетом. Пусть он назовёт исходную строку, варианты трактовки и отдельную проверку для каждого неизвестного. Не просите угадывать нечитаемый символ.
 
+**Если вы позже попробуете это с безопасным учебным изображением:** храните исходный фрагмент и распознанный текст отдельно. Например, в формате [ALTO](https://www.loc.gov/standards/alto/techcenter/layout.html) оценка уверенности OCR для слова (WC) растёт от 0 к 1, а оценка для символа (CC) — наоборот: 0 означает уверенность, 9 — неопределённость. Это разные показатели распознавания, а не доказательство того, что именно напечатано. Даже уверенный ответ о времени не снимает UNKNOWN, пока не проверен читаемый фрагмент; отсутствие оценки не означает нулевую уверенность.
+
 <details>
 <summary>Ключ после самостоятельной попытки</summary>
 
@@ -88,6 +90,8 @@ Imagine five lines of a notice. A safe text mockup stands in for a real image.
 Before asking AI, answer where, on which day, at what exact time, and what to bring. Cite a line number for each and choose one label: **visible / inferred / cannot determine**.
 
 If you want a hint, ask AI to use only this mockup. Have it name the source line, possible interpretations and a separate verification for each unknown. Do not ask it to guess an unreadable character.
+
+**If you later try this with a safe practice image:** keep the original crop and recognized text separate. In the [ALTO format](https://www.loc.gov/standards/alto/techcenter/layout.html), for example, OCR word confidence (WC) increases from 0 to 1, while character confidence (CC) uses the reverse direction: 0 means confident and 9 uncertain. These are different recognition scores, not proof of what is printed. Even a confident answer about the time does not remove UNKNOWN until a legible crop has been checked; a missing score does not mean zero confidence.
 
 <details>
 <summary>Key after your independent attempt</summary>
