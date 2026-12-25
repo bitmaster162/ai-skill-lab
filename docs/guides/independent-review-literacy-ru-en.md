@@ -60,6 +60,8 @@ A: 96 ÷ 8 = 12; B: 65 ÷ 5 = 13. Значит, A дешевле за одну �
 
 Оцените правильность каждого ответа отдельно от качества обоснования. Для обоснования: 0 — нет ответа; 1 — ответ есть, но основания нет; 2 — ответ связан с конкретными проверяемыми условиями. Даже ответ с обоснованием может быть ошибочным. Отметьте отдельно факт, который требует проверки. Эта простая шкала нужна для практики; её точность как научного теста не проверена. Одна новая задача не доказывает устойчивый навык.
 
+Если хотите отдельно тренировать точность уверенности, заранее определите её как вероятность, что именно выбранный ответ окажется правильным. После сверки переведите 0–100 в число p от 0 до 1, а проверенный исход — в y=1 для верного ответа или y=0 для неверного. Простой двоичный показатель Брайера — среднее (p − y)² по проверяемым независимым попыткам; меньше — лучше. При уверенности 80% вклад верного ответа равен 0,04, неверного — 0,64. Не оценивайте непроверяемые ответы как ошибочные; покажите число исключённых и не смешивайте ответы до подсказки с ответами после неё. Для проверки калибровки на серии новых вопросов сравните частоту правильных ответов с заранее указанной уверенностью (например, из десяти ответов с 80% верны восемь). Два примера не позволяют заключить, что уверенность откалибрована. Метод оценки вероятностных прогнозов описан [Национальной метеослужбой США](https://www.weather.gov/media/owp/oh/rfcdev/docs/Glossary_Forecast_Verification_Metrics.pdf), его адаптация здесь учебная, не психометрический диагноз.
+
 ## English
 
 **Goal.** In 10–15 minutes, practise separating an answer, its evidence, and your own understanding. This is a learning exercise, not a promise that AI or a person will become more accurate.
@@ -119,6 +121,8 @@ A: 96 ÷ 8 = 12; B: 65 ÷ 5 = 13. Kit A therefore costs less per card. “Qualit
 </details>
 
 Assess the correctness of each answer separately from the quality of its reason. For reasoning: 0 — no answer; 1 — answer without a reason; 2 — answer grounded in concrete, checkable conditions. An answer can have a reason and still be wrong. Separately note any fact that needs verification. This simple scale is for practice; its accuracy as a scientific test has not been established. One new task does not establish a durable skill.
+
+To practise accuracy of confidence separately, define confidence in advance as the probability that the chosen answer is correct. After checking, convert 0–100 to p between 0 and 1; set y=1 for a verified correct answer or y=0 for a verified wrong answer. The standard binary Brier score is the mean (p − y)² across independently attempted, evaluable answers; lower is better. At 80% confidence, a correct answer contributes 0.04 and a wrong one contributes 0.64. Do not treat unevaluable answers as wrong; report their count, and keep pre-hint and post-hint answers separate. To inspect calibration across many fresh questions, compare the proportion correct with previously recorded confidence (e.g., eight of ten 80%-confidence answers correct). Two examples cannot establish calibration. This probability-forecast scoring method is documented by the [US National Weather Service](https://www.weather.gov/media/owp/oh/rfcdev/docs/Glossary_Forecast_Verification_Metrics.pdf); its adaptation here is a practice tool, not a psychometric diagnosis.
 
 ## Research background / Научный контекст
 
