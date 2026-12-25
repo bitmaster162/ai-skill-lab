@@ -17,7 +17,7 @@
 
 ## Reproduce safely
 
-Run on a disposable copy with Python 3.11+ and the already-available `cryptography==46.0.4` dependency. **Do not install packages on the Windows production host** to run this demonstration.
+Run on a disposable copy with Python 3.11+ and the already-available `cryptography==50.0.2` dependency. **Do not install packages on the Windows production host** to run this demonstration.
 
 ```bash
 python -I -B run_tests.py

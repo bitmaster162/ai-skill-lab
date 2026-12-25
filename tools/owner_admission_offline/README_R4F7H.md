@@ -13,7 +13,7 @@ The R4F7F `MARK_READY_ONLY` code and `AI_SKILL_LAB_OWNER_ADMISSION_V1\x00` signa
 
 ## Execution
 
-On a disposable offline copy with Python and the locally available `cryptography==46.0.4`:
+On a disposable offline copy with Python and the locally available `cryptography==50.0.2`:
 
 ```bash
 python -I -B run_tests.py
