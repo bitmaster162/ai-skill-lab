@@ -14,6 +14,8 @@
 
 Попросите ИИ: «Посчитай цену одной карточки в каждом наборе. Покажи, что известно из описания, какой вывод можно сделать и чего мы пока не знаем. Не придумывай недостающие сведения». Не воспринимайте авторитетную формулировку или красивое оформление как подтверждение. Если сравниваете два ответа, по возможности сначала прочитайте их без имени автора или названия ИИ, если это не важно для задачи. **Не убирайте** дату, цену, условия или исключения: они могут менять смысл.
 
+**Три публикации — не обязательно три свидетельства.** В вымышленном упражнении три канала сообщают об одном событии: первый ссылается на исходное наблюдение S, второй пересказывает S своими словами, третий переводит S. Сколько независимых первичных наблюдений здесь подтверждено? Одно, хотя сообщений три. Не требуйте буквального совпадения текста и не называйте повторение фейком. Если у третьего сообщения источник неизвестен, отметьте отдельную неизвестную связь, а не автоматически независимый источник. Если другой наблюдатель действительно независимо зафиксировал событие, это второе первичное свидетельство после проверки его происхождения. [W3C PROV-DM, §2.1.2](https://www.w3.org/TR/prov-dm/#section-entity-activity-derivation) описывает связь производного материала с исходным. Сначала сохраните пути происхождения, затем считайте подтверждённые исходные наблюдения; не судите о достоверности по количеству площадок. Это упражнение, не оценка реальной новости.
+
 ### 3. Запишите четыре вещи
 
 - **Ответ:** что вы выбрали?
@@ -75,6 +77,8 @@ Before receiving a hint, answer two questions: which kit costs less per card (A,
 ### 2. Check the basis, not the impression
 
 Ask AI: “Calculate the price of one card in each kit. Show what the descriptions tell us, what we can conclude and what we still do not know. Do not invent missing details.” Treat neither authoritative wording nor polished presentation as confirmation. When comparing two answers, if possible, read them first without the author's name or AI model name when that information does not matter to the task. **Keep** dates, prices, conditions and exceptions: they may change the meaning.
+
+**Three posts need not be three witnesses.** In a fictional exercise, three channels report an event: one cites original observation S, the second paraphrases S and the third translates S. How many independent primary observations have been established? One, although there are three posts. Do not require verbatim agreement or call repetition fake. If the third post's origin is unknown, record an unresolved relationship rather than automatically counting it as independent. If another observer independently recorded the event, there may be a second primary witness after checking provenance. [W3C PROV-DM, §2.1.2](https://www.w3.org/TR/prov-dm/#section-entity-activity-derivation) describes derivation from a prior entity. Preserve the provenance paths before counting verified origins; do not infer truth from platform count. This is an exercise, not an assessment of an actual news item.
 
 ### 3. Write down four things
 
