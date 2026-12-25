@@ -16,6 +16,8 @@
 
 Рядом с любой цифрой запишите: кто или что измерялось, событие, числитель и знаменатель, источник, время, условие проверки и предел вывода. Отметьте, если источник заинтересован в результате. Если данные об освоении отсутствуют, напишите «навык пока не измерен», а не переносите процент из другого показателя.
 
+**Зачем измерять ощущение и результат отдельно.** В рандомизированном исследовании вводных университетских занятий по физике (Deslauriers и соавт., 2019) при одинаковых учебных материалах активное обучение дало лучшие результаты проверки, хотя субъективное ощущение освоения было ниже ([первичная работа](https://pmc.ncbi.nlm.nih.gov/articles/PMC6765278/)). Это не испытание ИИ и не правило, что затруднение всегда полезно. В учебной пробе сначала сохраните оценку понятности, затем проверьте самостоятельный ответ по заранее заданному критерию; при необходимости сделайте отдельную новую проверку после паузы. Низкая оценка понятности помогает выяснить, нужна ли поддержка, но не заменяет оценку навыка. Не усложняйте задание только ради ощущения усилия.
+
 ## English
 
 A number becomes useful when the measured event and population are clear. A survey response, a completed form and an independent solution to a new exercise measure different things.
@@ -32,4 +34,6 @@ These groups can differ. Do not add these counts or compare the percentages as m
 
 For any number, record the measured population or event, numerator and denominator, source, time, test condition and limit of inference. Flag a source's interest in the result. If skill acquisition was not measured, say so rather than importing a percentage from another metric.
 
-All figures are invented for instruction; none describes an actual course, learner group, provider or study finding.
+**Why measure experience and performance separately?** In a randomized comparison of introductory college physics classes (Deslauriers et al., 2019), students given the same course materials did better on the learning assessment after active instruction while reporting a lower feeling of learning ([primary paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC6765278/)). This was not an AI trial and does not mean that difficulty is always beneficial. In a learning trial, preserve the clarity rating first, then score the independent answer against a predefined criterion; if needed, run a separate new check after a delay. A low clarity rating can signal a need for support, but cannot replace a skill measure. Do not make a task harder merely to create a feeling of effort.
+
+All figures in the fictional table are invented for instruction; none describes an actual course, learner group, provider or study finding.
