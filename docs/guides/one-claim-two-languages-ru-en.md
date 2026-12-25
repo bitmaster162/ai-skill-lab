@@ -24,6 +24,8 @@
 
 Вариант “Attach a paper clip to any sheet” меняет разрешение на указание и убирает ограничение. Даже если он короче, это не равнозначная инструкция.
 
+**Проценты.** Сохраняйте знаменатель, единицу, период и статус: цель или наблюдение. В вымышленном отчёте 99 из 100 успешных запросов = 99%: один запрос неуспешен, но это не обязательно минута недоступности. В другой вымышленной описи 99 из 100 минут соответствуют заранее заданному критерию: одна минута ему не соответствует. Одинаковое 99% не делает метрики взаимозаменяемыми. При 0/0 доля не определена. Перевод «99% uptime» вместо «99% successful requests» отклоните; если знаменатель или период неизвестен, отметьте UNKNOWN и запросите определение. Ни измерение, ни цель не подтверждают развёртывание, текущее состояние или право на действие. См. различие событийных и временных показателей в [Google SRE Workbook, Implementing SLOs](https://sre.google/workbook/implementing-slos/#what_to_measure_using_slis).
+
 ## 3. Обновляйте обе версии после изменения источника
 
 Если в новой редакции «лист без надписей» заменили на «неиспользованный лист», обе версии нужно перечитать и сопоставить с новой редакцией. Эти выражения могут обозначать разные листы. Не переносите прежнюю отметку проверки автоматически: сначала сверьте новые слова и условия.
@@ -78,6 +80,8 @@ Check five elements in each language:
 A meaning-preserving Russian version: «Во время занятия можно прикрепить одну бумажную скрепку только к листу без надписей».
 
 “Attach a paper clip to any sheet” changes permission to an instruction and removes the restriction. Being shorter does not make it equivalent.
+
+**Percentages.** Keep the denominator, unit, period and status (target or observation). In a fictional report, 99 successful requests out of 100 = 99%: one request failed, not necessarily one minute of downtime. Another fictional inventory records exactly 99 of 100 minutes meeting a predefined criterion: one minute did not. Identical percentages do not make these measures interchangeable. A 0/0 ratio is undefined. Reject translating “99% successful requests” as “99% uptime”; if the denominator or period is missing, record UNKNOWN and request the exact definition. Neither an observation nor a target establishes deployment, current state or action authority. See event- and time-based indicators in [Google SRE Workbook, Implementing SLOs](https://sre.google/workbook/implementing-slos/#what_to_measure_using_slis).
 
 ## 3. Recheck both versions after a source revision
 
