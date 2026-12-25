@@ -17,6 +17,8 @@ This bilingual practice guide complements [One claim, two languages](one-claim-t
 
 Косая черта здесь обозначает условный перенос строки. Это не проверка реальных тайм-кодов. Даже правильный текст не доказывает, что зритель услышит именно его.
 
+Если цель — доступность видео со звуком, текст реплик и полноценные субтитры для слабослышащих не одно и то же. При необходимости обозначьте говорящего и важные для понимания неречевые звуки. Например, в вымышленном уроке смысл фразы «переходим дальше» зависит от сигнала таймера; если сигнал действительно звучит, добавьте его синхронное текстовое обозначение. Не добавляйте звук, которого не было. Это отдельная редакторская проверка на основании [WCAG 2.2, SC 1.2.2](https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html), не утверждение о полном соответствии стандарту.
+
 ### 2. Не переносите допуск старой версии целиком
 
 Редактор заявил, что в новой редакции ролика изменился только финальный призыв. Сверка текста подтверждает только изменения в тексте.
@@ -37,6 +39,7 @@ This bilingual practice guide complements [One claim, two languages](one-claim-t
 | Точная пара «ролик — субтитры», новый хеш или ID | Связана / не связана / неизвестно |
 | Интервалы субтитров внутри точной итоговой шкалы времени | Подтверждено / за границей / неизвестно |
 | Содержание и границы слышимой речи, финальная фраза | Проверено человеком / дефект / не проверено |
+| Значимые неречевые звуки и идентификация говорящего, когда нужны (цель доступности) | Проверено / дефект / не применимо / неизвестно |
 | Решение для этой версии | Годится для следующей стадии / исправить конкретный дефект / HOLD |
 
 Не выдавайте читаемый субтитр или автоматическую расшифровку за слуховую проверку. Если важный звук, права или наблюдение неизвестны, остановитесь на подготовке. Не создавайте повторную редакцию только ради новой отметки о работе.
@@ -60,6 +63,8 @@ Give each claim a simple identifier and record the source edition, supporting pa
 
 The slash denotes an illustrative line break, not verified timing. Correct text does not establish what viewers will actually hear.
 
+If audio accessibility is the goal, dialogue-only subtitles are not equivalent to accessibility captions. Identify speakers where needed and convey non-speech sounds essential for understanding. In a fictional lesson where “move on” depends on a timer signal, include a synchronized text label if that signal is actually audible. Do not invent sounds that were not present. This is a separate editorial check informed by [WCAG 2.2, SC 1.2.2](https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html), not a claim of full conformance.
+
 ### 2. Do not carry over an earlier approval wholesale
 
 An editor reports that the new video revision changes only the closing call to action. A text comparison establishes only changes within the text.
@@ -80,6 +85,7 @@ An editor reports that the new video revision changes only the closing call to a
 | Exact video-caption pair, new hash or ID | Bound / not bound / unknown |
 | Caption intervals within the exact final media timeline | Confirmed / out of bounds / unknown |
 | Actual speech and cue boundaries, closing line | Human-checked / defect / not checked |
+| Meaningful non-speech audio and speaker identification where needed (accessibility goal) | Checked / defect / not applicable / unknown |
 | Decision for this revision | Ready for next stage / repair a specific defect / HOLD |
 
 Do not present legible captions or automated transcription as human listening. When important audio, rights or a necessary observation is unknown, stop at preparation. Do not make another revision merely to obtain a new completion label.
