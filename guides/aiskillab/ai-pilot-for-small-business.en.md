@@ -47,6 +47,8 @@ Gross Capacity Value / Month = Potentially Freed Hours / Month × Estimated Hour
 
 Example: 3 people × 10 hours per week × 52/12 ≈ 130 hours per month. Freeing an assumed 30% gives 39 hours, or about $975 at $25/hour. Measure review and correction time separately and deduct implementation and service costs.
 
+Do not replace measurement with a feeling of speed. In [METR’s July 2025 randomized study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), 16 experienced developers completed 246 tasks in familiar open-source projects. With the AI tools tested then, tasks took 19% longer even though participants afterwards estimated they had been roughly 20% faster. These figures are not a forecast for your team. Record expected time before the pilot; then compare comparable tasks with and without AI to the same acceptance standard, measuring total minutes, review, rework and accepted-result rate. Keep freed work capacity separate from actual cash savings.
+
 ## Safety Boundaries: What AI Must Not Do in a Business Workflow (3 Documented Cases and 5 Working Rules)
 
 An incident, a vulnerability and an attempted bypass have different consequences.
