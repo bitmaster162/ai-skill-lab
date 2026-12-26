@@ -48,7 +48,7 @@
 
 - У обеих версий одна исходная редакция и проверяемый фрагмент.
 - Все существенные условия, числа, единицы и ограничения сохранены.
-- Если источник изменился, обе версии перепроверены.
+- Если источник изменился, заново сверьте оба текста с новой редакцией. Для каждого языка отметьте «Смысл сохранён», «Нужна правка» или «Не проверено».
 - Понятно, что только запрошено, а что подтверждено результатом проверки.
 - Всё неизвестное отмечено как неизвестное.
 - Права на материалы и фактический вид готового текста проверяются отдельно.
@@ -107,7 +107,7 @@ Finally, distinguish the number of materials prepared, the number that passed re
 
 - Both versions point to one exact source edition and checkable passage.
 - Essential conditions, quantities, units and restrictions remain intact.
-- Both versions have been checked against a revised source.
+- If the source has changed, check both texts against the new edition. For each language, select “Meaning preserved”, “Needs revision” or “Not checked”.
 - It is clear what was only requested and what a check result confirms.
 - Unknown information stays marked as unknown.
 - Rights and the actual appearance of the final text are checked separately.
