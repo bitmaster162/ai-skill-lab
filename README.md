@@ -19,6 +19,17 @@ The canonical production host is `https://aiskillab.work`. The legacy public Ver
 - RU: `/`, `/about`, `/build`, `/business`, `/certificate`, `/challenge`, `/curriculum`, `/family`, `/faq`, `/guides`, `/guides/ai-first-tasks-for-adults`, `/guides/ai-pilot-for-small-business`, `/guides/ai-safety-for-kids`, `/guides/ai-start-for-adults`, `/kids`, `/matcher`, `/method`, `/parents`, `/personal`, `/phuket`, `/phuket-service-legality-check`, `/pricing`, `/privacy`, `/projects`, `/proof`, `/safety`, `/start`, `/studio`, `/teens`, `/terms`, `/phuket-universe`
 - EN: `/en`, `/en/about`, `/en/build`, `/en/business`, `/en/certificate`, `/en/challenge`, `/en/curriculum`, `/en/family`, `/en/faq`, `/en/guides`, `/en/guides/ai-first-tasks-for-adults`, `/en/guides/ai-pilot-for-small-business`, `/en/guides/ai-safety-for-kids`, `/en/guides/ai-start-for-adults`, `/en/kids`, `/en/matcher`, `/en/method`, `/en/parents`, `/en/personal`, `/en/phuket`, `/en/phuket-service-legality-check`, `/en/pricing`, `/en/privacy`, `/en/projects`, `/en/proof`, `/en/safety`, `/en/start`, `/en/studio`, `/en/teens`, `/en/terms`, `/en/phuket-universe`
 
+## Практические руководства / Practice guides
+
+- [Проверьте ответ ИИ / Check an AI answer](docs/guides/independent-review-literacy-ru-en.md)
+- [Сравните варианты и проверьте условия / Compare options and verify conditions](docs/guides/compare-options-and-check-conditions-ru-en.md)
+- [Отделите наблюдения от прогнозов / Separate observations from predictions](docs/guides/visible-evidence-and-first-prediction-ru-en.md)
+- [Сохраните ход решения незавершённой задачи / Record an unfinished attempt](docs/guides/keep-a-useful-record-of-an-unsolved-exercise-ru-en.md)
+- [Учтите все попытки / Count all attempts](docs/guides/count-all-test-attempts-ru-en.md)
+- [Оцените навык отдельно от впечатлений / Assess skills separately from satisfaction](docs/guides/satisfaction-is-not-demonstrated-learning-ru-en.md)
+- [Сверьте смысл на двух языках / Check a claim across two languages](docs/guides/one-claim-two-languages-ru-en.md)
+- [Проверьте субтитры и права после монтажа / Check captions and usage rights after editing](docs/guides/subtitle-edition-and-rights-check-ru-en.md)
+
 ## Environment
 
 ```bash
