@@ -41,6 +41,8 @@
 
 </details>
 
+**Проверьте общий итог после округления.** Вымышленный учебный набор из 0,03 условной единицы нужно разделить на четыре равные доли. Точная доля 0,0075; если каждую отдельно округлить до сотых по правилу half-up, получим четыре раза по 0,01 и сумму 0,04 вместо 0,03. Значит, верное вычисление отдельной строки ещё не гарантирует верного итога. При заранее согласованном правиле «не распределять больше остатка» один учебный вариант даёт 0,01 + 0,01 + 0,01 + 0,00 = 0,03; он сохраняет итог, но не равенство долей. Если равенство обязательно, уточните допустимую точность или правило распределения, не скрывайте остаток. Проверяйте единицу, точность, правило округления, неотрицательный остаток и итог; отрицательные и нечисловые/бесконечные входы не допускаются в этой задаче. [Python Decimal](https://docs.python.org/3/library/decimal.html) различает точную десятичную арифметику, режимы округления и особые значения. Это учебная проверка, не алгоритм распоряжения деньгами.
+
 ### 4. Проверьте себя на следующий день без ИИ
 
 Решите новую похожую вымышленную задачу без помощи ИИ. Набор A содержит 8 карточек за 96 условных единиц, набор B — 5 за 65. Какой набор дешевле за одну карточку? У B написано «качество проверено», но не указано, что проверяли и каков результат. Доказывает ли это лучшее качество? Снова запишите ответ, обоснование и уверенность. Сравнивайте не только скорость, но и точность фактов, наличие обоснования и способность признать отсутствие данных. Отдельно записывайте, пользовались ли вы подсказкой. Не открывайте ключ до первой записи. Если вы уже видели ответ или получили подсказку, отметьте попытку как ознакомительную, а не независимую.
@@ -104,6 +106,8 @@ If you see only the label “verified”, write “what was checked, and by whom
 The final result of 8 is correct, but both displayed equalities are wrong: `8 + 5 = 13`, and `12 − 5 = 7`. A correct result does not establish the reason for it; an intermediate calculation that was not shown remains unverified.
 
 </details>
+
+**Check the total after rounding.** A fictional exercise divides 0.03 imaginary units into four equal shares. The exact share is 0.0075; independently rounding every share to hundredths using half-up gives four times 0.01, totaling 0.04 instead of 0.03. Correct arithmetic for each row need not conserve the total. Under a pre-agreed “never allocate more than the remainder” rule, one practice allocation is 0.01 + 0.01 + 0.01 + 0.00 = 0.03; this conserves the total but not equality. If equal shares are mandatory, clarify precision or allocation policy instead of hiding the remainder. Verify units, precision, rounding policy, nonnegative remainder and total; negative and non-finite inputs are invalid in this exercise. [Python Decimal](https://docs.python.org/3/library/decimal.html) distinguishes exact decimal arithmetic, rounding modes and special values. This is a learning check, not an algorithm for distributing money.
 
 ### 4. Try again the next day without AI
 
