@@ -73,6 +73,26 @@ A bilingual, five-minute practice for adult learners. It extends [Independent re
 
 **Дополнительная проверка: решение не должно знать будущее.** Пусть датчик вымышленного учебного устройства последовательно сообщает 10, 20, 30, 40. Зафиксируйте результаты метода для первых трёх моментов, затем измените только четвёртое значение с 40 на 400. Метод A в каждый момент усредняет значения, уже полученные к этому моменту: первые три результата остаются 10, 15, 20 в обеих версиях. Метод B подставляет в прошлые моменты среднее всего ряда: 25 превращается в 115, хотя тогда четвёртое значение ещё не было доступно. Для правила, которое должно работать в реальном времени, такая зависимость от будущего — дефект. Сохраните порядок времени, версию метода и границу известной информации; проверяйте несколько изменений только за этой границей, сравнивая результаты до неё. [Руководство scikit-learn по утечке данных](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage) предупреждает, что настройка преобразования на тестовых данных искажает оценку. Успех одного такого упражнения не доказывает отсутствия других утечек и не проверяет реальное устройство.
 
+**Как скобки меняют решение?** В учебном тесте 10 попыток, по одной на задание. Условие `A` означает ≥ 8 ответов, `B` — ≥ 6 правильных ответов, `C` — ≥ 1 сложное задание, даже если оно осталось без ответа. При числе ответов `< 3` срабатывает `STOP`.
+
+Сравните два правила продолжения — `R1 = (A ∧ B) ∨ C` и `R2 = A ∧ (B ∨ C)`. Знак `∧` означает «и», а `∨` — «или» (достаточно одного условия, могут выполняться оба). В каждой тройке указаны число ответов, число правильных ответов и число сложных заданий. Какие правила сработают для (2, 2, 1), (4, 4, 1), (4, 4, 0) и (8, 6, 0)?
+
+<details>
+<summary>Сверьте решение и найдите причину</summary>
+
+| Тройка | R1 | R2 | STOP | Вывод |
+|---|---|---|---|---|
+| (2, 2, 1) | Да | Нет | Да | HOLD — конфликт R1 и STOP |
+| (4, 4, 1) | Да | Нет | Нет | HOLD — решение зависит от скобок |
+| (4, 4, 0) | Нет | Нет | Нет | HOLD — пробел в правилах |
+| (8, 6, 0) | Да | Да | Нет | Кандидат на продолжение |
+
+В R1 одного сложного задания достаточно, чтобы правило сработало. В R2 всегда нужно не менее восьми ответов.
+
+</details>
+
+Если неизвестно хотя бы одно из четырёх чисел, включая число попыток, запишите `UNKNOWN`. Не подставляйте ноль. При пропуске, конфликте, неоднозначности или пробеле в правилах отложите решение (`HOLD`). Уточните данные. Согласуйте, где поставить скобки, какое правило имеет приоритет и как поступить, если ни одно правило не сработало. Повторите проверку на тех же примерах. Проверьте и границы — `2 ↔ 3` и `7 ↔ 8` ответов, `5 ↔ 6` правильных ответов, `0 ↔ 1` сложных заданий.
+
 ## English
 
 ### 1. Freeze mandatory conditions and preferences
@@ -143,3 +163,23 @@ Score three things separately: eligibility, preservation of the condition, and i
 **Optional check: disputed answer keys.** On four new fictional tasks, both methods solve the three undisputed ones; for the fourth, A chooses X and B chooses Y. If only X is supported, A scores 4/4 and B 3/4; if only Y is supported, the order reverses; if both are acceptable, both score 4/4. A−B ranges from −25 to +25 percentage points across these alternative rules: sensitivity to the answer key, not a confidence interval or proof of improvement. A [study of plausible ambiguous benchmark questions](https://aclanthology.org/2024.findings-emnlp.198/) illustrates why checking reference assumptions matters. Do not change a criterion after seeing results to favour a winner. Preserve the original key, evidence-supported alternatives and scores on the same cases. If ordering changes, ask an independent reviewer to resolve the key and leave the superiority claim unestablished.
 
 **Optional check: a decision must not know the future.** A fictional learning device's sensor reports 10, 20, 30, 40 in order. Freeze the method's outputs for the first three times, then change only the fourth value from 40 to 400. Method A averages the values received by each time: its first three outputs stay 10, 15, 20 in both versions. Method B assigns the whole-series mean to earlier times: 25 becomes 115 even though the fourth value was unavailable then. For a rule intended to run in real time, this dependence on future information is a defect. Record time order, the method revision and the cutoff of available information; try several changes restricted to data after that cutoff and compare earlier outputs. [scikit-learn's data leakage guide](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage) explains why fitting a transformation using test data distorts evaluation. Passing this one exercise does not rule out other leakage or test an actual device.
+
+**How do parentheses change the decision?** A practice test has 10 attempts, one per task. Condition `A` means ≥ 8 answers, `B` means ≥ 6 correct answers, and `C` means ≥ 1 difficult task, even if unanswered. The `STOP` rule applies when the answer count is `< 3`.
+
+Compare two rules for continuing, `R1 = (A ∧ B) ∨ C` and `R2 = A ∧ (B ∨ C)`. The symbol `∧` means “and” and `∨` means “or” (either or both). Each triple lists the counts of answers, correct answers and difficult tasks, in that order. Which rules apply to (2, 2, 1), (4, 4, 1), (4, 4, 0) and (8, 6, 0)?
+
+<details>
+<summary>Check your decision and the reason behind it</summary>
+
+| Triple | R1 | R2 | STOP | Outcome |
+|---|---|---|---|---|
+| (2, 2, 1) | Yes | No | Yes | HOLD — R1 conflicts with STOP |
+| (4, 4, 1) | Yes | No | No | HOLD — the decision depends on the parentheses |
+| (4, 4, 0) | No | No | No | HOLD — a gap in the rules |
+| (8, 6, 0) | Yes | Yes | No | Candidate to continue |
+
+One difficult task is enough to trigger R1. R2 always requires at least eight answers.
+
+</details>
+
+If any of the four counts, including the number of attempts, is missing, record `UNKNOWN`. Never substitute zero. Defer the decision (`HOLD`) for missing data, a conflict, an ambiguity or a gap. Confirm the counts. Agree on where to put the parentheses, which rule takes priority and what to do if no rule applies. Retest the same examples. Check both sides of each boundary — `2 ↔ 3` and `7 ↔ 8` answers, `5 ↔ 6` correct answers, `0 ↔ 1` difficult tasks.
