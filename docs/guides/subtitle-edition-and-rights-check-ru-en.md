@@ -12,8 +12,8 @@ This bilingual practice guide complements [One claim, two languages](one-claim-t
 
 | Тезис | RU | EN | Вывод по тексту |
 |---|---|---|---|
-| C1 | Не отправляем автоматически | Do not send / automatically | Две строки EN передают один тезис |
-| C1 | Не отправляем автоматически | Send / automatically | Потеря отрицания меняет смысл |
+| C1 | Не отправляем автоматически | We do not send / automatically | Две строки EN передают один тезис |
+| C1 | Не отправляем автоматически | We send / automatically | Потеря отрицания меняет смысл |
 
 Косая черта здесь обозначает условный перенос строки. Это не проверка реальных тайм-кодов. Даже правильный текст не доказывает, что зритель услышит именно его.
 
@@ -66,8 +66,8 @@ Give each claim a simple identifier and record the source edition, supporting pa
 
 | Claim | RU | EN | Text-only conclusion |
 |---|---|---|---|
-| C1 | Не отправляем автоматически | Do not send / automatically | Two EN cues express one proposition |
-| C1 | Не отправляем автоматически | Send / automatically | Losing negation changes the meaning |
+| C1 | Не отправляем автоматически | We do not send / automatically | Two EN lines express one proposition |
+| C1 | Не отправляем автоматически | We send / automatically | Losing negation changes the meaning |
 
 The slash denotes an illustrative line break, not verified timing. Correct text does not establish what viewers will actually hear.
 
