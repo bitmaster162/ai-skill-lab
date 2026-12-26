@@ -47,13 +47,16 @@
 
 Решите новую похожую вымышленную задачу без помощи ИИ. Набор A содержит 8 карточек за 96 условных единиц, набор B — 5 за 65. Какой набор дешевле за одну карточку? У B написано «качество проверено», но не указано, что проверяли и каков результат. Доказывает ли это лучшее качество? Снова запишите ответ, обоснование и уверенность. Сравнивайте не только скорость, но и точность фактов, наличие обоснования и способность признать отсутствие данных. Отдельно записывайте, пользовались ли вы подсказкой. Не открывайте ключ до первой записи. Если вы уже видели ответ или получили подсказку, отметьте попытку как ознакомительную, а не независимую.
 
-Пример формы:
+В каждой попытке заполните две строки, по одной на вопрос. До сверки запишите ответ, обоснование и уверенность в ответе. Оставьте первую запись без изменений. После сверки отметьте результат (1 — верно, 0 — неверно, прочерк — проверить нельзя) и отдельно оцените обоснование по шкале 0–2 ниже.
 
-| Попытка | Ответ | Обоснование | Уверенность 0–100 | Подсказка использована? |
-|---|---|---|---|---|
-| Сегодня, самостоятельно | | | | Нет |
-| Сегодня, после подсказки | | | | Да / нет |
-| Завтра, новая задача | | | | Нет / да (ключ уже видели или была подсказка) |
+| Попытка | Вопрос | Ответ | Обоснование | Уверенность 0–100% | Подсказка? | Результат | Балл за обоснование 0–2 |
+|---|---|---|---|---|---|---|---|
+| Сегодня, самостоятельно | Где карточка дешевле? | | | | Нет | | |
+| Сегодня, самостоятельно | Доказано ли лучшее качество? | | | | Нет | | |
+| Сегодня, после подсказки | Где карточка дешевле? | | | | Да / нет | | |
+| Сегодня, после подсказки | Доказано ли лучшее качество? | | | | Да / нет | | |
+| Завтра, новая задача | Где карточка дешевле? | | | | Нет / да (ключ уже видели или была подсказка) | | |
+| Завтра, новая задача | Доказано ли лучшее качество? | | | | Нет / да (ключ уже видели или была подсказка) | | |
 
 <details>
 <summary>Завтрашняя сверка: откройте только после самостоятельной записи</summary>
@@ -113,13 +116,16 @@ The final result of 8 is correct, but both displayed equalities are wrong: `8 + 
 
 Solve a new, similar fictional task without AI. Kit A has 8 cards for 96 imaginary units, and kit B has 5 for 65. Which kit costs less per card? B says “quality checked” but does not explain what was checked or the result. Does that establish better quality? Record the answer, reason and confidence again. Compare not just speed but factual accuracy, the quality of your reason, and your ability to acknowledge missing data. Record any assistance separately. Do not open the key before the first record. If you have already seen the answer or received a hint, label the attempt familiarisation rather than independent.
 
-Example log:
+Use two rows per attempt, one for each question. Before checking, record your answer, reason and confidence in that answer. Keep this record unchanged. After checking, mark the outcome (1 for correct, 0 for incorrect, a dash if you cannot verify it) and rate the reasoning separately on the 0–2 scale below.
 
-| Attempt | Answer | Reason | Confidence 0–100 | Used a hint? |
-|---|---|---|---|---|
-| Today, independently | | | | No |
-| Today, after a hint | | | | Yes / no |
-| Tomorrow, a new task | | | | No / yes (key seen earlier or hint used) |
+| Attempt | Question | Answer | Reason | Confidence 0–100% | Hint? | Outcome | Reasoning score 0–2 |
+|---|---|---|---|---|---|---|---|
+| Today, independently | Which costs less per card? | | | | No | | |
+| Today, independently | Is better quality established? | | | | No | | |
+| Today, after a hint | Which costs less per card? | | | | Yes / no | | |
+| Today, after a hint | Is better quality established? | | | | Yes / no | | |
+| Tomorrow, a new task | Which costs less per card? | | | | No / yes (key seen earlier or hint used) | | |
+| Tomorrow, a new task | Is better quality established? | | | | No / yes (key seen earlier or hint used) | | |
 
 <details>
 <summary>Tomorrow's answer check: open only after making your own record</summary>
