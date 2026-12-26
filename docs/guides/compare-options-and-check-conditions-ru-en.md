@@ -19,7 +19,7 @@ A bilingual, five-minute practice for adult learners. It extends [Independent re
 
 ### 2. Изменяйте один фактор за раз
 
-Случай 1 — исходный; сравните с ним четыре дополнительные версии. Обязательные условия остаются прежними. До сверки назовите пару строк, где изменился только факт об офлайн-работе, и пару, где изменилось только предпочтение. Не сравнивайте строки 1 и 4 как изменение одного фактора: там различаются оба условия.
+Сравните каждый из случаев 2–6 с исходным случаем 1. Для каждой строки решите, можно ли сейчас выбрать материал и какой. Обязательные условия остаются прежними. До сверки назовите пару строк, где изменился только факт об офлайн-работе, и пару, где изменилось только предпочтение. Не сравнивайте строки 1 и 4 как изменение одного фактора: там различаются оба условия.
 
 | Случай | Что поменяли | Предпочтение |
 |---|---|---|
@@ -28,6 +28,7 @@ A bilingual, five-minute practice for adult learners. It extends [Independent re
 | 3 | Только предпочтение; Б всё ещё не подтверждён | Меньше минут прежде всего |
 | 4 | Б работает офлайн и предпочтительнее меньшая длительность | Меньше минут прежде всего |
 | 5 | Подтверждено, что Б не работает офлайн | Больше вопросов |
+| 6 | А занимает 21 минуту вместо 15. Работа Б офлайн по-прежнему не подтверждена | Больше вопросов |
 
 <details>
 <summary>Проверьте после самостоятельной попытки</summary>
@@ -37,6 +38,7 @@ A bilingual, five-minute practice for adult learners. It extends [Independent re
 3. А подходит; Б по-прежнему ожидает проверки.
 4. Оба подходят; А предпочтителен (15 вместо 18 минут).
 5. А подходит; Б не подходит. Это не тот же статус, что отсутствие подтверждения.
+6. Отложите выбор. А не подходит (21 минута при лимите 20). Б ожидает проверки. Если подтвердится, что Б работает офлайн, выберите Б.
 
 Для проверки одного изменения: 1 ↔ 2 или 3 ↔ 4 — меняется только факт об офлайн-работе; 1 ↔ 3 или 2 ↔ 4 — только предпочтение. Строка 5 отдельно показывает разницу между неизвестным и подтверждённым отрицательным фактом (сравните 1 ↔ 5). В паре 1 ↔ 4 выбран A в обоих случаях, но основания различны. Такое сравнение не позволяет отделить влияние каждого изменения. Сравните ещё пары 1 ↔ 3 и 2 ↔ 4: одно и то же изменение предпочтения в первой паре не меняет выбор, во второй меняет Б на А. Значит, эффект предпочтения в этой заданной таблице зависит от подтверждения обязательного условия. Проверка одного фактора только при исходном состоянии может скрыть такое взаимодействие. В реальном эксперименте проверяют комбинации уровней и оценивают неопределённость; эта таблица иллюстрирует логическую зависимость, не статистический эффект ([NIST, взаимодействия факторов](https://itl.nist.gov/div898/handbook/ppc/section4/ppc423.htm)). Вы сравниваете заданные свойства, а не доказываете фактическую пользу обучения.
 
@@ -88,7 +90,7 @@ Try independently before receiving a hint. Which material is eligible now? What 
 
 ### 2. Change one factor at a time
 
-Case 1 is the baseline; compare four additional versions. The mandatory conditions stay fixed. Before checking the answers, identify one pair of rows where only the offline fact changes and another where only the preference changes. Do not treat rows 1 and 4 as a single-factor change: both conditions differ.
+Compare each of cases 2–6 with case 1, the baseline. For each row, decide which material, if any, you can choose now. The mandatory conditions stay fixed. Before checking the answers, identify one pair of rows where only the offline fact changes and another where only the preference changes. Do not treat rows 1 and 4 as a single-factor change: both conditions differ.
 
 | Case | Change | Preference |
 |---|---|---|
@@ -97,6 +99,7 @@ Case 1 is the baseline; compare four additional versions. The mandatory conditio
 | 3 | Only the preference changes; B still unconfirmed | Shorter duration first |
 | 4 | B is confirmed offline and shorter duration is preferred | Shorter duration first |
 | 5 | B is confirmed NOT to work offline | More questions |
+| 6 | A takes 21 minutes instead of 15. B’s offline availability is still unconfirmed | More questions |
 
 <details>
 <summary>Check after your independent attempt</summary>
@@ -106,6 +109,7 @@ Case 1 is the baseline; compare four additional versions. The mandatory conditio
 3. A is eligible; B is still pending verification.
 4. Both are eligible; A is preferred (15 versus 18 minutes).
 5. A is eligible; B is ineligible. This is not the same status as missing confirmation.
+6. Defer the choice. A is ineligible because it takes 21 minutes and the limit is 20. B is pending verification. If you confirm that B works offline, choose B.
 
 To isolate a single change, compare 1 ↔ 2 or 3 ↔ 4 for the offline fact, and 1 ↔ 3 or 2 ↔ 4 for the preference. Row 5 separately illustrates unknown versus confirmed negative evidence (compare 1 ↔ 5). Rows 1 and 4 both select A, but for different reasons. Comparing them does not isolate either change. Compare 1 ↔ 3 with 2 ↔ 4: the same preference change does not change the selection in the first pair but switches B to A in the second. The preference effect in this stated table therefore depends on whether the mandatory condition has been verified. A one-factor check only at baseline can miss such an interaction. Real experiments test combinations of factor levels and quantify uncertainty; this table illustrates a logical dependency, not a statistical effect ([NIST, factor interactions](https://itl.nist.gov/div898/handbook/ppc/section4/ppc423.htm)). You are comparing stated properties, not establishing actual learning effectiveness.
 
