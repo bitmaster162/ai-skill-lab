@@ -35,12 +35,14 @@ This bilingual practice guide complements [One claim, two languages](one-claim-t
 | Проверяемое | Результат |
 |---|---|
 | Тезис, версия источника, соответствующие строки RU/EN | Совпадает / изменён / неизвестно |
-| Материал, редакция, площадка и разрешённое использование по каждой вставке | Подтверждено / неизвестно |
+| Охватывает ли разрешение конкретный материал, редакцию, площадку и способ использования каждой вставки? | В пределах разрешения / за пределами разрешения / неизвестно |
 | Точная пара «ролик — субтитры», новый хеш или ID | Связана / не связана / неизвестно |
 | Интервалы субтитров внутри точной итоговой шкалы времени | Подтверждено / за границей / неизвестно |
 | Содержание и границы слышимой речи, финальная фраза | Проверено человеком / дефект / не проверено |
 | Значимые неречевые звуки и идентификация говорящего, когда нужны (цель доступности) | Проверено / дефект / не применимо / неизвестно |
 | Решение для этой версии | Годится для следующей стадии / исправить конкретный дефект / HOLD |
+
+**Проверка прав на перевод.** Допустим, на эту редакцию английских субтитров распространяется [CC BY-ND 4.0, разделы 1 и 2](https://creativecommons.org/licenses/by-nd/4.0/legalcode.ru), а русский перевод считается адаптированным материалом по этой лицензии. Подготовка перевода — «в пределах разрешения». Публикация перевода — «за пределами разрешения». Если не удалось установить, к какой редакции относится лицензия, отметьте «неизвестно». Если лицензия не охватывает публикацию или её применимость неясна, оставьте выпуск на HOLD. Проверьте, есть ли отдельное разрешение, применимое исключение или иное основание для публикации.
 
 Не выдавайте читаемый субтитр или автоматическую расшифровку за слуховую проверку. Если важный звук, права или наблюдение неизвестны, остановитесь на подготовке. Не создавайте повторную редакцию только ради новой отметки о работе.
 
@@ -87,12 +89,14 @@ An editor reports that the new video revision changes only the closing call to a
 | Check | Result |
 |---|---|
 | Claim, source edition, matching RU/EN cues | Same / changed / unknown |
-| Asset, revision, destination and permitted use for each insert | Confirmed / unknown |
+| For each insert, does the permission cover the asset, revision, destination and intended use? | Within scope / outside scope / unknown |
 | Exact video-caption pair, new hash or ID | Bound / not bound / unknown |
 | Caption intervals within the exact final media timeline | Confirmed / out of bounds / unknown |
 | Actual speech and cue boundaries, closing line | Human-checked / defect / not checked |
 | Meaningful non-speech audio and speaker identification where needed (accessibility goal) | Checked / defect / not applicable / unknown |
 | Decision for this revision | Ready for next stage / repair a specific defect / HOLD |
+
+**Check translation rights.** Suppose [CC BY-ND 4.0, Sections 1 and 2](https://creativecommons.org/licenses/by-nd/4.0/legalcode.en) covers this edition of the English captions and the Russian translation qualifies as adapted material under that licence. Preparing the translation is “within scope.” Sharing it publicly is “outside scope.” If you cannot establish which edition the licence covers, mark “unknown.” If the licence does not cover publication or its scope is unclear, keep release on HOLD. Check for separate permission, an applicable exception or another basis for publication.
 
 Do not present legible captions or automated transcription as human listening. When important audio, rights or a necessary observation is unknown, stop at preparation. Do not make another revision merely to obtain a new completion label.
 
