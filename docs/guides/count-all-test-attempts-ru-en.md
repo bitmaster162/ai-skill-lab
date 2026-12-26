@@ -21,6 +21,8 @@
 
 Перед вами четыре независимых состояния вымышленного журнала. A, B и C — карточки. В списке черновиков только начатые и ещё не завершённые карточки. Прочерк означает пустой список или отсутствие выгрузки.
 
+Если для начатой попытки нет записи или в ней пропущено обязательное поле, оставьте попытку в знаменателе. Для каждой проверки, которой не хватает данных, укажите `UNKNOWN` и отложите решение (`HOLD`) до уточнения. Не подставляйте прочерк, ноль или «нет».
+
 | Случай | Открыта | Черновики | Завершены | Версия журнала | Версия выгрузки |
 |---|---|---|---|---|---|
 | 1 | B | A | — | 1 | — |
@@ -67,6 +69,8 @@ If the totals for A confirm 8 starts and 5 accepted answers, you can report 5/8 
 ### What does a single-card check miss?
 
 Consider four independent snapshots of a fictional log. A, B and C are cards. The drafts column lists only cards that were started and remain unfinished. A dash means an empty list or no export.
+
+If a started attempt is missing from the log or its record lacks a required field, keep the attempt in the denominator. Mark each affected check `UNKNOWN` and defer the decision (`HOLD`) until you verify the data. Never fill the gap with a dash, zero or “no”.
 
 | Case | Open card | Drafts | Completed | Log version | Export version |
 |---|---|---|---|---|---|
