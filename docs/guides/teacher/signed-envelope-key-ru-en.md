@@ -145,6 +145,19 @@ It names ID S, tray M and two tokens. No such card is supplied.
 
 U already has SET U M 4. It fails B because M allows at most three tokens. Another card cannot fix the instruction. E is skipped.
 
+**Дополнительная проверка без баллов / Ungraded check**
+
+| ID | S | P | B | E | Причина / Reason |
+|---|---|---|---|---|---|
+| V | + | + | + | ? | В карточке лоток N вместо M. Выкладка в M не подтверждена. / The card names tray N instead of M. Placement in M is unconfirmed. |
+| W | + | + | × | — | 0 — одна цифра, но для N нужна хотя бы одна фишка. / 0 is one digit, but N requires at least one token. |
+| X | + | × | — | — | Строчная `m` нарушает требование A–Z. / Lowercase `m` falls outside A–Z. |
+| Y | + | × | — | — | В записи `02` две цифры. Убирать ноль перед проверкой нельзя. / The entry `02` has two digits. Keep the leading zero when checking the format. |
+
+V–Y не меняют подсчёты для A–N, разбор R–U и максимум 12 баллов.
+
+V–Y leave the counts for A–N, the results for R–U and the 12-point maximum unchanged.
+
 ### Оценивание / Scoring — 4 балла / points
 
 - 3.1 — 1 за четыре строки с причинами. / 1 for four rows with reasons.

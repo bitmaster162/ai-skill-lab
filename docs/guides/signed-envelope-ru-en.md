@@ -176,3 +176,16 @@ Which hypothetical card would confirm completion in S? Justify all fields.
 Could a different card alone help in U? Give the decisive stage and reason.
 
 `________________`
+
+**Дополнительная проверка без баллов / Ungraded check**
+
+Для каждой строки V–Y запишите результаты S, P, B и E. Какое правило определяет остановку? Разберите эти четыре случая отдельно от A–N и R–U. В исходные подсчёты они не входят.
+
+For each row V–Y, record S, P, B and E. Which rule determines where to stop? Keep these four cases separate from A–N and R–U. Exclude them from the original counts.
+
+| ID | Подпись / Signature | Лоток / Tray | Количество / Quantity | Отдельная карточка / Separate card |
+|---|---|---|---|---|
+| V | V | M | 2 | SET V N 2 |
+| W | V | N | 0 | SET W N 0 |
+| X | V | `m` | 2 | — |
+| Y | V | M | `02` | — |
