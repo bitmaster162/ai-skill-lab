@@ -85,6 +85,27 @@ This practice complements [Independent review literacy](independent-review-liter
 
 </details>
 
+**Как сравнить прогнозы с пропусками?** В каждой строке способы A и B оценивают вероятность одного и того же события. В этих вымышленных примерах p — первый прогноз до подсказки, y — проверенный исход (1 — событие произошло, 0 — нет). Прочерк означает пропуск.
+
+| Случай | Прогноз A | Прогноз B | Исход y |
+|---|---:|---:|---:|
+| R1 | 0,76 | 0,80 | 1 |
+| R2 | 0,32 | 0,20 | 0 |
+| R3 | 0,00 | — | 0 |
+| R4 | — | 0,00 | 1 |
+| R5 | 0,10 | 0,90 | — |
+
+Запишите номера случаев, где есть оба прогноза и известен исход. Для каждого способа найдите среднее (p − y)² по этим строкам. Это оценка Брайера. Чем она меньше, тем лучше. Почему нельзя просто взять по три строки?
+
+<details>
+<summary>Сверьте пары и проверьте, как меняется вывод</summary>
+
+- **Общие случаи — R1 и R2 (2 из 5).** У A (0,0576 + 0,1024) / 2 = **0,08**. У B (0,04 + 0,04) / 2 = **0,04**. На этих двух случаях ошибка B меньше.
+- **Разные тройки.** Прогноз 0,00 даёт ошибку 0 у A в R3 и 1 у B в R4. У A по R1, R2, R3 среднее равно 0,1600 / 3 ≈ 0,0533. У B по R1, R2, R4 среднее равно 1,08 / 3 = 0,36. Длина списков совпадает, состав различается.
+- **Подмена исхода.** Если к R1 и R2 ошибочно добавить R5 с y = 0, у A получится (0,16 + 0,01) / 3 ≈ 0,0567, у B (0,08 + 0,81) / 3 ≈ 0,2967. Теперь кажется, что лучше A. Исход R5 неизвестен, поэтому оставьте его без оценки.
+
+</details>
+
 ### 3. Завтра проверьте перенос без подсказки
 
 Новый вымышленный макет: «Зал А; воскресенье; начало 14:00; принести [обрезано]».
@@ -178,6 +199,27 @@ In the [Update condition of Buçinca et al. (2021), § 3.2.2](https://iis.seas.h
 **What exactly did one counterexample refute?** Suppose the prereveal hypothesis was “Every folder with a list of at least three entries contains all three required usable materials.” Fictional B has four entries and an unavailable item, so it refutes that universal rule as stated. A still passes; this does not establish that every such folder fails. A narrower rule about lists of exactly three entries is not refuted by B, which falls outside that scope. A's one success is consistent with the narrower rule, not proof of it for all folders. Preserve the original hypothesis and observed check separately; label any narrower post-reveal hypothesis as a new one that has not yet been established.
 
 **Optional probability arithmetic.** To score the first prediction, use only the probability recorded before any hint, AI reply or outcome was shown. If it is missing, mark it UNKNOWN and skip the calculation for this attempt. A probability of 0 recorded beforehand is valid. Suppose two fictional forecasts recorded 0.7 and 0.9 (70% and 90%) beforehand. After checking, encode verified yes as 1 and no as 0. Squared error is (p − outcome)². For yes the errors are 0.09 and 0.01; for no they are 0.49 and 0.81. Lower is better for that specific outcome; a more confident forecast pays a larger cost when wrong. Across a prespecified set of distinct cases shared by both forecasting methods, average these squared errors (the binary form of the Brier score). One case does not establish probability calibration. If a forecast or verified outcome is missing, mark it UNKNOWN rather than substituting 0 or 0.5; compare exactly matched pairs and report missing cases. This scores fictional forecasts, not people or real models.
+
+</details>
+
+**How do you compare forecasts with missing values?** In each fictional case, methods A and B predict the same event. Here p is the first probability recorded before any hint and y is the verified outcome (1 for yes, 0 for no). A dash marks a missing value.
+
+| Case | Forecast A | Forecast B | Outcome y |
+|---|---:|---:|---:|
+| R1 | 0.76 | 0.80 | 1 |
+| R2 | 0.32 | 0.20 | 0 |
+| R3 | 0.00 | — | 0 |
+| R4 | — | 0.00 | 1 |
+| R5 | 0.10 | 0.90 | — |
+
+List the case IDs with both forecasts and a known outcome. For each method, average (p − y)² over those rows. This is the Brier score. Lower is better. Why can’t you simply use three rows each?
+
+<details>
+<summary>Check the matched cases and see how the conclusion changes</summary>
+
+- **Shared cases — R1 and R2 (2 of 5).** A scores (0.0576 + 0.1024) / 2 = **0.08**. B scores (0.04 + 0.04) / 2 = **0.04**. B has the lower error on these two cases.
+- **Different sets of three.** A forecast of 0.00 gives an error of 0 for A on R3 and 1 for B on R4. For A on R1, R2, R3 the mean is 0.1600 / 3 ≈ 0.0533. For B on R1, R2, R4 the mean is 1.08 / 3 = 0.36. Equal counts hide different cases.
+- **Inventing an outcome.** If you take R1 and R2 and incorrectly add R5 with y = 0, A gets (0.16 + 0.01) / 3 ≈ 0.0567 and B gets (0.08 + 0.81) / 3 ≈ 0.2967. A now appears to win. The outcome for R5 is unknown, so leave it unscored.
 
 </details>
 
