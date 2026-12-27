@@ -147,6 +147,17 @@ READY confirms form validation and OK confirms receipt. Only when the attempt an
 
 UNCONFIRMED leaves the outcome unknown. Only q proves rejection.
 
+**Дополнительная проверка без баллов / Ungraded check**
+
+| Строка / Row | Статус / Status | Причина / Reason |
+|---|---|---|
+| s− | UNCONFIRMED | В ответе попытка T3 вместо T4. / The reply names attempt T3 instead of T4. |
+| t− | UNCONFIRMED | В ответе ID K-07 вместо K-12. / The reply names K-07 instead of K-12. |
+
+Ошибки правила «Любой NO означает REJECTED» — 0/6 в исходной группе и 2/2 в дополнительной. В обоих новых случаях отказ по текущему выбору не подтверждён. Исходная доля принятий 1/6 и максимум 12 баллов сохраняются.
+
+The rule “Any NO means REJECTED” fails on 0/6 original cases and 2/2 extra cases. Neither new reply establishes rejection of the current choice. The original acceptance fraction stays at 1/6 and the maximum score stays at 12 points.
+
 ### Оценивание / Scoring — 4 балла / points
 
 - 3.1 — 1 за шесть статусов с причинами. / 1 for six statuses with reasons.

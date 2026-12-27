@@ -164,3 +164,14 @@ What differs in s and t? Can matching labels replace an ID check?
 What do READY and OK prove? What establishes acceptance or rejection? How does UNCONFIRMED differ from REJECTED?
 
 `___________________`
+
+**Дополнительная проверка без баллов / Ungraded check**
+
+Для каждой строки определите статус и объясните его. Сравните с правилом «Любой NO означает REJECTED». Считайте эти два случая отдельно от шести строк p–u.
+
+Give each row a status and explain why. Compare your answers with the rule “Any NO means REJECTED”. Keep these two cases separate from the six rows p–u.
+
+| Строка / Row | Текущая попытка / Current attempt | Текущий ID / Current ID | Попытка ответа / Reply attempt | ID ответа / Reply ID | Ответ / Reply |
+|---|---|---|---|---|---|
+| s− | T4 | K-12 | T3 | K-12 | NO |
+| t− | T5 | K-12 | T5 | K-07 | NO |
