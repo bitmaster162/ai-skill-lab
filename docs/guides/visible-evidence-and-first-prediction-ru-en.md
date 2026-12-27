@@ -36,6 +36,26 @@ This practice complements [Independent review literacy](independent-review-liter
 
 </details>
 
+**Куда идти и что взять?** В полном журнале этого вымышленного объявления указано, когда класс впервые мог прочитать каждую запись (один день, UTC).
+
+- 09:00 — исходное объявление выше.
+- 10:05 — дополнение к строке 5 «Принесите карандаш» с отметкой 09:20.
+- 10:15 — исправление строки 4 «Встреча в комнате А».
+
+1. Ответьте на оба вопроса по записям, доступным к 10:00. Укажите источник и время доступа.
+2. Сохраните первый ответ. Что можно сказать к 10:15 включительно?
+
+<details>
+<summary>Сверьте оба ответа</summary>
+
+**10:00** — комната Б (исходное объявление, 09:00). Что взять, неизвестно. Отметка 09:20 сама по себе не доказывает доступность дополнения к 10:00.
+
+**10:15** — комната А (исправление, 10:15) и карандаш (дополнение, 10:05). Смена комнаты не отменяет просьбу принести карандаш.
+
+Сверяйте [историю версий (W3C, рекомендация 8)](https://www.w3.org/TR/dwbp/) и [время доступности каждой версии (DCMI)](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/available/).
+
+</details>
+
 ### 2. Сохраните своё мнение до раскрытия результата
 
 Две условные учебные папки имеют списки: А — 3 элемента, Б — 4. Нужно проверить, где есть все три требуемых материала. Списки сами по себе не показывают, открываются ли файлы и соответствуют ли требованиям.
@@ -109,6 +129,26 @@ Score separately:
 - false refusals to state readable facts.
 
 Expected result: 2/2 readable facts, 2/2 justified unknowns, zero unsupported guesses and zero false refusals. This is a fictional exercise key, not observed human or AI performance.
+
+</details>
+
+**Where should you go and what should you bring?** This fictional notice’s full history shows when the class could first read each entry (same day, UTC).
+
+- 09:00 — the original notice above.
+- 10:05 — an addition to line 5 stamped 09:20 reads “Bring a pencil.”
+- 10:15 — a correction to line 4 reads “Meet in Room A.”
+
+1. Answer both questions using entries available by 10:00. Cite each source and when it became available.
+2. Keep your first answer. What can you say at 10:15, including changes at that exact time?
+
+<details>
+<summary>Check both answers</summary>
+
+**10:00** — Room B (original notice, 09:00). What to bring is unknown. The 09:20 stamp alone does not prove the addition was available by 10:00.
+
+**10:15** — Room A (correction, 10:15) and a pencil (addition, 10:05). The room change leaves the instruction to bring a pencil in place.
+
+Compare the [version history (W3C, Best Practice 8)](https://www.w3.org/TR/dwbp/) with [when each version became available (DCMI)](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/available/).
 
 </details>
 
