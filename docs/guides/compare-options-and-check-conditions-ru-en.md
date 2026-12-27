@@ -63,6 +63,24 @@ A bilingual, five-minute practice for adult learners. It extends [Independent re
 
 </details>
 
+**Успеет ли B обойти A?** Решите на бумаге новый пример. В каждой группе по 100 посетителей. Один период стоит 100 XTR. Первую оплату возвращали полностью, после чего подписка прекращалась. Новых возвратов не будет.
+
+| Группа | Посетителей | Первых оплат | Возвратов | Продления подтверждены | Ещё могут продлить |
+|---|---:|---:|---:|---:|---:|
+| A | 100 | 20 | 1 | 15 | 4 |
+| B | 100 | 23 | 5 | 14 | 4 |
+
+Пусть до конца срока продлят подписку ещё x человек в A и y в B. Начертите сетку 5 × 5 для целых x и y от 0 до 4. У кого будут выше поступления за два периода на посетителя? При каких x группа A гарантированно впереди при любом y? Найдите границы долей непродления.
+
+<details>
+<summary>Ключ для преподавателя и самопроверки</summary>
+
+В A на посетителя придётся (20 − 1 + 15 + x) × 100 / 100 = **34 + x** XTR, в B — **32 + y** XTR. Ничья при y = x + 2. Из 25 сочетаний A впереди в 19, ничья в 3, B впереди в 3. При x ≥ 3 группа A выигрывает даже при y = 4. Доля 19/25 описывает клетки сетки. Для вероятности победы A нужно знать распределение (x, y).
+
+Учитывайте непродление только по истечении срока. Пока срок открыт, исход неизвестен. Доля непродлений в A составит (4 − x) / 19, от 0 до 4/19 (≈ 21,05%). В B получится (4 − y) / 18, от 0 до 4/18 (≈ 22,22%).
+
+</details>
+
 ### 3. Не превращайте инструкцию в наблюдение
 
 В другом вымышленном учебном приложении версия 2.0 Basic включает ответы только при выборе «Добавить ключ». В редакции 2.0 Pro ответы включены по умолчанию. У пользователя Basic; состояние его настройки не проверено.
@@ -170,6 +188,24 @@ Compare first-payment conversion and receipts after refunds over both periods pe
 - **B.** Conversion was 23/100 = 23%. Receipts per person were (23 − 5 + 14) × 100 / 100 = **32 XTR**. Non-renewal was (18 − 14)/18 = 4/18 ≈ 22.2%.
 
 After refunds, 20 − 1 = 19 people in A and 23 − 5 = 18 in B could renew. Compared with A, conversion in B was 3 percentage points higher and receipts per person were 4 XTR lower. It is too early to attribute the difference to timing. Check group comparability, data completeness over equal follow-up periods and uncertainty in the estimates.
+
+</details>
+
+**Can B still overtake A?** In this separate paper exercise, each group has 100 visitors. Each period costs 100 XTR. Each refund fully reversed a first payment and ended that subscription. There will be no further refunds.
+
+| Group | Visitors | First payments | Refunds | Confirmed renewals | Renewals still open |
+|---|---:|---:|---:|---:|---:|
+| A | 100 | 20 | 1 | 15 | 4 |
+| B | 100 | 23 | 5 | 14 | 4 |
+
+Let x and y count additional renewals before the deadline in A and B respectively. Draw a 5 × 5 grid for integer values of x and y from 0 to 4. Which group will receive more per visitor over both periods? Which values of x guarantee A leads for every y? Find the bounds on each group’s non-renewal rate.
+
+<details>
+<summary>Answer key for teachers and self-checks</summary>
+
+Receipts per visitor in A are (20 − 1 + 15 + x) × 100 / 100 = **34 + x** XTR. B gets **32 + y** XTR. The groups tie when y = x + 2. Of 25 combinations, A leads in 19, the groups tie in 3 and B leads in 3. With x ≥ 3, A wins even at y = 4. The fraction 19/25 describes grid cells. The chance that A wins depends on the distribution of (x, y).
+
+Count a non-renewal only after the deadline. A pending renewal has an unknown outcome. The final non-renewal rate in A is (4 − x) / 19, from 0 to 4/19 (≈ 21.05%). In B it is (4 − y) / 18, from 0 to 4/18 (≈ 22.22%).
 
 </details>
 
