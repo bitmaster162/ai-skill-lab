@@ -44,6 +44,25 @@ A bilingual, five-minute practice for adult learners. It extends [Independent re
 
 </details>
 
+**Больше первых оплат — больше поступлений?** В вымышленном приложении 200 человек случайно разделили поровну. Меняли только момент показа предложения подписки. Группа A видела его до пробного урока, B — после. Каждый период стоил 100 XTR. Оба периода закрыты, все операции подтверждены. Возвращали только первую оплату и всегда полностью. После возврата подписка прекращалась.
+
+| Группа | Всего участников | Первые оплаты | Возвраты | Оплаченные продления |
+|---|---:|---:|---:|---:|
+| A | 100 | 20 | 1 | 17 |
+| B | 100 | 23 | 5 | 14 |
+
+Сравните конверсию в первую оплату и поступления после возвратов за оба периода на каждого участника исходной группы. Какая доля тех, кто мог продлить подписку, её не продлила?
+
+<details>
+<summary>Проверьте знаменатели и вывод</summary>
+
+- **A.** Конверсия 20/100 = 20%. Поступления на участника (20 − 1 + 17) × 100 / 100 = **36 XTR**. Доля непродлений (19 − 17)/19 = 2/19 ≈ 10,5%.
+- **B.** Конверсия 23/100 = 23%. Поступления на участника (23 − 5 + 14) × 100 / 100 = **32 XTR**. Доля непродлений (18 − 14)/18 = 4/18 ≈ 22,2%.
+
+Продлить подписку могли 20 − 1 = 19 человек в A и 23 − 5 = 18 в B. В группе B конверсия выше на 3 процентных пункта, а поступления на участника ниже на 4 XTR. Приписывать разницу моменту показа пока рано. Проверьте сопоставимость групп, полноту данных за одинаковый срок и неопределённость оценки.
+
+</details>
+
 ### 3. Не превращайте инструкцию в наблюдение
 
 В другом вымышленном учебном приложении версия 2.0 Basic включает ответы только при выборе «Добавить ключ». В редакции 2.0 Pro ответы включены по умолчанию. У пользователя Basic; состояние его настройки не проверено.
@@ -132,6 +151,25 @@ Compare each of cases 2–6 with case 1, the baseline. For each row, decide whic
 6. Defer the choice. A is ineligible because it takes 21 minutes and the limit is 20. B is pending verification. If you confirm that B works offline, choose B.
 
 To isolate a single change, compare 1 ↔ 2 or 3 ↔ 4 for the offline fact, and 1 ↔ 3 or 2 ↔ 4 for the preference. Row 5 separately illustrates unknown versus confirmed negative evidence (compare 1 ↔ 5). Rows 1 and 4 both select A, but for different reasons. Comparing them does not isolate either change. Compare 1 ↔ 3 with 2 ↔ 4: the same preference change does not change the selection in the first pair but switches B to A in the second. The preference effect in this stated table therefore depends on whether the mandatory condition has been verified. A one-factor check only at baseline can miss such an interaction. Real experiments test combinations of factor levels and quantify uncertainty; this table illustrates a logical dependency, not a statistical effect ([NIST, factor interactions](https://itl.nist.gov/div898/handbook/ppc/section4/ppc423.htm)). You are comparing stated properties, not establishing actual learning effectiveness.
+
+</details>
+
+**Do more first payments mean higher receipts?** A fictional app randomly split 200 people into two equal groups. Only the timing of the subscription offer varied. Group A saw it before a trial lesson and B saw it afterwards. Each period cost 100 XTR. Both billing periods have closed and all transactions are confirmed. All refunds were full first-period refunds that ended the subscription.
+
+| Group | People assigned | First payments | Refunds | Paid renewals |
+|---|---:|---:|---:|---:|
+| A | 100 | 20 | 1 | 17 |
+| B | 100 | 23 | 5 | 14 |
+
+Compare first-payment conversion and receipts after refunds over both periods per person originally assigned. What fraction of those eligible to renew did not renew?
+
+<details>
+<summary>Check the denominators and conclusion</summary>
+
+- **A.** Conversion was 20/100 = 20%. Receipts per person were (20 − 1 + 17) × 100 / 100 = **36 XTR**. Non-renewal was (19 − 17)/19 = 2/19 ≈ 10.5%.
+- **B.** Conversion was 23/100 = 23%. Receipts per person were (23 − 5 + 14) × 100 / 100 = **32 XTR**. Non-renewal was (18 − 14)/18 = 4/18 ≈ 22.2%.
+
+After refunds, 20 − 1 = 19 people in A and 23 − 5 = 18 in B could renew. Compared with A, conversion in B was 3 percentage points higher and receipts per person were 4 XTR lower. It is too early to attribute the difference to timing. Check group comparability, data completeness over equal follow-up periods and uncertainty in the estimates.
 
 </details>
 
