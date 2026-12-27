@@ -84,7 +84,7 @@ Four pilot stages:
 | Concrete Deliverables | Current-state map · Candidate backlog · Working prototype · Test cases · Human checkpoints · Privacy / data boundaries · Owner & fallback rules · Operating notes. |
 | Decision Gate: Ship | Quality and review-time criteria are met; the internal process owner accepts the workflow and assumes ongoing operational control. |
 | Decision Gate: Revise | Operational value is demonstrated, but bounded issues in template quality, data inputs, or review rules need adjustment before rollout. |
-| Decision Gate: Stop | The pilot stops (STOP) if source data does not cover the task, data rights are unclear, no internal owner is available, or human verification takes as long as the manual process. Document the stop decision and hand over the materials listed in the agreed scope. |
+| Decision Gate: Stop | The pilot stops (STOP) if source data does not cover the task, data rights are unclear, no internal owner is available, or human verification of the AI output takes at least as long as the existing workflow. Document the stop decision and hand over the materials listed in the agreed scope. |
 
 ## EU AI Act Article 4 (AI Literacy) Context: What Applied on 2 February 2025 and What Changed Under the July 2026 Digital Omnibus
 
