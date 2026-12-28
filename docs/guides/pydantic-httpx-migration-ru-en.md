@@ -16,7 +16,7 @@
 | 4. Перенаправления | При стандартных настройках для GET библиотека Requests следует перенаправлению, а HTTPX возвращает исходный ответ. Для автоматического перехода укажите `follow_redirects=True`, если это разрешено. | S3, строки 481–482 и S4 |
 | 5. Тайм-ауты | В Requests по умолчанию тайм-аут не задан. В HTTPX стандартный лимит в 5 секунд применяется отдельно к ожиданию подключения, чтения, записи и получения соединения из пула. Весь запрос может длиться дольше. | S3, строки 543–547 и S5 |
 
-### Четыре проверки на бумаге
+### Пять проверок на бумаге
 
 Это план проверок. Их не запускали. Запишите прогноз для каждого случая, затем откройте ответы. Считайте, что настройки клиента стандартные.
 
@@ -24,6 +24,7 @@
 2. Валидатор вызывает функцию с неверным числом аргументов. Перехватит ли `except ValidationError` возникший `TypeError`?
 3. Сервер отвечает на GET кодом `302` с корректным заголовком `Location`. Какой клиент сам отправит следующий запрос?
 4. После начала чтения HTTPX получает порции данных на 3-й и 6-й секундах. Достаточно ли шести секунд общей длительности, чтобы ожидать `ReadTimeout`?
+5. В модели теплицы с заголовком `Greenhouse` поле `tray_counts` обязательно, а `reserve_counts` по умолчанию содержит пустой список. Оба поля переданы явно. Один валидатор проверяет их по очереди. После перехода на Pydantic 2.12.5 разработчик сохранил параметры `field` и `config`. Что нужно изменить? Как получить заголовок модели и определить обязательность текущего поля? Запишите прогноз для обоих полей.
 
 <details>
 <summary>Ответы и основания</summary>
@@ -32,6 +33,7 @@
 2. Нет. В Pydantic v2 обработчик только для `ValidationError` пропустит `TypeError`. См. S1.
 3. Requests последует перенаправлению. HTTPX вернёт `302`. См. S3 и S4.
 4. Нет. Каждую порцию ждали по три секунды. Лимит чтения относится к ожиданию очередной порции. См. S5, строки 51–53.
+5. В `@field_validator` замените параметры `field` и `config` на `info: ValidationInfo`. Для обоих полей `info.config.get('title')` вернёт `Greenhouse`. Выражение `cls.model_fields[info.field_name].is_required()` даст `True` для `tray_counts` и `False` для `reserve_counts`. У второго поля есть значение по умолчанию. Явная передача значений не меняет обязательность полей. См. S1, строки 405–429.
 
 </details>
 
@@ -51,7 +53,7 @@ A program at a fictional greenhouse sends a GET request and receives a list of i
 | 4. Redirects | Requests follows GET redirects by default. HTTPX returns the original response by default. Set `follow_redirects=True` if automatic redirects are permitted. | S3, lines 481–482 and S4 |
 | 5. Timeouts | Requests sets no timeout by default. HTTPX defaults to a five-second limit on individual waits for connecting, reading, writing and acquiring a pooled connection. A whole request can take longer. | S3, lines 543–547 and S5 |
 
-### Four checks on paper
+### Five checks on paper
 
 These are proposed checks. None were run. Write down each prediction before revealing the answers. Assume default client settings.
 
@@ -59,6 +61,7 @@ These are proposed checks. None were run. Write down each prediction before reve
 2. A validator calls a function with the wrong number of arguments. Will `except ValidationError` catch the resulting `TypeError`?
 3. The server responds to GET with `302` and a valid `Location` header. Which client automatically sends the next request?
 4. HTTPX receives chunks three and six seconds after reading starts. Do six seconds of elapsed time alone imply a `ReadTimeout`?
+5. In a greenhouse model titled `Greenhouse`, `tray_counts` is required and `reserve_counts` defaults to an empty list. Both fields are supplied explicitly. One validator checks them in turn. After migrating to Pydantic 2.12.5, the developer kept the `field` and `config` parameters. What needs to change? How can the validator read the model title and determine whether the current field is required? Predict the result for both fields.
 
 <details>
 <summary>Answers and reasoning</summary>
@@ -67,6 +70,7 @@ These are proposed checks. None were run. Write down each prediction before reve
 2. No. A handler for `ValidationError` alone misses the `TypeError` in Pydantic v2. See S1.
 3. Requests follows the redirect. HTTPX returns `302`. See S3 and S4.
 4. No. Each wait took three seconds. The read timeout limits the wait for the next chunk. See S5, lines 51–53.
+5. In `@field_validator`, replace the `field` and `config` parameters with `info: ValidationInfo`. For both fields, `info.config.get('title')` returns `Greenhouse`. The expression `cls.model_fields[info.field_name].is_required()` returns `True` for `tray_counts` and `False` for `reserve_counts`. The second field has a default. Supplying values explicitly does not change which fields are required. See S1, lines 405–429.
 
 </details>
 
