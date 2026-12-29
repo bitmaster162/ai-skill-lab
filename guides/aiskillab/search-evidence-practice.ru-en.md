@@ -41,13 +41,15 @@
 
 **Задание:** оцените, можно ли подтвердить каждую исходную цитату через новую поисковую выдачу. Объясните роль номера строки. Оба текста вымышлены; не судите по ним о действующих правилах возврата.
 
+**Дополнительный вопрос:** для цитаты B сохранилась только старая поисковая запись; оригинал R21 редакции 1 недоступен. Оцените отдельно текущий переход и возможность подтвердить историческую цитату о 14 днях.
+
 ### 4. Ответы и самопроверка (60 секунд)
 
 - **Упражнение 1:** мышь — PASS (шаг 2); клавиатура — FAIL (шаг 3); пустая выдача — FAIL (шаг 5). При отсутствии совпадений старый переход должен стать недоступным.
 - **Упражнение 2:** A — PASS для проверенного фрагмента: документ, редакция, раздел и текст совпадают. B — FAIL для текущего перехода: номер строки сохранился, но документ и текст различаются.
-- Если исходный документ или его редакцию невозможно проверить, историческую цитату следует оценить как HOLD, а не объявлять ложной без доказательств.
+- Дополнительный вопрос — текущий переход FAIL (открывается R99); историческая цитата HOLD (оригинал R21 недоступен). Ответы FAIL/FAIL и HOLD/HOLD неверны: это разные проверки.
 
-**Чек-лист:** отдельно оценены мышь, клавиатура и пустая выдача (3/3); обе ссылки после перестроения (2/2); названы четыре компонента проверки цитаты; объяснено, когда необходим HOLD.
+**Чек-лист:** отдельно оценены мышь, клавиатура и пустая выдача (3/3); обе ссылки после перестроения и историческая цитата при отсутствии оригинала (3/3); названы четыре компонента проверки цитаты; объяснено, когда необходим HOLD.
 
 **Граница:** успешное выполнение подтверждает понимание этих учебных ситуаций, а не исправность реального сайта или индекса.
 
@@ -94,12 +96,14 @@ An AI answer contains two citations. The search index is rebuilt, changing its i
 
 **Task:** determine whether each original citation can be verified through the new search results. Explain the role of the row number. Both passages are fictional; do not infer any actual returns policy.
 
+**Additional question:** for citation B, only the previous search record remains. The original R21 revision 1 is unavailable. Assess the current navigation target and the verifiability of the historical 14-day quotation separately.
+
 ### 4. Answers and self-check (60 seconds)
 
 - **Exercise 1:** mouse — PASS (step 2); keyboard — FAIL (step 3); no-results handling — FAIL (step 5). When no matches remain, previous navigation targets must be inactive.
 - **Exercise 2:** A — PASS for the inspected passage: the document, revision, section and text match. B — FAIL for the current navigation target: the row number is unchanged, but the document and text differ.
-- If the original document or revision cannot be inspected, mark the historical citation HOLD rather than declaring it false without further evidence.
+- Additional question — current navigation FAIL (R99 opens); historical quotation HOLD (the R21 original is unavailable). FAIL/FAIL and HOLD/HOLD are incorrect: these are different checks.
 
-**Acceptance checklist:** separately assessed mouse, keyboard and no-results handling (3/3); both citations after the rebuild (2/2); named four citation verification elements; explained when HOLD is necessary.
+**Acceptance checklist:** separately assessed mouse, keyboard and no-results handling (3/3); both citations after the rebuild and the historical quotation when the original is unavailable (3/3); named four citation verification elements; explained when HOLD is necessary.
 
 **Scope:** completing the exercise demonstrates understanding of these fictional scenarios. It does not validate a real website or search index.
