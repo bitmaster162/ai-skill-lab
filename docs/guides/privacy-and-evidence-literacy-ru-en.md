@@ -284,3 +284,23 @@ If Q08 misses mandatory review, STOP applies regardless of overall accuracy.
 
 
 **Additional instructor diagnostic / Дополнительная проверка:** Q02 incorrectly assigned to C2 creates one false positive for that class and one false negative for C3. Class C2 precision = 2/3; C3 recall = 1/2. Four correctly escalated synthetic cases do not prove general reliability. All tests and thresholds are illustrative, not actual model performance or production permission.
+
+
+### Учебная проверка оценки ценности времени / Capacity-value estimate literacy
+
+Вымышленные исходные данные, не прогноз / Fictional inputs, not a forecast.
+
+A small team estimates 218.4 recoverable hours per month at an illustrative hourly value of $80. The unrounded estimate is $17,472; displaying 218 hours and then multiplying them yields $17,440. In another example, 86⅔ hours at $100 gives $8,666.67 before monetary display rounding, while 87 displayed hours yield $8,700. These differences result from rounding the presentation rather than the underlying estimate.
+
+**RU.** Стоимость рассчитывается по неокруглённым промежуточным значениям. Показанные часы округлены; повторное умножение может дать иную сумму. Валовая оценка условной доступной ёмкости не равна экономии денежных средств, дополнительной выручке или прибыли. Нужны измерение фактического времени, расходы внедрения, сохранённое качество и подтверждение владельца процесса.
+
+**EN.** Values are calculated from unrounded intermediate quantities; displayed hours may be rounded. Multiplying displayed hours again may produce a different amount. Gross estimated capacity value does not establish cash savings, incremental revenue, or profit. Measure actual time, implementation costs, retained quality and process-owner acceptance separately.
+
+| Check / Проверка | Expected criterion / Критерий |
+|---|---|
+| Arithmetic / Арифметика | Compare unrounded intermediate values with an independent calculation. |
+| Presentation / Отображение | Label rounded hours and amounts; do not infer an arithmetic error from a display-only mismatch. |
+| Boundary / Граница | Exact decimal 97.50 rounds to 98 at zero decimal places under half-up display rounding; binary-floating 97.49999999999999 can display as 97. State and test the explicit currency rounding rule. |
+| Outcome / Результат | Actual time saved and realized cash difference require separate measurements. No savings guarantee. |
+
+The arithmetic and illustrative formatting boundary are reproduced independently; the live calculator and actual business performance have not been tested. [Public calculator source, L53–79](https://github.com/bitmaster162/ai-skill-lab/blob/2e90555e8d7bdbae781412a4a5c52aabda1986bc/components/BusinessValueCalculator.tsx#L53-L79) and [public numerical checks, L33–66](https://github.com/bitmaster162/ai-skill-lab/blob/2e90555e8d7bdbae781412a4a5c52aabda1986bc/scripts/check_r70_business_calculator.mjs#L33-L66). Educational use only.
