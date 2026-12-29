@@ -8,6 +8,24 @@
 
 [DOI 10.3389/fpsyg.2025.1666974](https://doi.org/10.3389/fpsyg.2025.1666974) · [§4.3, p. 6](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1666974/pdf#page=6) · [Таблица 3 / Table 3, p. 7](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1666974/pdf#page=7) · [Таблица 5 / Table 5, p. 9](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1666974/pdf#page=9)
 
+## Лист участника / Learner worksheet
+
+До просмотра ключа заполните значения из самой статьи; различайте коэффициенты и выборки. / Complete this table from the paper before consulting the answer key; keep coefficients and samples distinct.
+
+| Subscale | §4.3 prose | Table 5 α | Table 5 ω | Δα (table − prose) |
+|---|---:|---:|---:|---:|
+| PM | ___ | ___ | ___ | ___ |
+| CE | ___ | ___ | ___ | ___ |
+| IS | ___ | ___ | ___ | ___ |
+| ACP | ___ | ___ | ___ | ___ |
+
+1. RU: Укажите назначение N=241 и N=305. EN: Identify the purpose of each sample.
+2. RU: Найдите в таблице 3 четыре значения надёжности или установите их отсутствие. EN: Locate the four reliability values in Table 3 or establish they are absent.
+3. RU: Укажите все несовпадения и сформулируйте два предложения для записки о CE. EN: Flag every mismatch and write two sentences about CE for a brief.
+4. RU: Отделите внутреннюю согласованность от доказательства эффективности обучения. EN: Distinguish internal consistency from evidence of learning effectiveness.
+
+## Ключ преподавателя / Instructor answer key
+
 | Подшкала / Subscale | §4.3, текст / prose (α¹) | Табл. 5 / Table 5, α | Табл. 5 / Table 5, ω |
 | --- | ---: | ---: | ---: |
 | **PM** · Работа с запросами / Prompt management | 0.91 | 0.91 | 0.92 |
@@ -36,3 +54,5 @@
 **Suggested wording.** “For CE in the main sample, Table 5 reports α = 0.92 and ω = 0.93. Section 4.3 gives 0.89 for CE. The reason for the discrepancy is unknown.” There is insufficient evidence to assign 0.89 to the pilot sample.
 
 Internal consistency alone does not demonstrate learning effectiveness. This reading exercise has not been validated as a CL-AI-L2W instrument.
+
+**Scoring / Приёмка.** All 12 values and 4/4 comparisons; Δα = 0.00, +0.03, +0.01, +0.02 (PM, CE, IS, ACP); both sample assignments correct; separate α and ω, no invented cause and no claim of learning efficacy. These are reference answers, not measured participant performance.
