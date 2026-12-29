@@ -139,14 +139,15 @@ def _reviewed_future_guide_slugs() -> tuple[str, ...]:
 def restored_guide_routes() -> frozenset[str]:
     """The successor manifest identifies the four reviewed guide URLs."""
     from restored_guides_release import NEW_ROUTES, active
-    from r711_ahrefs_safety_release import active as r711_active
-    return frozenset(NEW_ROUTES) if (active() or r711_active()) else frozenset()
+    from adult_analytics_lineage import has_r711_ahrefs_safety
+    return frozenset(NEW_ROUTES) if (active() or has_r711_ahrefs_safety()) else frozenset()
 
 
 def r711_routes() -> frozenset[str]:
     """The atomic successor manifest identifies the bilingual R711 URLs."""
-    from r711_ahrefs_safety_release import NEW_ROUTES, active
-    return frozenset(NEW_ROUTES) if active() else frozenset()
+    from r711_ahrefs_safety_release import NEW_ROUTES
+    from adult_analytics_lineage import has_r711_ahrefs_safety
+    return frozenset(NEW_ROUTES) if has_r711_ahrefs_safety() else frozenset()
 
 
 # Only the existing URLs inherited from these verified snapshots are shared.

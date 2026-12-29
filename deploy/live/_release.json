@@ -13,8 +13,8 @@
     },
     {
       "path": "about.html",
-      "sha256": "0f32d5b007be429a3a0ac8b3f4c3a56f3262f652d77a861509ed46cb00b7f9d0",
-      "size": 13319
+      "sha256": "fe2284ed62ff37876c34896d9096283363d73084b2220ea00f82a19829a0e0f1",
+      "size": 13334
     },
     {
       "path": "analytics/preferences.css",
@@ -43,28 +43,28 @@
     },
     {
       "path": "build.html",
-      "sha256": "dd179f4045bb4a25bff1984f5295bbad63db30aa1d96d9d1d7af50be0de42886",
-      "size": 20120
+      "sha256": "7149b7cd40217c4ff386fd094e2aa3a8beb679979c5c8970f29f2602d7c49761",
+      "size": 20135
     },
     {
       "path": "business.html",
-      "sha256": "4c57525899de9399ba4cbc1f2e49bb56563696774f8391af779f1d0430f90c3e",
-      "size": 37803
+      "sha256": "8756c427dba7053454e5aa85f81a5c4d19f5085135c607b97daf923b72af169c",
+      "size": 37818
     },
     {
       "path": "certificate.html",
-      "sha256": "a2c766c55cd5bfe6c449f490e22a628484d2c3e21a35e36fbc78929a7c9c0ee6",
-      "size": 13376
+      "sha256": "3ec5d207fcf574ebb0d2aba2e2e68d849b6e508f0e9101e6e6df711e47f1daf8",
+      "size": 13391
     },
     {
       "path": "challenge.html",
-      "sha256": "f85503a1ad426473b2fa4b7bb8d88248104aec080e2372717dc09577f15e9305",
-      "size": 14850
+      "sha256": "c3c63bb6443fada2a02e60da979caaffc051b99d83eeab91aebd8583d9665d9a",
+      "size": 14865
     },
     {
       "path": "curriculum.html",
-      "sha256": "7f3ca5dedcbc506b1e4f71b96c17ae1709bab004e76399561d0c2deea65010ad",
-      "size": 18798
+      "sha256": "321f25cfb2d27ae58e05f554fb94aef5d9e81ffdd9645eed85e6a5999122ba38",
+      "size": 18813
     },
     {
       "path": "en.html",
@@ -173,8 +173,8 @@
     },
     {
       "path": "en/phuket.html",
-      "sha256": "a3c2b88c44b6225fad85487bbe217f471fa5986f50213258c38ae0517e71fd56",
-      "size": 10384
+      "sha256": "3dea79d96fd552a97111c7623eb26b6edcd244732bb6f8b335306fb610468660",
+      "size": 10947
     },
     {
       "path": "en/pricing.html",
@@ -203,8 +203,8 @@
     },
     {
       "path": "en/start.html",
-      "sha256": "d86be38ecf0a6796d5800dac04af84fafc081621794ec10e877323d802bf0d74",
-      "size": 16622
+      "sha256": "94be6dff792cd16461ed3695c68c31a4c351585e0dc72c99362ef73af764927c",
+      "size": 16635
     },
     {
       "path": "en/studio.html",
@@ -223,13 +223,13 @@
     },
     {
       "path": "family.html",
-      "sha256": "05a5541bc19795a0aa7cf96f996877935a294ec8d61ab88d09d20d4233aab37f",
-      "size": 11946
+      "sha256": "2219239e667bf2495e81b4502bdc82a1c98772fb47885594a560ea9915266df6",
+      "size": 11961
     },
     {
       "path": "faq.html",
-      "sha256": "642d13c0b6d14a01acb700459ab6210f6f28416bcd03abcad0d89515a9bd4303",
-      "size": 17074
+      "sha256": "b780e95e8d13993fb458d3f7432bee233ae0db6ef3046e2cfae85bf0b0e2777c",
+      "size": 17089
     },
     {
       "path": "favicon.ico",
@@ -268,28 +268,28 @@
     },
     {
       "path": "guides.html",
-      "sha256": "ff53748467ea3b65103ee26ed65154f7ae761410402956fae468903db37ddc38",
-      "size": 10413
+      "sha256": "18ad83f47c1ca801f363d31c6e017f969397153d38410d90c21fadf5e19a3cad",
+      "size": 10428
     },
     {
       "path": "guides/ai-first-tasks-for-adults.html",
-      "sha256": "580cc6096fe22e0a27d60543d7d3d93b8b61fd1db582511d31087c29fd57497c",
-      "size": 27846
+      "sha256": "b82f50ffd2edfe30e1937a0051fe9ba8f7d66cdba90430f340ff6d2283169747",
+      "size": 27861
     },
     {
       "path": "guides/ai-pilot-for-small-business.html",
-      "sha256": "d359b4b65e38ce82604e31c2302dbd519ed856aa452b63876b681f5496c5354a",
-      "size": 33042
+      "sha256": "d4300d57df0f8d7ee2eef0159c4ba0571d1658e5933e852196f212f2370a10db",
+      "size": 33057
     },
     {
       "path": "guides/ai-safety-for-kids.html",
-      "sha256": "e63c4e2b819d5f1078fe782a53eb0317e50878c1b7584ee6810de066810a4f3a",
-      "size": 19410
+      "sha256": "f21cb64376919ef99f9cb42e048e51feef066e370eaf4987f6a21012b214bd13",
+      "size": 19425
     },
     {
       "path": "guides/ai-start-for-adults.html",
-      "sha256": "4121b9a5c5a7e2cfe733732f12b8cdf56e0004e0ed9071a470a02d580f03730a",
-      "size": 36138
+      "sha256": "95ffba81f3193869a17fbf3bd2c57658aa0a30a7806b6e857fe4083150091d35",
+      "size": 36153
     },
     {
       "path": "icon-192.png",
@@ -303,13 +303,13 @@
     },
     {
       "path": "index.html",
-      "sha256": "becab971c71aed00555b58b8e82f4c5af1b5096adaa04c485d88246c67cfaef2",
-      "size": 18783
+      "sha256": "6df95a7e64f0a81e071e971065aa59db9c207f54591ad7ad835f91e7018c6f74",
+      "size": 18798
     },
     {
       "path": "kids.html",
-      "sha256": "3c9e6eb7fe9090ba44b9c070d448ad83a8fdba0e7d8f7fff982b8e7ea72b1128",
-      "size": 17088
+      "sha256": "f9552cce06c86faf6124e923cbc2dccad473563adae56be43d643b81a1c51031",
+      "size": 17103
     },
     {
       "path": "lab-command.js",
@@ -338,13 +338,13 @@
     },
     {
       "path": "matcher.html",
-      "sha256": "1e657893fe197c6da2d8fc28c6a5de5e8b435f3d4f4ac88634face48d2fa25f1",
-      "size": 13021
+      "sha256": "6d738486ce8123df15a6894e50a992de08a8ac25f5e26098fbceb83c4456f7ed",
+      "size": 13036
     },
     {
       "path": "method.html",
-      "sha256": "52c740db4161b3d409fe6396c0525ebd551997394ebacdd66bd34f49f9d37340",
-      "size": 11298
+      "sha256": "62c3a8a884836fbe12dd0bfa87940b60f1e0f804a3ac01bf6fba405162dcc14f",
+      "size": 11313
     },
     {
       "path": "og-en-business.png",
@@ -453,13 +453,13 @@
     },
     {
       "path": "parents.html",
-      "sha256": "167ac3e97dd5b1f090c3f50a3a97e5fa5e0b50bd4f94ee54d2c767186fcc9cb6",
-      "size": 15130
+      "sha256": "ea7f217e2bb134ab4296ddc57d8c6205bbc2aee0acd7d44f793f1879e64510e3",
+      "size": 15145
     },
     {
       "path": "personal.html",
-      "sha256": "ce70990f94fb68a7e39f401901a7c1bc284396af3130dac23827d51a5e1a15ce",
-      "size": 19069
+      "sha256": "c4c9f4ee288a8abf6a9fdc1ea8f9210ef243937b7eb008e68509722c40852d1a",
+      "size": 19084
     },
     {
       "path": "phuket-housing-u2.css",
@@ -473,8 +473,8 @@
     },
     {
       "path": "phuket-service-legality-check.html",
-      "sha256": "6d440600439cba3881ef037a601dda8ed03d5061c08a7cf10e5c82609a4f0d78",
-      "size": 21414
+      "sha256": "a8721ccb57ca284904af544b4bfbf058e9d05d40d0093cd1d579dc9d6078be8c",
+      "size": 21429
     },
     {
       "path": "phuket-universe-events.js",
@@ -493,18 +493,18 @@
     },
     {
       "path": "phuket.html",
-      "sha256": "92e22b89466ed9a3407e07d6b3505c0db1caa430941b277fbd748f447389c6a9",
-      "size": 13073
+      "sha256": "cc09b89bea3525d2be77ff96f81b102920ab39ae59450a4366193dee146f90f5",
+      "size": 13088
     },
     {
       "path": "pricing.html",
-      "sha256": "31eca4e766a11dcaad03a6a8006d42dcf36b065fdea56143b4f9e8fc471bafb9",
-      "size": 22508
+      "sha256": "e4af66aa2b0a58f118576f3a76f956d51bc8400c5d37ec71d18d1391b71a75db",
+      "size": 22523
     },
     {
       "path": "privacy.html",
-      "sha256": "e08a553a611e9414a2bf0b78e86a4a6cc3e2a92af16e6f5eded5ef758bc277ee",
-      "size": 13358
+      "sha256": "b86a577b09db78d02d28ed6d9814777771da65659438e4f7b2b37c9dc0ffd5a7",
+      "size": 13373
     },
     {
       "path": "project-filter.js",
@@ -513,8 +513,8 @@
     },
     {
       "path": "projects.html",
-      "sha256": "2f96255923562450e387c96840bc68349df689dae97a1f22827855aeeae6d002",
-      "size": 28271
+      "sha256": "a10bde261ef8f504f0c29c4b65d78fc61572cf9738453433eb1db480c6017706",
+      "size": 28286
     },
     {
       "path": "prompt-auditor.js",
@@ -523,8 +523,8 @@
     },
     {
       "path": "proof.html",
-      "sha256": "7efb388d98f52382fa6b1a2ccd39256322dfd225d785e265efde3dbc05e349fb",
-      "size": 30526
+      "sha256": "0906de383e1d98f0fdfb98f635d43baf6d33d68741ce496a45274b4853d946b4",
+      "size": 30541
     },
     {
       "path": "robert-dumanyan-mentor.webp",
@@ -543,8 +543,8 @@
     },
     {
       "path": "safety.html",
-      "sha256": "192d4692717017e3c6a8549165d7c9542327c2254aefb2a60777e02f14690976",
-      "size": 14934
+      "sha256": "afbef0d40285118334d1f1cc4055d5091f3d77f3d0d351630ea568c3a5410383",
+      "size": 14949
     },
     {
       "path": "site.webmanifest",
@@ -563,23 +563,23 @@
     },
     {
       "path": "start.html",
-      "sha256": "3f109253334b31915d4943ee1d5cc8e16218709a9da23363c25b22a2b02c6b1e",
-      "size": 22919
+      "sha256": "09324a0323582376fb5cbe6322c30a55a9d2c6d798c534577ad0df9b9eec2acc",
+      "size": 22934
     },
     {
       "path": "studio.html",
-      "sha256": "fc6d15de784831e19649aa3a7115daf9dbb579df89356fc5b97a4d12431187a0",
-      "size": 16577
+      "sha256": "4ab8600e6e1f0ed7c6863b3d480e6590700c56d77d4325140dec9816b32efffe",
+      "size": 16592
     },
     {
       "path": "teens.html",
-      "sha256": "011817e43c312c1127596c4f3b6d11363c84a332586e4d3af8aa57236878b3dd",
-      "size": 21844
+      "sha256": "50710d13bea6fd7344e9a86ec55576554e40381aaf8da8e36d626b1186191f4f",
+      "size": 21859
     },
     {
       "path": "terms.html",
-      "sha256": "d639d20fd0883e22688f3f2349c8c4133545913fd8bc3128c66c2bb865275742",
-      "size": 9437
+      "sha256": "6f542a0ccb3dd2ec89147585f9f5cc52ba033892256c412698d8494b710ce954",
+      "size": 9452
     },
     {
       "path": "vercel.json",
@@ -588,13 +588,13 @@
     },
     {
       "path": "workshop.css",
-      "sha256": "a666815eb37b12ab643de504fd17e0a12255d25989c63b364ea5c58693a3da06",
-      "size": 41174
+      "sha256": "141210c9c4bb1b825c55d42cd9d15c30a44a4644dbadde37d1f0d15623054edc",
+      "size": 42305
     }
   ],
-  "parent_manifest_sha256": "66c02d9bda23b0424330596b6e74a14576be0259d31f4e1b5a5f8ba07cb251d5",
-  "patch_id": "AISL_R711_AHREFS_SAFETY_R1_20261222",
-  "payload_sha256": "986632195c748446468be689a0ebf8a8d615285fe86d6c63439bf052f1de2dda",
-  "release_id": "AISL_R711_AHREFS_SAFETY_R1_20261222",
+  "parent_manifest_sha256": "99023d128b8029026a10b8d0114ac2109875f86b640af78858013d373ea75d0a",
+  "patch_id": "AISL_MOBILE_LANG_FOCUS_A11Y_R1_20261229",
+  "payload_sha256": "580d81e1047e254555806b60f8d5c0c5879bd61ccde298e8c526e6d2126ab77e",
+  "release_id": "AISL_MOBILE_LANG_FOCUS_A11Y_R1_20261229",
   "schema": "ai-skill-lab.static-release.v1"
 }
