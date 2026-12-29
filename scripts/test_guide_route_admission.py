@@ -37,7 +37,8 @@ def expected_live_routes() -> frozenset[str]:
     from seo_method_static_release_profile_r1 import inherited_gate_family
     from restored_guides_release import RELEASE_ID as restored_guides_id
     from r711_ahrefs_safety_release import RELEASE_ID as r711_id, NEW_ROUTES as r711_new_routes
-    if release == r711_id:
+    from mobile_lang_focus_a11y_release import RELEASE_ID as mobile_id
+    if release in (r711_id, mobile_id):
         slugs = ("ai-start-for-adults", "ai-pilot-for-small-business")
         restored = {f"{prefix}/guides/{slug}" for prefix in ("", "/en") for slug in slugs}
         return BASELINE_ROUTES | FUTURE_PAIR | {"/phuket-universe", "/en/phuket-universe"} | restored | r711_new_routes
