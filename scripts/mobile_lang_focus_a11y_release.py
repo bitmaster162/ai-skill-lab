@@ -71,7 +71,7 @@ SOURCE_SHA = {
     "components/workshop/WorkshopShell.module.css": "aa2f76910830139d6fb3f3e0b4dffabb391cc97877a2b5ab7e939d173d359d6f",
     "components/workshop/WorkshopStart.tsx": "612b1cf7287f24db5c0fca6bbbadc7eab3cad9d4727d37c345783a26b792660e",
     "components/R70BroadsheetHome.tsx": "63ac9c3800771db53c94f7fd0d240138071fd5ce12a889b203e5b0dc8d4c81f2",
-    "app/sitemap.ts": "f01693f8fbbbebc9cae6bd1c8e56ab90bf1090e734df39e75ede40d3902dc133",
+    "app/sitemap.ts": "70a0bc284a7f53ea9f5334ed91a7b460fdb4cf110ccb5e263cfb28fc4f9c829c",
     "lib/guides.ts": "0bae8a82f4159a0a81e17d8a5e0d687cff28013329b39ca6a2d1a9f48993d6b9",
 }
 
