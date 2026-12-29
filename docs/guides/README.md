@@ -1,4 +1,4 @@
-# AI Skill Lab · 13 заданий / 13 exercises
+# AI Skill Lab · 14 заданий / 14 exercises
 
 Выберите маршрут и начните с первого задания. / Choose a path and start with the first exercise.
 
@@ -12,6 +12,7 @@
 2. [Когда первое место делят двое / When first place is shared](./rank-and-ties-ru-en.md)
 3. [Точность и полнота при неизвестных метках / Precision and recall with missing labels](./precision-recall-missing-labels-ru-en.md)
 4. [Как уложиться в лимит памяти? / Will it fit the memory budget?](./projector-budget-ru-en.md)
+5. [Одинаковая точность, разные вероятности / Same accuracy, different probabilities](./same-accuracy-different-probabilities-ru-en.md) †
 
 ## Источники / Sources
 
