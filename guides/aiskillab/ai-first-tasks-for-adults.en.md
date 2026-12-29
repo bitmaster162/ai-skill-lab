@@ -73,7 +73,7 @@ If a task involves health, law, finance, safety or other decisions where errors 
 
 Ask the model to change a **specific** part of the answer: its structure, length, tone or decision criterion. Gradual refinement is one of the techniques recommended by OpenAI. [S03](https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt)
 
-**Example refinement:** 'Keep the verified points. Remove repetition, shorten the plan to five actions and mark everything that needs clarification. Do not add new facts.'
+**Example refinement.** ‘Keep all confirmed actions in their original order. Combine duplicates and cite every supporting note number for each action. List up to five actions in the main section and put the rest under “Continued”. List open questions separately. Do not add facts. Check that each confirmed action appears exactly once.’
 
 After the second pass, compare the result with the source material again. The number of iterations does not, by itself, demonstrate quality.
 
