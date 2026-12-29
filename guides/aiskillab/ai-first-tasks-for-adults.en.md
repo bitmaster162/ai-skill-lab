@@ -65,6 +65,8 @@ A simple process for practice is:
 3. Mark assumptions and information that has not been established.
 4. Correct the text yourself, then use it in external communication.
 
+**Checking a plan against your notes.** Number your notes and review the plan line by line. For each claim or instruction, make a separate entry with the line number, the claim or instruction itself and your decision to keep, correct or remove it. Cite the relevant notes by number and briefly explain your decision. If information is missing, state exactly what the notes do not establish. One explanation can cover several decisions if it fully justifies each one.
+
 If a task involves health, law, finance, safety or other decisions where errors can have serious consequences, do not treat an AI answer as a standalone professional opinion. Consult a relevant specialist if needed. OpenAI also recommends checking important information even when an answer sounds convincing. [S09](https://help.openai.com/en/articles/8313428) Fact-checking and human checkpoints are part of AI Skill Lab's approach. [S02](/en/curriculum)
 
 ## A second pass: refine what did not work
