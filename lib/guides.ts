@@ -175,8 +175,8 @@ function approvedAdditionalGuideSlugs(): string[] | false {
       [MOBILE_LANG_FOCUS_A11Y_RELEASE, {
         count: 118,
         parent: "99023d128b8029026a10b8d0114ac2109875f86b640af78858013d373ea75d0a",
-        payload: "580d81e1047e254555806b60f8d5c0c5879bd61ccde298e8c526e6d2126ab77e",
-        manifest: "8d915fc25e61c8dad8472f450c33f7b34bbd96e66e8b8eabfd6705b6d45a7f25",
+        payload: "9ea9af243dac08f50735d463f41c066baab1cd27d9adb111e65f748899e7d408",
+        manifest: "ecf17818a6a212e2973ae864d2e6ff1ab448e2dfef552f1ff06bd357915c9029",
       }],
     ]);
     const seal = typeof header.release_id === "string" ? seals.get(header.release_id) : undefined;

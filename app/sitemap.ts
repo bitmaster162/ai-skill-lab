@@ -24,9 +24,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/en/guides/ai-first-tasks-for-adults",
     "/guides/ai-pilot-for-small-business", "/en/guides/ai-pilot-for-small-business",
   ]);
+  const december29Routes = new Set([
+    "/", "/about", "/build", "/business", "/certificate", "/challenge", "/curriculum",
+    "/en/phuket", "/en/start", "/family", "/faq", "/guides",
+    "/guides/ai-first-tasks-for-adults", "/guides/ai-pilot-for-small-business",
+    "/guides/ai-safety-for-kids", "/guides/ai-start-for-adults",
+    "/kids", "/matcher", "/method", "/parents", "/personal",
+    "/phuket", "/phuket-service-legality-check", "/pricing", "/privacy",
+    "/projects", "/proof", "/safety", "/start", "/studio", "/teens", "/terms",
+  ]);
   const october26Routes = new Set(["/challenge", "/faq", "/phuket", "/privacy", "/projects", "/proof", "/studio", "/terms"]);
 
   function lastModifiedFor(route: string): string {
+    if (december29Routes.has(route === "" ? "/" : route)) return "2026-12-29";
     if (december22Routes.has(route)) return "2026-12-22";
     if (november22Routes.has(route)) return "2026-11-22";
     if (november21Routes.has(route)) return "2026-11-21";

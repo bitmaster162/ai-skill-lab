@@ -10,6 +10,7 @@ ROOT, LIVE = previous.ROOT, previous.LIVE
 PARENT_COMMIT = "2e90555e8d7bdbae781412a4a5c52aabda1986bc"
 PARENT_SHA = previous.MANIFEST_SHA
 RELEASE_ID = "AISL_MOBILE_LANG_FOCUS_A11Y_R1_20261229"
+DATE = "2026-12-29"
 ORIGIN = previous.ORIGIN
 
 ADDITIONS = frozenset()
@@ -48,19 +49,30 @@ RU_BRAND_FILES = frozenset({
 MODIFIED_STATIC = RU_BRAND_FILES | frozenset({
     "en/phuket.html",
     "en/start.html",
+    "sitemap.xml",
     "workshop.css",
+})
+DEC29_ROUTES = frozenset({
+    "/", "/about", "/build", "/business", "/certificate", "/challenge", "/curriculum",
+    "/en/phuket", "/en/start", "/family", "/faq", "/guides",
+    "/guides/ai-first-tasks-for-adults", "/guides/ai-pilot-for-small-business",
+    "/guides/ai-safety-for-kids", "/guides/ai-start-for-adults",
+    "/kids", "/matcher", "/method", "/parents", "/personal",
+    "/phuket", "/phuket-service-legality-check", "/pricing", "/privacy",
+    "/projects", "/proof", "/safety", "/start", "/studio", "/teens", "/terms",
 })
 CHANGED = ADDITIONS | MODIFIED_STATIC
 
-MANIFEST_SHA = "8d915fc25e61c8dad8472f450c33f7b34bbd96e66e8b8eabfd6705b6d45a7f25"
-PAYLOAD_SHA = "580d81e1047e254555806b60f8d5c0c5879bd61ccde298e8c526e6d2126ab77e"
+MANIFEST_SHA = "ecf17818a6a212e2973ae864d2e6ff1ab448e2dfef552f1ff06bd357915c9029"
+PAYLOAD_SHA = "9ea9af243dac08f50735d463f41c066baab1cd27d9adb111e65f748899e7d408"
 
 SOURCE_SHA = {
     "components/workshop/WorkshopShell.tsx": "37af576bb8244d2b42aabfcf1afbf6eae30976255d97b33a02ab8ff7aeb9609e",
     "components/workshop/WorkshopShell.module.css": "aa2f76910830139d6fb3f3e0b4dffabb391cc97877a2b5ab7e939d173d359d6f",
     "components/workshop/WorkshopStart.tsx": "612b1cf7287f24db5c0fca6bbbadc7eab3cad9d4727d37c345783a26b792660e",
     "components/R70BroadsheetHome.tsx": "63ac9c3800771db53c94f7fd0d240138071fd5ce12a889b203e5b0dc8d4c81f2",
-    "lib/guides.ts": "97ccafad28c0d94a9d23489b57f6a099152186b358f2de5fe8cd7730dfb1c7f0",
+    "app/sitemap.ts": "f01693f8fbbbebc9cae6bd1c8e56ab90bf1090e734df39e75ede40d3902dc133",
+    "lib/guides.ts": "0bae8a82f4159a0a81e17d8a5e0d687cff28013329b39ca6a2d1a9f48993d6b9",
 }
 
 
@@ -97,7 +109,7 @@ def verify():
             "historical verifier scripts/r711_ahrefs_safety_release.py")
     for rel in SOURCE_SHA:
         source_sha(rel)
-    for rel in ("README.md", "app/sitemap.ts", "app/(ru)/safety/page.tsx", "app/(en)/en/safety/page.tsx",
+    for rel in ("README.md", "app/(ru)/safety/page.tsx", "app/(en)/en/safety/page.tsx",
                 "app/(ru)/phuket-service-legality-check/page.tsx", "app/(en)/en/phuket-service-legality-check/page.tsx",
                 "guides/aiskillab/ai-first-tasks-for-adults.en.md", "public/lead-form-runtime.js",
                 "data/SITE_A2_YOUTH_POLICY_REVIEW_20261222.json"):

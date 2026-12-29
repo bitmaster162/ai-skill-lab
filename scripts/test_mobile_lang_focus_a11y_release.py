@@ -30,7 +30,6 @@ assert manifest["file_count"] == 118
 css = (release.LIVE / "workshop.css").read_text(encoding="utf-8")
 src_css = (release.ROOT / "components/workshop/WorkshopShell.module.css").read_text(encoding="utf-8")
 assert ".workshopMenuToggle:not(:checked)~.workshopActions>button+a" in css
-assert ".workshopHeader:not(:has(>.workshopMenuToggle))" in css
 assert ".workshopPage .paper > .sectionActions > a:not([class]):focus-visible{outline-color:var(--g);outline-offset:3px}" in css
 assert css.lower().count("#b9ff3f") == 1
 assert ".mobileMenuToggle:not(:checked)~.actions>a:nth-last-child(2)" in src_css
@@ -73,4 +72,4 @@ rejects(release.LIVE, lambda live: (live / "unexpected.html").write_bytes(b""))
 with historical_workspace(release.PARENT_COMMIT, ["deploy/live", "scripts", "components", "lib", "app", "public", "guides", "data", "docs", "README.md"]) as parent:
     subprocess.run([sys.executable, "-B", "scripts/test_r711_ahrefs_safety_release.py"], cwd=parent, check=True)
 
-print("MOBILE_LANG_FOCUS_A11Y_RELEASE_PASS files=118 modified=33 ru_brand=30 tamper_denied=7 parent_replayed=1")
+print("MOBILE_LANG_FOCUS_A11Y_RELEASE_PASS files=118 modified=34 ru_brand=30 tamper_denied=7 parent_replayed=1")

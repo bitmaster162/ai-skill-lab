@@ -553,7 +553,7 @@
     },
     {
       "path": "sitemap.xml",
-      "sha256": "cbf33d8ec1c3f1797e903fdfcb6df7be4a0810aefe40dca3b106b236268fb67b",
+      "sha256": "6ba0ab7d9e4ed38721083af5bbeaa48788ad3062be76217ed8dd24c5a7c435dc",
       "size": 5534
     },
     {
@@ -588,13 +588,13 @@
     },
     {
       "path": "workshop.css",
-      "sha256": "141210c9c4bb1b825c55d42cd9d15c30a44a4644dbadde37d1f0d15623054edc",
-      "size": 42305
+      "sha256": "38c9e40ae31184f9eff284deedf46eecaed18f3939d2768e438929108e75be72",
+      "size": 41842
     }
   ],
   "parent_manifest_sha256": "99023d128b8029026a10b8d0114ac2109875f86b640af78858013d373ea75d0a",
   "patch_id": "AISL_MOBILE_LANG_FOCUS_A11Y_R1_20261229",
-  "payload_sha256": "580d81e1047e254555806b60f8d5c0c5879bd61ccde298e8c526e6d2126ab77e",
+  "payload_sha256": "9ea9af243dac08f50735d463f41c066baab1cd27d9adb111e65f748899e7d408",
   "release_id": "AISL_MOBILE_LANG_FOCUS_A11Y_R1_20261229",
   "schema": "ai-skill-lab.static-release.v1"
 }
