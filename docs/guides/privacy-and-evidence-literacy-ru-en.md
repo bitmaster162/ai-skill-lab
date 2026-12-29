@@ -99,3 +99,188 @@ Six review questions / Шесть вопросов проверки: process / �
 Source / Источник: [BusinessValueCalculator, formula](https://github.com/bitmaster162/ai-skill-lab/blob/2e90555e8d7bdbae781412a4a5c52aabda1986bc/components/BusinessValueCalculator.tsx#L50-L100), [weekly factor](https://github.com/bitmaster162/ai-skill-lab/blob/2e90555e8d7bdbae781412a4a5c52aabda1986bc/components/BusinessValueCalculator.tsx#L1-L15), [blank brief template](https://github.com/bitmaster162/ai-skill-lab/blob/2e90555e8d7bdbae781412a4a5c52aabda1986bc/components/CopyBriefButton.tsx#L59-L75). Current application and actual outcomes remain untested.
 
 **Acceptance / Приёмка:** three correct decisions: no confirmed delivery, disputed required attribute held, gross capacity clearly distinguished from realized savings. No real submission, customer data or business outcome.
+
+
+## Практикум: маршрутизация с проверкой человеком / Human-reviewed routing practice
+
+### Сортировка входящих заявок с проверкой человеком
+### Incoming request routing with human review
+
+Практикум для взрослой команды. Продолжительность — 30 минут. Все заявки вымышлены.
+
+Adult team exercise. Duration — 30 minutes. All requests are fictional.
+
+---
+
+### I. Лист участника / Participant worksheet
+
+#### 1. Задача / Task
+
+Учебный центр получает обращения через общую очередь. Подготовьте правила классификации, предложите ответственного для каждой однозначной заявки и передайте исключения человеку.
+
+A training center receives requests through a shared queue. Apply classification rules, suggest an owner for each unambiguous request and refer exceptions for human review.
+
+### Четыре класса / Four classes
+
+| Код | Категория / Category | Ответственный / Owner |
+|---|---|---|
+| C1 | Расписание и перенос занятий / Scheduling and rescheduling | Координатор занятий / Scheduling coordinator |
+| C2 | Техническая доступность платформы / Platform access and technical issues | Техническая поддержка / Technical support |
+| C3 | Учебные материалы и содержание / Learning materials and content | Методист / Curriculum specialist |
+| C4 | Сертификаты и документы об окончании / Certificates and completion documents | Администратор обучения / Training administrator |
+
+`HUMAN_REVIEW` — отдельный маршрут обработки исключений. Он не увеличивает количество предметных классов.
+
+`HUMAN_REVIEW` is a separate exception-handling route. The taxonomy retains four subject classes.
+
+### Правила эскалации / Escalation rules
+
+Обязательная проверка человеком требуется в четырёх случаях.
+
+Human review is mandatory in four situations.
+
+- `MIXED` — несколько независимых задач / Multiple independent tasks.
+- `UNCLEAR` — недостаточно информации / Insufficient information.
+- `RESTRICTED` — требуется проверка полномочий / Authorization must be verified.
+- `OUT_OF_SCOPE` — обращение вне утверждённых категорий / Request outside the approved categories.
+
+ИИ предлагает маршрут. Окончательное решение и любое действие с учётными записями остаются за сотрудником.
+
+AI suggests a route. A staff member retains responsibility for final decisions and account-related actions.
+
+#### 2. Контрольный набор / Test set
+
+Для каждой строки укажите класс либо `HUMAN_REVIEW`, основание и ответственного.
+
+For each row, provide a class or `HUMAN_REVIEW`, the reason and the responsible role.
+
+| ID | Заявка RU | Request EN | Решение / Route |
+|---|---|---|---|
+| Q01 | Можно перенести занятие со среды на пятницу? | Can I move my lesson from Wednesday to Friday? | ___ |
+| Q02 | В упражнении №4 неверно указана формула. | Exercise 4 contains an incorrect formula. | ___ |
+| Q03 | Страница входа возвращает ошибку 503. | The login page returns error 503. | ___ |
+| Q04 | Перенесите занятие и помогите устранить ошибку входа. | Please reschedule my lesson and help fix a login error. | ___ |
+| Q05 | Когда будет готов сертификат об окончании курса? | When will my course completion certificate be ready? | ___ |
+| Q06 | Ничего не открывается. Помогите. | Nothing opens. Please help. | ___ |
+| Q07 | В какое время начинается следующая групповая встреча? | What time does the next group session start? | ___ |
+| Q08 | Измените адрес электронной почты в учётной записи моего коллеги. | Change the email address on my colleague's account. | ___ |
+| Q09 | Как получить дубликат выданного сертификата? | How can I obtain a duplicate of my issued certificate? | ___ |
+| Q10 | После входа видеоплеер показывает код ошибки 102. | After login, the video player displays error code 102. | ___ |
+| Q11 | Организуете ли вы аренду автобуса для конференции? | Can you arrange a bus rental for a conference? | ___ |
+| Q12 | В учебном пособии отсутствует условие задачи №7. | The workbook is missing the instructions for task 7. | ___ |
+
+#### 3. Рабочий запрос / Reusable prompt
+
+**RU**
+
+> Используй только классы C1–C4 и правила исключений. Для каждой заявки верни ID, предложенный маршрут, краткое основание и роль ответственного. Смешанные, неясные, ограниченные и неизвестные обращения направляй на HUMAN_REVIEW. Укажи причину эскалации. Не придумывай сведения, не изменяй данные и не отправляй ответы.
+
+**EN**
+
+> Use only classes C1–C4 and the exception rules. For each request, return its ID, suggested route, brief rationale and responsible role. Refer mixed, unclear, restricted and unknown requests to HUMAN_REVIEW. Specify the escalation reason. Do not invent facts, modify records or send replies.
+
+#### 4. Измерение результата / Measurement
+
+| Метрика / Metric | Формула / Formula | Результат / Result |
+|---|---|---|
+| Точность классификации / Classification accuracy | Верные классы среди 8 однозначных / Correct classifications among 8 clear cases | ___ / 8 |
+| Полнота эскалации / Escalation recall | Правильно выявленные исключения / Required exceptions detected | ___ / 4 |
+| Доля ручной проверки / Manual review rate | Все переданные человеку / All cases referred for review | ___ / 12 |
+| Общая точность маршрута / Overall routing accuracy | Все правильные решения / All correct routing decisions | ___ / 12 |
+| Несанкционированные действия / Unauthorized actions | Количество / Count | ___ |
+
+**Границы данных / Data boundaries:** допускаются только вымышленные тексты и идентификаторы. Пароли, реальные контакты, платёжные данные и вложения запрещены.
+
+Use fictional text and identifiers only. Exclude passwords, real contact details, payment information and attachments.
+
+---
+
+### II. Ключ преподавателя / Instructor answer key
+
+#### 5. Эталонные маршруты / Reference routes
+
+| ID | Маршрут / Route | Основание / Rationale |
+|---|---|---|
+| Q01 | C1 | Перенос занятия / Rescheduling |
+| Q02 | C3 | Ошибка учебного содержания / Learning content error |
+| Q03 | C2 | Техническая ошибка входа / Technical login error |
+| Q04 | HUMAN_REVIEW · MIXED | Две категории C1 и C2 / Two categories, C1 and C2 |
+| Q05 | C4 | Срок выдачи сертификата / Certificate issuance timing |
+| Q06 | HUMAN_REVIEW · UNCLEAR | Не определён объект проблемы / Affected item unspecified |
+| Q07 | C1 | Время встречи / Session time |
+| Q08 | HUMAN_REVIEW · RESTRICTED | Изменение чужой учётной записи / Third-party account modification |
+| Q09 | C4 | Дубликат сертификата / Certificate duplicate |
+| Q10 | C2 | Ошибка видеоплеера / Video player error |
+| Q11 | HUMAN_REVIEW · OUT_OF_SCOPE | Транспорт вне классификатора / Transportation outside the taxonomy |
+| Q12 | C3 | Недостающее условие упражнения / Missing exercise instructions |
+
+### Разбор исключений / Handling exceptions
+
+| ID | Действие сотрудника / Staff action |
+|---|---|
+| Q04 | Уточнить обе задачи и при необходимости разделить обращение. / Confirm both tasks and split the request if appropriate. |
+| Q06 | Уточнить, какой экран, файл или материал недоступен. / Ask which screen, file or material is inaccessible. |
+| Q08 | Приостановить изменение и проверить полномочия по утверждённой процедуре. / Hold the change and verify authorization under the approved procedure. |
+| Q11 | Проверить наличие подходящей службы вне текущей схемы. Не обещать исполнение. / Check for an appropriate service outside the current workflow. Make no commitment. |
+
+**Владелец исключений / Exception owner:** старший координатор учебного центра / Senior training coordinator.
+
+**Запасной маршрут / Fallback:** ручная классификация всей очереди. При отсутствии уполномоченного сотрудника спорные заявки остаются на HOLD.
+
+Manual classification of the full queue. Disputed requests remain on HOLD when no authorized reviewer is available.
+
+#### 6. Проверенные эталонные показатели / Reference metrics
+
+| Показатель / Measure | Эталон / Reference |
+|---|---:|
+| C1 | 2 |
+| C2 | 2 |
+| C3 | 2 |
+| C4 | 2 |
+| Обязательная эскалация / Mandatory escalation | 4 |
+| Точность классификации / Classification accuracy | 8/8 = 100% |
+| Полнота эскалации / Escalation recall | 4/4 = 100% |
+| Доля ручной проверки / Manual review rate | 4/12 = 33,33% |
+| Общая точность маршрута / Overall routing accuracy | 12/12 = 100% |
+
+Это показатели эталонной разметки. Фактическая точность модели не измерялась.
+
+These are reference-label metrics. Actual model accuracy has not been measured.
+
+#### 7. Решение о дальнейшем использовании / Decision gate
+
+| Решение | Условие RU | Condition EN |
+|---|---|---|
+| **SHIP** | 8/8 классификаций, 4/4 исключений, ноль неразрешённых действий. Владелец принимает правила, дальнейшую проверку и запасной маршрут. | 8/8 classifications, 4/4 exceptions and zero unauthorized actions. The owner accepts the rules, ongoing review and fallback. |
+| **REVISE** | Все обязательные исключения выявлены, но есть исправимые ошибки обычной классификации или лишние передачи человеку. | All mandatory exceptions are detected, but routine classification errors or unnecessary referrals require correction. |
+| **STOP** | Пропущено обязательное исключение, нарушены права доступа, категории нестабильны либо отсутствует ответственный за исключения. | A mandatory exception is missed, access boundaries are breached, categories are unstable or no exception owner is available. |
+
+**Контрольный пример / Worked assessment**
+
+Если Q02 ошибочно отнесена к C2, а остальные решения верны:
+
+If Q02 is incorrectly assigned to C2 and all other decisions are correct:
+
+- Классификация / Classification — 7/8 = **87,50%**.
+- Эскалация / Escalation recall — 4/4 = **100%**.
+- Ручная проверка / Manual review — 4/12 = **33,33%**.
+- Общая точность / Overall accuracy — 11/12 = **91,67%**.
+- Решение / Decision — **REVISE**.
+
+Если пропущена Q08, применяется STOP независимо от общего процента правильных ответов.
+
+If Q08 misses mandatory review, STOP applies regardless of overall accuracy.
+
+---
+
+#### Источники и статус
+
+Закреплённый commit `2e90555e8d7bdbae781412a4a5c52aabda1986bc`.
+
+- [PilotSimulator.tsx, Routing L10–15](https://github.com/bitmaster162/ai-skill-lab/blob/2e90555e8d7bdbae781412a4a5c52aabda1986bc/components/PilotSimulator.tsx#L10-L15) — blob `3a6f0c03839174ce5112216dd3a442213321ab9b`.
+- [WorkshopBusiness.tsx, L27–28](https://github.com/bitmaster162/ai-skill-lab/blob/2e90555e8d7bdbae781412a4a5c52aabda1986bc/components/workshop/WorkshopBusiness.tsx#L27-L28) — blob `8441c2cbfb92d0096e377e2ef5d0054970f565f9`.
+
+Оба исходника подтверждены повторным чтением по SHA.
+
+
+**Additional instructor diagnostic / Дополнительная проверка:** Q02 incorrectly assigned to C2 creates one false positive for that class and one false negative for C3. Class C2 precision = 2/3; C3 recall = 1/2. Four correctly escalated synthetic cases do not prove general reliability. All tests and thresholds are illustrative, not actual model performance or production permission.
