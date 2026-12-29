@@ -53,3 +53,49 @@
 | [ChatGPT Business, Enterprise or Edu](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance) | By default, OpenAI excludes this content from training. Training requires the organisation’s permission. An employee’s feedback alone is insufficient. Follow your organisation’s rules for handling data. |
 
 **Decision for the exercise.** If you are unwilling to allow the whole conversation to be used for training, skip the rating. You can write the corrected claim in your own notes without submitting feedback.
+
+
+---
+
+## Практикум для команды: черновик, проверка источников и расчёт / Team workshop: drafting, source checks and estimates
+
+**20 минут, вымышленные данные. / 20 minutes, fictional data.** Все три упражнения выполняются на бумаге; ничего не нужно отправлять или менять на сайте.
+
+### 1. Где находится текст? / Where does the text go?
+
+**RU:** Локальная сборка брифа, копирование в буфер и открытие внешней ссылки — три разных действия. При копировании проверьте возможную синхронизацию буфера. Предзаполненная ссылка может передать текст внешнему сервису уже при открытии. Не включайте пароли, данные клиентов или конфиденциальные документы в URL. Проверьте текст и получателя до передачи. Открытие черновика не подтверждает отправку сообщения.
+
+**EN:** Local brief composition, copying to the clipboard and opening an external prefilled link are three different operations. Check whether the clipboard is synchronized. Opening a prefilled URL may transmit its embedded text to the external service. Never include passwords, customer data or confidential documents in URL parameters. Review the text and recipient before transferring it. Opening a draft does not prove that a message was sent.
+
+**Exercise / Задание:** opens a fictional prefilled draft, no submission observed. Status: transfer may have occurred; delivery UNKNOWN, not SENT. / Открыт вымышленный черновик без подтверждённой отправки; доставка UNKNOWN, не SENT.
+
+Source / Источник: [BriefCompiler, composition and external URL](https://github.com/bitmaster162/ai-skill-lab/blob/2e90555e8d7bdbae781412a4a5c52aabda1986bc/components/BriefCompiler.tsx#L71-L97). This is an instructional source review, not a live browser verification.
+
+### 2. Карточка товара без домыслов / Product card without invented facts
+
+**Template A / Шаблон А:** extract attributes with source ID, version, measurement unit and status VERIFIED, UNKNOWN or CONFLICT. Preserve contradictory values. / Извлечь характеристики с ID источника, версией, единицами измерения и статусом VERIFIED, UNKNOWN или CONFLICT; сохранить конфликтующие версии.
+
+**Template B / Шаблон Б:** draft RU/EN using only verified attributes. List missing or disputed required fields for human review; HOLD if a required value conflicts. Never invent certifications, prices, benefits or availability. / Подготовить RU/EN исключительно по подтверждённым полям. Пропуски и конфликты обязательных полей передать человеку; HOLD при конфликте. Не выдумывать сертификаты, цены, преимущества и наличие.
+
+| Fictional field / Вымышленное поле | F1 | F2 | Decision / Решение |
+| --- | --- | --- | --- |
+| SKU | OR-04 | OR-04 | VERIFIED |
+| Format / Формат | A4 | A4 | VERIFIED |
+| Compartments / Отделения | 6 | 8 | CONFLICT; HOLD |
+| Weight / Вес | — | — | UNKNOWN |
+
+**Answer / Ответ:** the draft may say “OR-04, A4 document organizer.” Do not specify six, eight or their average seven compartments until an authorized owner resolves the conflict. / Допустимо «Органайзер OR-04 формата A4»; количество отделений не указано до разрешения конфликта владельцем.
+
+Source / Источник: [Project Studio #09: task templates, verification, data boundaries and escalation](https://github.com/bitmaster162/ai-skill-lab/blob/2e90555e8d7bdbae781412a4a5c52aabda1986bc/components/ProjectStudio.tsx#L27-L40). The product scenario is a fictional educational application, not a product claim.
+
+### 3. Потенциал времени ≠ экономия денег / Time capacity is not monetary savings
+
+**RU:** Введите 3 человека × 10 часов рутины в неделю; $25/ч; предполагаемая высвобождаемая доля 30%. Считайте 52/12 недель в месяце: 130 часов рутины, потенциально 39 часов, условная валовая ценность $975/месяц. Это сценарий, не гарантированная экономия: учитывайте фактическое использование времени, затраты, качество и переделки. Сохраните расчёт вручную до копирования нового шаблона: буфер может быть заменён.
+
+**EN:** Enter 3 people × 10 routine hours per week, $25/hour, and an assumed 30% recoverable share. Using 52/12 weeks per month gives 130 routine hours, potentially 39 hours recovered, and $975/month estimated gross capacity value. This is a scenario, not guaranteed savings: account for actual reuse, costs, quality and rework. Save the estimate manually before copying a new template, which can replace the clipboard.
+
+Six review questions / Шесть вопросов проверки: process / процесс; owner / владелец; frequency / частота; approved inputs / разрешённые данные; acceptable result / хороший результат; what happens on error / что делать при ошибке. A link to an application does not prove automatic transfer of the calculation.
+
+Source / Источник: [BusinessValueCalculator, formula](https://github.com/bitmaster162/ai-skill-lab/blob/2e90555e8d7bdbae781412a4a5c52aabda1986bc/components/BusinessValueCalculator.tsx#L50-L100), [weekly factor](https://github.com/bitmaster162/ai-skill-lab/blob/2e90555e8d7bdbae781412a4a5c52aabda1986bc/components/BusinessValueCalculator.tsx#L1-L15), [blank brief template](https://github.com/bitmaster162/ai-skill-lab/blob/2e90555e8d7bdbae781412a4a5c52aabda1986bc/components/CopyBriefButton.tsx#L59-L75). Current application and actual outcomes remain untested.
+
+**Acceptance / Приёмка:** three correct decisions: no confirmed delivery, disputed required attribute held, gross capacity clearly distinguished from realized savings. No real submission, customer data or business outcome.
