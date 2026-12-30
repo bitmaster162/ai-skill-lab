@@ -1,2 +1,2 @@
-# Exact tested local environment. NEVER pip-install on Windows/production.
-cryptography==46.0.4
+# Pinned dependency for the isolated test environment. NEVER pip-install on Windows/production.
+cryptography==50.0.2

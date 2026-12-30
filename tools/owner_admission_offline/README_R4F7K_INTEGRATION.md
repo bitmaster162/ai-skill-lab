@@ -6,7 +6,7 @@ Source repo: `bitmaster162/ai-skill-lab`, proposed parent main commit `0ab438a25
 
 The `owner_admission/merge_v2_provider_port.py` real I/O adapter remains disabled and fails closed. No owner private key, public-key trust root, installed GitHub App, independent nonce-ledger, real check publisher, trusted merge executor or production-publish authority is created or claimed.
 
-Run local tests from the repository root with Python 3.13 and cryptography==46.0.4:
+Run local tests from the repository root with Python 3.13 and cryptography==50.0.2:
 
 ```bash
 python -I -B tools/owner_admission_offline/run_tests.py
