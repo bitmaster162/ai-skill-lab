@@ -24,9 +24,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/en/guides/ai-first-tasks-for-adults",
     "/guides/ai-pilot-for-small-business", "/en/guides/ai-pilot-for-small-business",
   ]);
+  const december29Routes = new Set([
+    ...routes.filter((route) => !route.startsWith("/en") || route === "/en/phuket" || route === "/en/start"),
+    ...guideRoutes.filter((route) => !route.startsWith("/en")),
+  ]);
   const october26Routes = new Set(["/challenge", "/faq", "/phuket", "/privacy", "/projects", "/proof", "/studio", "/terms"]);
 
   function lastModifiedFor(route: string): string {
+    if (december29Routes.has(route)) return "2026-12-29";
     if (december22Routes.has(route)) return "2026-12-22";
     if (november22Routes.has(route)) return "2026-11-22";
     if (november21Routes.has(route)) return "2026-11-21";

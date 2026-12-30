@@ -7,9 +7,14 @@ import site_a1_a2_r2_successor as site_a2
 SITE_A2=site_a2.active()
 if SITE_A2:
     site_a2.verify()
+    from adult_analytics_lineage import mobile_lang_focus_a11y
     exact={
       "app/(ru)/projects/page.tsx": "d4f04c665cdf3dcca9c464e646be6881c4e30acfdd4c93e02c38805b653bac60",
-      "deploy/live/projects.html": "2f96255923562450e387c96840bc68349df689dae97a1f22827855aeeae6d002",
+      "deploy/live/projects.html": (
+          "a10bde261ef8f504f0c29c4b65d78fc61572cf9738453433eb1db480c6017706"
+          if mobile_lang_focus_a11y.active()
+          else "2f96255923562450e387c96840bc68349df689dae97a1f22827855aeeae6d002"
+      ),
     }
     for name,want in exact.items():
         raw=(Path(__file__).resolve().parents[1]/name).read_bytes().replace(b"\r\n",b"\n")

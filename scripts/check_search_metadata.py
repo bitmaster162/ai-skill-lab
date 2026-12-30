@@ -592,14 +592,16 @@ def main() -> int:
         extra = sorted(sitemap_urls - expected_urls)
         errors.append(f"sitemap mismatch missing={missing} extra={extra}")
 
-    from adult_analytics_lineage import certificate_donors, current_release, has_certificate_links, has_r711_ahrefs_safety, has_route_dates, has_telegram_card, has_universe_home, r711_ahrefs_safety, restored_guides, telegram_card, universe_home
+    from adult_analytics_lineage import certificate_donors, current_release, has_certificate_links, has_mobile_lang_focus_a11y, has_r711_ahrefs_safety, has_route_dates, has_telegram_card, has_universe_home, mobile_lang_focus_a11y, r711_ahrefs_safety, restored_guides, telegram_card, universe_home
     published_dates = has_route_dates()
     certificate_dates = has_certificate_links()
     telegram_card_dates = has_telegram_card()
     universe_home_date = has_universe_home()
     r711_active = has_r711_ahrefs_safety()
+    mobile_active = has_mobile_lang_focus_a11y()
     restored_dates = {ORIGIN + r for r in (*restored_guides.NEW_ROUTES, "/guides", "/en/guides")} if (restored_guides.active() or r711_active) else set()
     dec22_dates = {ORIGIN + r for r in r711_ahrefs_safety.DEC22_ROUTES} if r711_active else set()
+    dec29_dates = {ORIGIN + r for r in mobile_lang_focus_a11y.DEC29_ROUTES} if mobile_active else set()
     diagnostic_urls = set()
     if published_dates:
         from diagnostic_intent_release import DONOR_PAGES
@@ -644,7 +646,7 @@ def main() -> int:
         if verified_live_lineage():
             freshness_date = date(2026, 11, 21)  # Exact two method URLs verified against the new manifest.
         if certificate_dates:
-            freshness_date = date.fromisoformat(r711_ahrefs_safety.DATE if r711_active else certificate_donors.DATE)
+            freshness_date = date.fromisoformat(mobile_lang_focus_a11y.DATE if mobile_active else (r711_ahrefs_safety.DATE if r711_active else certificate_donors.DATE))
         if freshness_date < latest_html_date:
             errors.append(
                 f"sitemap lastmod {freshness_date.isoformat()} older than latest public HTML commit {latest_html_date.isoformat()}"
@@ -671,7 +673,9 @@ def main() -> int:
             per_route_lastmod = "2026-10-28"
         elif successor_verified and loc_text in {ORIGIN + p for p in (successor_routes | successor_price)}:
             per_route_lastmod = "2026-10-26"
-        if loc_text in dec22_dates:
+        if loc_text in dec29_dates:
+            per_route_lastmod = mobile_lang_focus_a11y.DATE
+        elif loc_text in dec22_dates:
             per_route_lastmod = r711_ahrefs_safety.DATE
         elif loc_text in restored_dates:
             per_route_lastmod = restored_guides.DATE

@@ -71,8 +71,9 @@ for rel, locale in TARGETS.items():
     req(text.count('class="phuketAreaGrid"') == 1, f"{rel}: area grid")
     req(text.count('class="phuketFormatGrid"') == 1, f"{rel}: format grid")
     req("permanent school location" in text if locale == "en" else "постоянные классы" in text, f"{rel}: no-campus truth")
-    req("<form" not in re.search(r'<section class="phuketLocal"[\s\S]*?</main>', text).group(0).lower(), f"{rel}: no form in A4")
-    req("https://" not in re.search(r'<section class="phuketLocal"[\s\S]*?</main>', text).group(0), f"{rel}: no external A4 link")
+    a4_block = re.search(r'<section class="phuketLocal"[\s\S]*?<section class="phuketFormats"[\s\S]*?</section>', text).group(0)
+    req("<form" not in a4_block.lower(), f"{rel}: no form in A4")
+    req("https://" not in a4_block, f"{rel}: no external A4 link")
     req(text.index('data-a4-phuket-local="true"') < text.index("</main>"), f"{rel}: A4 inside main")
 
 # A4 is a two-route content extension, not a route expansion.

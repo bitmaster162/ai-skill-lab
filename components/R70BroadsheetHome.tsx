@@ -32,7 +32,7 @@ export function R70BroadsheetHome({ locale = "ru" }: BroadsheetHomeProps) {
           HEADER & ACCESSIBLE NAVIGATION
           ---------------------------------------------------- */}
       <header className={styles.header}>
-        <Link href={isRu ? "/" : "/en"} className={styles.wordmark} aria-label="AI Skill Lab — Home">
+        <Link href={isRu ? "/" : "/en"} className={styles.wordmark} aria-label={isRu ? "AI Skill Lab — На главную" : "AI Skill Lab — Home"}>
           <span className={styles.wordmarkGlyph} aria-hidden="true">◢◤</span>
           <span>AI Skill Lab</span>
         </Link>

@@ -124,3 +124,7 @@
 .mentorLinks a:hover,.mentorLinks a:focus-visible{background:var(--raised)}
 @media(max-width:620px){.mentorCard{grid-template-columns:1fr}.mentorPhoto{width:144px}.mentorLinks{display:grid;grid-template-columns:1fr}.mentorLinks a{justify-content:center}}
 .hero>.heroPanel{align-self:start}
+@media(max-width:420px){.header{grid-template-columns:minmax(0,1fr) auto 48px}.burger{grid-column:3}.mobileMenuToggle:not(:checked)~.actions{display:flex;grid-column:2;grid-row:1;margin:0 8px 0 0}.mobileMenuToggle:not(:checked)~.actions>:not(a:nth-last-child(2)):not(dialog){display:none!important}.mobileMenuToggle:not(:checked)~.actions>a:nth-last-child(2){display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:0 12px;border:1px solid var(--border,#2a3039);border-radius:24px;font-weight:700}}
+
+/* Keep keyboard focus visible around plain action links on paper sections. */
+.page .paper > :global(.sectionActions) > a:not([class]):focus-visible{outline-color:var(--paperInk);outline-offset:3px}
