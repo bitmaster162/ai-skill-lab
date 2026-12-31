@@ -71,6 +71,12 @@ req(rew==expected_rewrites,'exact public API rewrites')
 redirects=obj.get('redirects',[]); expected_redirects=[{'source':'/diagnostic','destination':'/start?program=diagnostic#application-form','permanent':False},{'source':'/en/diagnostic','destination':'/en/start?program=diagnostic#application-form','permanent':False},{'source':'/:path*','has':[{'type':'host','value':'ai-skill-lab.vercel.app'}],'destination':'https://aiskillab.work/:path*','permanent':True}]
 req(redirects==expected_redirects,'exact legacy public host redirect')
 root=next((x for x in obj.get('headers',[]) if x.get('source')=='/(.*)'),{}); hdr={x.get('key'):x.get('value') for x in root.get('headers',[])}; csp=hdr.get('Content-Security-Policy','')
+import turnstile_antispam_release as turnstile
+if turnstile.active():
+ turnstile.verify()
+ defaults=[x for x in obj.get('headers',[]) if x.get('source')==turnstile.DEFAULT_CSP_SOURCE]
+ req(len(defaults)==1 and not csp,'Turnstile default CSP source is unique')
+ if len(defaults)==1: csp=turnstile.one_csp(defaults[0])
 req("connect-src 'self'" in csp,'CSP connect self'); req("connect-src 'none'" not in csp,'CSP old connect none removed'); req("form-action 'none'" in csp,'CSP native form submit blocked'); req('*' not in csp,'CSP wildcard forbidden')
 for rel in ['deploy/live/privacy.html','deploy/live/en/privacy.html']:
  t=read(rel)

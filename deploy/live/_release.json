@@ -143,8 +143,8 @@
     },
     {
       "path": "en/matcher.html",
-      "sha256": "70ab1f2457938b4f29f47b9a56d3b7a3512a914d0ac1e7eaf4bd15da7724c149",
-      "size": 10970
+      "sha256": "54d4e5e9a20a6bff0ce44800c62a83da33d510c76378c9cb981dfa302b7585f1",
+      "size": 11025
     },
     {
       "path": "en/method.html",
@@ -203,8 +203,8 @@
     },
     {
       "path": "en/start.html",
-      "sha256": "94be6dff792cd16461ed3695c68c31a4c351585e0dc72c99362ef73af764927c",
-      "size": 16635
+      "sha256": "668b2b6297d8bf80916bbfe6a3a0203fdd166f3132dc7d48c12a2e78ec483641",
+      "size": 16690
     },
     {
       "path": "en/studio.html",
@@ -318,8 +318,8 @@
     },
     {
       "path": "lead-form-runtime.js",
-      "sha256": "03d8f49bd3015ebe6dbb5a55ce64165775fddb0b37b6e679e1eece0ba31660d6",
-      "size": 6972
+      "sha256": "e260c106ff201764ff6b571bcb6a8a0fb8017e391adeb0232c7e0847608b1163",
+      "size": 8591
     },
     {
       "path": "llms.txt",
@@ -333,13 +333,13 @@
     },
     {
       "path": "matcher-v2.js",
-      "sha256": "8b9b4b952e46375ead3ad01b6d6a070f52feebdef5e26a09d489d46d38e5be5b",
-      "size": 15796
+      "sha256": "c8d883aca32e4e06e3712f56aa82ea75e3124971810007027b6e8d3383f34e1b",
+      "size": 17616
     },
     {
       "path": "matcher.html",
-      "sha256": "6d738486ce8123df15a6894e50a992de08a8ac25f5e26098fbceb83c4456f7ed",
-      "size": 13036
+      "sha256": "401d5825a69928a64f915742fe87c3fabcf90465e54b261af3e4abcf2d03308e",
+      "size": 13091
     },
     {
       "path": "method.html",
@@ -563,8 +563,8 @@
     },
     {
       "path": "start.html",
-      "sha256": "09324a0323582376fb5cbe6322c30a55a9d2c6d798c534577ad0df9b9eec2acc",
-      "size": 22934
+      "sha256": "9a3a9f12b977e29bbf66fd7fed3d66409dd04a5c3dec44406624982a32b68360",
+      "size": 22989
     },
     {
       "path": "studio.html",
@@ -583,8 +583,8 @@
     },
     {
       "path": "vercel.json",
-      "sha256": "8a00cc15cfc92b8cf4c4b6c8298505b54fef77b843460ee491f35fd4497da631",
-      "size": 13276
+      "sha256": "c874dd53f458ae506a2883d794e34cc523cf2d8cf9f134b8b6e8030e74b62bcf",
+      "size": 26016
     },
     {
       "path": "workshop.css",
@@ -592,9 +592,9 @@
       "size": 41842
     }
   ],
-  "parent_manifest_sha256": "99023d128b8029026a10b8d0114ac2109875f86b640af78858013d373ea75d0a",
-  "patch_id": "AISL_MOBILE_LANG_FOCUS_A11Y_R1_20261229",
-  "payload_sha256": "9ea9af243dac08f50735d463f41c066baab1cd27d9adb111e65f748899e7d408",
-  "release_id": "AISL_MOBILE_LANG_FOCUS_A11Y_R1_20261229",
+  "parent_manifest_sha256": "ecf17818a6a212e2973ae864d2e6ff1ab448e2dfef552f1ff06bd357915c9029",
+  "patch_id": "AISL_TURNSTILE_ANTISPAM_R1_20261231_DRAFT",
+  "payload_sha256": "85564455f301c3deb627aa2892761d1c10e56bb4f3f79697f79a99c055920039",
+  "release_id": "AISL_TURNSTILE_ANTISPAM_R1_20261231_DRAFT",
   "schema": "ai-skill-lab.static-release.v1"
 }

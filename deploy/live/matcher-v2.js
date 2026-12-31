@@ -35,6 +35,37 @@ const copy=en?{
 const S={audience:null,goal:null,depth:null,result:null,state:"idle"};
 const output=document.getElementById("matcher-output");
 const goalInput=document.getElementById("matcher-goal");
+const sitekey=output.dataset.leadTurnstileSitekey||"";
+let challenge=null, loader;
+function clearChallenge(){
+  const c=challenge;challenge=null;
+  if(c?.id!==undefined)try{window.turnstile.remove(c.id)}catch{}
+}
+function loadChallenge(){
+  if(window.turnstile)return Promise.resolve(window.turnstile);
+  if(!loader)loader=new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async=true;script.onload=()=>window.turnstile?resolve(window.turnstile):reject(Error("challenge unavailable"));
+    script.onerror=()=>reject(Error("challenge unavailable"));document.head.appendChild(script);
+  });
+  return loader;
+}
+function mountLeadChallenge(){
+  const button=document.getElementById("matcher-lead-submit");
+  if(!sitekey)return;
+  const c={button,token:"",busy:false,id:undefined};challenge=c;
+  const sync=()=>{if(challenge===c)button.disabled=c.busy||!c.token};
+  const clear=()=>{c.token="";sync()};
+  sync();
+  const container=document.getElementById("matcher-lead-challenge");
+  loadChallenge().then(api=>{
+    if(challenge!==c)return;
+    c.id=api.render(container,{sitekey,action:"lead_submit",size:"flexible","response-field":false,
+      callback(t){if(challenge===c){c.token=t;sync()}},
+      "expired-callback":clear,"error-callback":clear,"timeout-callback":clear});
+  }).catch(clear);
+}
 const runButton=document.getElementById("matcher-run");
 const secretPatterns=[/\bsk-[A-Za-z0-9_-]{8,}/i,/\bghp_[A-Za-z0-9]{8,}/i,/\bgithub_pat_[A-Za-z0-9_]{8,}/i,/\bxox[A-Za-z]-[A-Za-z0-9-]{8,}/i,/\bAKIA[A-Z0-9]{8,}/,/-----BEGIN [A-Z0-9 ]+-----/,/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/,/\b[0-9a-f]{32,}\b/i];
 
@@ -65,13 +96,15 @@ async function copyText(text){
   }
 }
 function renderEmpty(message){
+  clearChallenge();
   output.innerHTML='<p class="mempty">'+esc(message||copy.empty)+'</p>';
 }
 function leadFormHtml(){
   const youth=S.audience==="kids"||S.audience==="teens";
-  return '<form class="leadForm matcherLeadForm" id="matcher-lead-form"><h3>'+esc(copy.leadTitle)+'</h3><div class="formRow"><label>'+esc(copy.name)+'<input id="matcher-lead-name" required maxlength="80"></label><label>'+esc(copy.contact)+'<input id="matcher-lead-contact" required maxlength="120"></label></div><label class="consentRow"><input id="matcher-lead-consent" type="checkbox" required><span>'+copy.consent+'</span></label>'+(youth?'<label class="consentRow consentYouth"><input id="matcher-lead-adult" type="checkbox" required><span>'+copy.adult+'</span></label>':'')+'<button class="btn light" id="matcher-lead-submit" type="submit">'+esc(copy.send)+'</button><p class="formMessage" id="matcher-lead-message"></p></form>';
+  return '<form class="leadForm matcherLeadForm" id="matcher-lead-form"><h3>'+esc(copy.leadTitle)+'</h3><div class="formRow"><label>'+esc(copy.name)+'<input id="matcher-lead-name" required maxlength="80"></label><label>'+esc(copy.contact)+'<input id="matcher-lead-contact" required maxlength="120"></label></div><label class="consentRow"><input id="matcher-lead-consent" type="checkbox" required><span>'+copy.consent+'</span></label>'+(youth?'<label class="consentRow consentYouth"><input id="matcher-lead-adult" type="checkbox" required><span>'+copy.adult+'</span></label>':'')+(sitekey?'<div id="matcher-lead-challenge"></div>':'')+'<button class="btn light" id="matcher-lead-submit" type="submit">'+esc(copy.send)+'</button><p class="formMessage" id="matcher-lead-message"></p></form>';
 }
 function renderResult(result,notice){
+  clearChallenge();
   S.result=result;
   output.innerHTML=(notice?'<p class="matcherNotice">'+esc(notice)+'</p>':'')+
     '<div class="mrtop"><div><h2>'+esc(result.package.name)+'</h2><p>'+esc(result.package.sessions)+'</p></div><strong>'+esc(result.package.price)+'</strong></div>'+
@@ -81,6 +114,7 @@ function renderResult(result,notice){
   document.getElementById("mreset").addEventListener("click",reset);
   document.getElementById("mcopy").addEventListener("click",async function(){const ok=await copyText(S.result.brief);this.textContent=ok?copy.copied:copy.copyError});
   document.getElementById("matcher-lead-form").addEventListener("submit",sendLead);
+  mountLeadChallenge();
 }
 async function runRoute(){
   const goalText=(goalInput.value||"").trim();
@@ -106,14 +140,16 @@ async function sendLead(event){
   const adult=!youth||document.getElementById("matcher-lead-adult").checked;
   const button=document.getElementById("matcher-lead-submit");
   const message=document.getElementById("matcher-lead-message");
-  if(!name||!contact||!consent||!adult)return;
+  const c=challenge;
+  if(!name||!contact||!consent||!adult||button.disabled||(sitekey&&(!c||!c.token||c.busy)))return;
+  if(c)c.busy=true;
   button.disabled=true;button.textContent=copy.sending;message.textContent="";
   const audience=S.audience==="kids"?"parent":S.audience==="teens"?"teen":S.audience;
   try{
-    const response=await fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,contact,goal:S.result.brief.slice(0,600),program:String(S.result.package.id).replace(":","-"),audience,locale,privacyConsent:"yes",adultConfirmation:youth?"yes":"",website:"",sourcePath:base+"/matcher"})});
+    const response=await fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,contact,goal:S.result.brief.slice(0,600),program:String(S.result.package.id).replace(":","-"),audience,locale,privacyConsent:"yes",adultConfirmation:youth?"yes":"",website:"",sourcePath:base+"/matcher",...(sitekey?{"cf-turnstile-response":c.token}:{})})});
     message.textContent=response.ok?copy.sent:copy.sendError;message.className="formMessage "+(response.ok?"success":"error");
   }catch{message.textContent=copy.sendError;message.className="formMessage error"}
-  finally{button.disabled=false;button.textContent=copy.send}
+  finally{button.textContent=copy.send;if(c){c.busy=false;c.token="";button.disabled=true;if(challenge===c&&c.id!==undefined)try{window.turnstile.reset(c.id)}catch{}}else button.disabled=false}
 }
 function reset(){
   S.audience=S.goal=S.depth=S.result=null;S.state="idle";goalInput.value="";

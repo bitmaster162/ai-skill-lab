@@ -75,6 +75,7 @@ const FUTURE_GUIDE_STATIC_ASSETS = [
 const RESTORED_GUIDE_RELEASE = "AISL_RESTORED_GUIDES_R1_20261122";
 const R711_AHREFS_SAFETY_RELEASE = "AISL_R711_AHREFS_SAFETY_R1_20261222";
 const MOBILE_LANG_FOCUS_A11Y_RELEASE = "AISL_MOBILE_LANG_FOCUS_A11Y_R1_20261229";
+const TURNSTILE_ANTISPAM_RELEASE = "AISL_TURNSTILE_ANTISPAM_R1_20261231_DRAFT";
 const R711_EN_ADULT_GUIDE_SOURCE_SHA = "3f81a7039d2ceb0be94db697bb8ca0131dfb1e20a5d28291f9677596a156cab1";
 const R711_EN_ADULT_GUIDE_STATIC_ASSET = ["en/guides/ai-first-tasks-for-adults.html", 21125, "2e09ea2b6336275171636dd4f9c8f710405497530024e106f1780c9957d33d8f"] as const;
 const MOBILE_LANG_RU_ADULT_GUIDE_STATIC_ASSET = ["guides/ai-first-tasks-for-adults.html", 27861, "b82f50ffd2edfe30e1937a0051fe9ba8f7d66cdba90430f340ff6d2283169747"] as const;
@@ -178,6 +179,12 @@ function approvedAdditionalGuideSlugs(): string[] | false {
         payload: "9ea9af243dac08f50735d463f41c066baab1cd27d9adb111e65f748899e7d408",
         manifest: "ecf17818a6a212e2973ae864d2e6ff1ab448e2dfef552f1ff06bd357915c9029",
       }],
+      [TURNSTILE_ANTISPAM_RELEASE, {
+        count: 118,
+        parent: "ecf17818a6a212e2973ae864d2e6ff1ab448e2dfef552f1ff06bd357915c9029",
+        payload: "85564455f301c3deb627aa2892761d1c10e56bb4f3f79697f79a99c055920039",
+        manifest: "2369907bd89cb99585db577f9af833c0e572ae75e4123f161b11a7c4e64dcf98",
+      }],
     ]);
     const seal = typeof header.release_id === "string" ? seals.get(header.release_id) : undefined;
     if (seal) {
@@ -201,7 +208,10 @@ function approvedAdditionalGuideSlugs(): string[] | false {
         indexed.set(rel, { size: asset.size as number, sha256: asset.sha256 });
       }
       if (indexed.size !== seal.count) return false;
-      const expectedAdultAssets = header.release_id === MOBILE_LANG_FOCUS_A11Y_RELEASE
+      // The Turnstile-only successor retains the exact mobile-release guide assets.
+      const isMobileGuideSeal = header.release_id === MOBILE_LANG_FOCUS_A11Y_RELEASE ||
+        header.release_id === TURNSTILE_ANTISPAM_RELEASE;
+      const expectedAdultAssets = isMobileGuideSeal
         ? [MOBILE_LANG_RU_ADULT_GUIDE_STATIC_ASSET, R711_EN_ADULT_GUIDE_STATIC_ASSET]
         : header.release_id === R711_AHREFS_SAFETY_RELEASE
           ? [FUTURE_GUIDE_R7_STATIC_ASSETS[0], R711_EN_ADULT_GUIDE_STATIC_ASSET]
@@ -212,12 +222,12 @@ function approvedAdditionalGuideSlugs(): string[] | false {
       }
       for (const locale of ["ru", "en"] as const) {
         const bytes = fs.readFileSync(path.join(GUIDE_DIR, `${FUTURE_GUIDE_SLUG}.${locale}.md`));
-        const expectedSourceSha = (header.release_id === R711_AHREFS_SAFETY_RELEASE || header.release_id === MOBILE_LANG_FOCUS_A11Y_RELEASE) && locale === "en"
+        const expectedSourceSha = (header.release_id === R711_AHREFS_SAFETY_RELEASE || isMobileGuideSeal) && locale === "en"
           ? R711_EN_ADULT_GUIDE_SOURCE_SHA
           : FUTURE_GUIDE_SOURCE_SHA[locale];
         if (createHash("sha256").update(bytes).digest("hex") !== expectedSourceSha) return false;
       }
-      if (header.release_id === RESTORED_GUIDE_RELEASE || header.release_id === R711_AHREFS_SAFETY_RELEASE || header.release_id === MOBILE_LANG_FOCUS_A11Y_RELEASE) {
+      if (header.release_id === RESTORED_GUIDE_RELEASE || header.release_id === R711_AHREFS_SAFETY_RELEASE || isMobileGuideSeal) {
         for (const [slug, digests] of RESTORED_GUIDE_SOURCE_SHA) {
           for (const locale of ["ru", "en"] as const) {
             const assetPath = `${locale === "en" ? "en/" : ""}guides/${slug}.html`;

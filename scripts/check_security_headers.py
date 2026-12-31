@@ -45,6 +45,17 @@ for source,value in cache_expected.items():
     if rule_headers.get('Cache-Control')!=value:
         errors.append(f'cache rule mismatch {source}')
 csp=headers.get('Content-Security-Policy','')
+# The exact Turnstile successor preserves the original default CSP but relocates
+# it to a disjoint rule. Verify the full pinned successor before using that policy.
+import turnstile_antispam_release as turnstile
+if turnstile.active():
+    turnstile.verify()
+    scoped_default=[x for x in obj.get('headers',[]) if x.get('source')==turnstile.DEFAULT_CSP_SOURCE]
+    if len(scoped_default)!=1 or csp:
+        errors.append('Turnstile default CSP source or overlap')
+    else:
+        csp=turnstile.one_csp(scoped_default[0])
+
 for directive in ["default-src 'self'","style-src 'self'","connect-src 'self'","object-src 'none'","frame-ancestors 'none'","form-action 'none'","base-uri 'self'"]:
     if directive not in csp: errors.append(f'CSP missing {directive}')
 if "'unsafe-inline'" in csp: errors.append('CSP must not use unsafe-inline')

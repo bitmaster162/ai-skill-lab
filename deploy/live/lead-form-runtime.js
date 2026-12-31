@@ -19,6 +19,45 @@
   const languageLink = document.querySelector(`header a.workshopUtility[href="${alternatePath}"]`);
   let ready = false;
   let busy = false;
+  const sitekey = form.dataset.leadTurnstileSitekey || "";
+  let token = "";
+  let widgetId;
+  function syncChallenge() {
+    submit.disabled = !ready || busy || Boolean(sitekey && !token);
+    readiness.hidden = ready && (!sitekey || Boolean(token));
+  }
+  function resetChallenge() {
+    if (!sitekey) return;
+    token = "";
+    syncChallenge();
+    if (widgetId !== undefined) {
+      try { window.turnstile.reset(widgetId); } catch (_) { /* direct contact remains available */ }
+    }
+  }
+  function mountChallenge() {
+    if (!sitekey) return;
+    const container = document.createElement("div");
+    form.insertBefore(container, submit);
+    const render = () => {
+      try {
+        widgetId = window.turnstile.render(container, {
+          sitekey, action: "lead_submit", size: "flexible",
+          "response-field": false,
+          callback(value) { token = value; syncChallenge(); },
+          "expired-callback"() { token = ""; syncChallenge(); },
+          "error-callback"() { token = ""; syncChallenge(); },
+          "timeout-callback"() { token = ""; syncChallenge(); },
+        });
+      } catch (_) { token = ""; syncChallenge(); }
+    };
+    if (window.turnstile) { render(); return; }
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.onload = render;
+    script.onerror = () => { token = ""; syncChallenge(); };
+    document.head.appendChild(script);
+  }
   function syncStartProgram() {
     if (!startProgram) return;
     const path = window.location.pathname;
@@ -40,7 +79,7 @@
   async function onSubmit(event) {
     event.preventDefault();
     // Covers Enter, requestSubmit and repeated submit events before a render/update.
-    if (!ready || busy || !form.checkValidity()) return;
+    if (!ready || busy || (sitekey && !token) || !form.checkValidity()) return;
     busy = true;
     submit.disabled = true;
     form.setAttribute("aria-busy", "true");
@@ -50,6 +89,7 @@
     try {
       syncStartProgram();
       const data = Object.fromEntries(new FormData(form).entries());
+      if (sitekey) data["cf-turnstile-response"] = token;
       const response = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -75,7 +115,8 @@
     } finally {
       busy = false;
       form.setAttribute("aria-busy", "false");
-      submit.disabled = !ready;
+      resetChallenge();
+      syncChallenge();
     }
   }
   try {
@@ -91,7 +132,8 @@
     form.setAttribute("data-lead-state", "ready");
     readiness.hidden = true;
     ready = true;
-    submit.disabled = false;
+    mountChallenge();
+    syncChallenge();
   } catch (_) {
     ready = false;
     submit.disabled = true;

@@ -100,6 +100,12 @@ jobs:
         run: python -B scripts/test_r711_ahrefs_safety_release.py
       - name: Verify mobile EN/RU switch, P3 hotel block, paper focus, S2-09 and LT10 successor
         run: python -B scripts/test_mobile_lang_focus_a11y_release.py
+      - name: Verify sealed Turnstile successor and tamper denial
+        run: python -B scripts/test_turnstile_antispam_release.py
+      - name: Test four offline Turnstile form runtimes
+        run: node scripts/test_turnstile_antispam_runtime.mjs
+      - name: Test complete synthetic lead ingress suite
+        run: node --test services/lead-ingress/test/*.test.mjs
       - name: Install the offline browser fixture driver
         run: pip install --disable-pip-version-check playwright==1.55.0
       - name: Follow diagnostic CTAs and verify mocked form intent in Chrome

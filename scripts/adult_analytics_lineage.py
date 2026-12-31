@@ -9,14 +9,15 @@ import universe_en_home_release as universe_home
 import restored_guides_release as restored_guides
 import r711_ahrefs_safety_release as r711_ahrefs_safety
 import mobile_lang_focus_a11y_release as mobile_lang_focus_a11y
+import turnstile_antispam_release as turnstile_antispam
 
 
 def has_mobile_lang_focus_a11y():
-    return mobile_lang_focus_a11y.active()
+    return mobile_lang_focus_a11y.active() or turnstile_antispam.active()
 
 
 def has_r711_ahrefs_safety():
-    return r711_ahrefs_safety.active() or mobile_lang_focus_a11y.active()
+    return r711_ahrefs_safety.active() or has_mobile_lang_focus_a11y()
 
 
 def has_universe_home():
@@ -45,6 +46,8 @@ def has_guide_links():
 
 def current_release():
     """Callers must still admit the selected release using active() and verify()."""
+    if turnstile_antispam.active():
+        return turnstile_antispam
     if mobile_lang_focus_a11y.active():
         return mobile_lang_focus_a11y
     if r711_ahrefs_safety.active():

@@ -1,5 +1,6 @@
 import { createHmac, randomUUID } from "node:crypto";
 import { isIP } from "node:net";
+import { turnstileMode, verifyTurnstile, turnstileRequestId } from "../turnstile.js";
 
 const MAX_BODY_BYTES = 20_000;
 const WEBHOOK_TIMEOUT_MS = 8_000;
@@ -217,7 +218,18 @@ export async function handleLead(request, env = process.env, internal = {}) {
   const clientIp = internalIpToken ? null : leadClientIp(request);
   if (!internalIpToken && !clientIp) return json({ ok: false, error: "Application channel unavailable" }, 503);
 
-  const requestId = internalRequestId || randomUUID();
+  const trustedTelegram = Boolean(internalRequestId && internalIpToken && internal.acceptDuplicate === true);
+  const ts = turnstileMode(env);
+  let verifiedToken = "";
+  if (ts.required && !trustedTelegram) {
+    if (!ts.ready) return json({ ok: false, error: "Application channel unavailable" }, 503);
+    const outcome = await verifyTurnstile(input["cf-turnstile-response"], ts.secret, new URL(origin).hostname);
+    if (outcome !== "accepted") {
+      return json({ ok: false, error: "Verification failed" }, outcome === "unavailable" ? 503 : 403);
+    }
+    verifiedToken = input["cf-turnstile-response"];
+  }
+  const requestId = internalRequestId || (verifiedToken ? turnstileRequestId(cfg.secret, verifiedToken) : randomUUID());
   const receivedAt = new Date().toISOString();
   const payload = {
     ...validated.payload,
@@ -241,7 +253,7 @@ export async function handleLead(request, env = process.env, internal = {}) {
         "X-AI-Skill-Lab-Signature": `v1=${digest}`,
       },
       body,
-      signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
+      signal: AbortSignal.timeout(verifiedToken ? 5500 : WEBHOOK_TIMEOUT_MS),
     });
   } catch {
     logIngress("error", "downstream_error", { requestId, status: 502 });
