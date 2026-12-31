@@ -16,11 +16,23 @@ const globalCsp = cspFor(defaultSource);
 const sitekey = p => fs.readFileSync('deploy/live'+p+'.html','utf8').match(/data-lead-turnstile-sitekey="([^"]+)"/)?.[1];
 const cf = 'https://challenges.cloudflare.com';
 const parse = s=>Object.fromEntries(s.split(';').map(x=>x.trim().split(/\s+/)).filter(x=>x[0]).map(([k,...v])=>[k,v]));
+function hasExactSource(explicit, fallback) {
+  const sources = explicit ?? fallback;
+  return Array.isArray(sources) && sources.some(source => source === cf);
+}
+// Exact CSP source tokens only; no substring host lookalikes or missing directives.
+assert.equal(hasExactSource([cf], undefined), true);
+assert.equal(hasExactSource(undefined, [cf]), true);
+assert.equal(hasExactSource([], [cf]), false);
+assert.equal(hasExactSource(undefined, undefined), false);
+assert.equal(hasExactSource("https://evil.invalid/" + cf, undefined), false);
+assert.equal(hasExactSource(["https://evil.invalid/" + cf], undefined), false);
+assert.equal(hasExactSource([cf + ".evil.invalid"], undefined), false);
 function allowsChallenge(path, mode) {
   // The combined mode is an explicit restrictive negative control, not the
   // proposed disjoint configuration. Browser semantics still require preview.
   const policies=(mode==='combined'?[globalCsp,cspFor(path)]:[cspFor(path)]).map(parse);
-  return policies.every(d=>(d['script-src']||d['default-src']).includes(cf)&&(d['frame-src']||d['default-src']).includes(cf));
+  return policies.every(d=>hasExactSource(d['script-src'],d['default-src'])&&hasExactSource(d['frame-src'],d['default-src']));
 }
 class Element {
   constructor(value='') {
