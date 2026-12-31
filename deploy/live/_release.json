@@ -333,8 +333,8 @@
     },
     {
       "path": "matcher-v2.js",
-      "sha256": "c8d883aca32e4e06e3712f56aa82ea75e3124971810007027b6e8d3383f34e1b",
-      "size": 17616
+      "sha256": "76a2733f3e78a0f4c0589bc4951b73219b60c3883c9ff6b6dec218a2348a81e6",
+      "size": 17695
     },
     {
       "path": "matcher.html",
@@ -592,9 +592,9 @@
       "size": 41842
     }
   ],
-  "parent_manifest_sha256": "ecf17818a6a212e2973ae864d2e6ff1ab448e2dfef552f1ff06bd357915c9029",
-  "patch_id": "AISL_TURNSTILE_ANTISPAM_R1_20261231_DRAFT",
-  "payload_sha256": "85564455f301c3deb627aa2892761d1c10e56bb4f3f79697f79a99c055920039",
-  "release_id": "AISL_TURNSTILE_ANTISPAM_R1_20261231_DRAFT",
+  "parent_manifest_sha256": "2369907bd89cb99585db577f9af833c0e572ae75e4123f161b11a7c4e64dcf98",
+  "patch_id": "AISL_TURNSTILE_ANTISPAM_R2_20270101_RC1",
+  "payload_sha256": "b8307cd9596c564a211bfc4df103b258e02d30f05e5bd4a7642ae338d3487fb9",
+  "release_id": "AISL_TURNSTILE_ANTISPAM_R2_20270101_RC1",
   "schema": "ai-skill-lab.static-release.v1"
 }

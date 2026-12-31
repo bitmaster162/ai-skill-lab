@@ -10,10 +10,14 @@ import restored_guides_release as restored_guides
 import r711_ahrefs_safety_release as r711_ahrefs_safety
 import mobile_lang_focus_a11y_release as mobile_lang_focus_a11y
 import turnstile_antispam_release as turnstile_antispam
+import turnstile_r2_release as turnstile_r2
+
+# The selected verifier still has to authenticate its own manifest and payload.
+turnstile_current = turnstile_r2 if turnstile_r2.active() else turnstile_antispam
 
 
 def has_mobile_lang_focus_a11y():
-    return mobile_lang_focus_a11y.active() or turnstile_antispam.active()
+    return mobile_lang_focus_a11y.active() or turnstile_current.active()
 
 
 def has_r711_ahrefs_safety():
@@ -46,8 +50,8 @@ def has_guide_links():
 
 def current_release():
     """Callers must still admit the selected release using active() and verify()."""
-    if turnstile_antispam.active():
-        return turnstile_antispam
+    if turnstile_current.active():
+        return turnstile_current
     if mobile_lang_focus_a11y.active():
         return mobile_lang_focus_a11y
     if r711_ahrefs_safety.active():
