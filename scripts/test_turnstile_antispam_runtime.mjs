@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 
 const proof = spawnSync('python', ['-B','-c',
-  "import sys;sys.path.insert(0,'scripts');import turnstile_antispam_release as r;r.verify()"],
+  "import sys;sys.path.insert(0,'scripts');from adult_analytics_lineage import turnstile_current as r;r.verify()"],
   {encoding:'utf8',timeout:30000});
 assert.equal(proof.status,0,'exact successor proof is required');
 const config = JSON.parse(fs.readFileSync('deploy/live/vercel.json'));

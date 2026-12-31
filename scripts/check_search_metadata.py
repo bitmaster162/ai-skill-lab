@@ -299,11 +299,12 @@ def latest_public_html_commit_date(paths: list[Path], errors: list[str]) -> date
     # No sitemap timestamp inflation for a purely technical, exact attribute-only
     # HTML delta. This branch requires the entire sealed Turnstile successor,
     # immutable parent bytes, and the exact four approved paths.
-    import turnstile_antispam_release as turnstile_candidate
+    from adult_analytics_lineage import turnstile_current as turnstile_candidate
+    import turnstile_antispam_release as first_turnstile
     parent_date_paths = frozenset()
     if turnstile_candidate.active():
         turnstile_candidate.verify()
-        parent_date_paths = turnstile_candidate.attribute_only_html_paths()
+        parent_date_paths = first_turnstile.attribute_only_html_paths()
     for path in paths:
         rel = path.relative_to(ROOT).as_posix()
         tracked = subprocess.run(
@@ -316,7 +317,7 @@ def latest_public_html_commit_date(paths: list[Path], errors: list[str]) -> date
             continue
         try:
             if rel in parent_date_paths:
-                raw = git("log", "-1", "--format=%cs", turnstile_candidate.PARENT_COMMIT, "--", rel)
+                raw = git("log", "-1", "--format=%cs", first_turnstile.PARENT_COMMIT, "--", rel)
             else:
                 raw = git("log", "-1", "--format=%cs", "--", rel)
         except subprocess.CalledProcessError as exc:

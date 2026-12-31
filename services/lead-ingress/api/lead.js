@@ -240,6 +240,7 @@ export async function handleLead(request, env = process.env, internal = {}) {
   const body = JSON.stringify(payload);
   const timestamp = Math.floor(Date.now() / 1000).toString();
   const digest = signature(cfg.secret, timestamp, requestId, body);
+  if (verifiedToken) logIngress("info", "turnstile_verified", { requestId });
   logIngress("info", "forward_start", { requestId });
 
   let downstream;

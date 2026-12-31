@@ -47,7 +47,7 @@ for source,value in cache_expected.items():
 csp=headers.get('Content-Security-Policy','')
 # The exact Turnstile successor preserves the original default CSP but relocates
 # it to a disjoint rule. Verify the full pinned successor before using that policy.
-import turnstile_antispam_release as turnstile
+from adult_analytics_lineage import turnstile_current as turnstile
 if turnstile.active():
     turnstile.verify()
     scoped_default=[x for x in obj.get('headers',[]) if x.get('source')==turnstile.DEFAULT_CSP_SOURCE]

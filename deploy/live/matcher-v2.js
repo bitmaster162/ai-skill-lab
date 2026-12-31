@@ -48,7 +48,7 @@ function loadChallenge(){
     script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
     script.async=true;script.onload=()=>window.turnstile?resolve(window.turnstile):reject(Error("challenge unavailable"));
     script.onerror=()=>reject(Error("challenge unavailable"));document.head.appendChild(script);
-  });
+  }).catch(error=>{loader=undefined;throw error});
   return loader;
 }
 function mountLeadChallenge(){
@@ -147,7 +147,8 @@ async function sendLead(event){
   const audience=S.audience==="kids"?"parent":S.audience==="teens"?"teen":S.audience;
   try{
     const response=await fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,contact,goal:S.result.brief.slice(0,600),program:String(S.result.package.id).replace(":","-"),audience,locale,privacyConsent:"yes",adultConfirmation:youth?"yes":"",website:"",sourcePath:base+"/matcher",...(sitekey?{"cf-turnstile-response":c.token}:{})})});
-    message.textContent=response.ok?copy.sent:copy.sendError;message.className="formMessage "+(response.ok?"success":"error");
+    if(!response.ok || (await response.json())?.ok!==true)throw Error("send failed");
+    message.textContent=copy.sent;message.className="formMessage success";
   }catch{message.textContent=copy.sendError;message.className="formMessage error"}
   finally{button.textContent=copy.send;if(c){c.busy=false;c.token="";button.disabled=true;if(challenge===c&&c.id!==undefined)try{window.turnstile.reset(c.id)}catch{}}else button.disabled=false}
 }
