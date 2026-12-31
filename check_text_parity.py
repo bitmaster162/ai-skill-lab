@@ -203,7 +203,7 @@ def main():
                           "AISL_SITEMAP_ROUTE_DATES_R1_20261122", "AISL_CERTIFICATE_DONORS_R2_20261122",
                           "AISL_TELEGRAM_CARD_R1_20261122", "AISL_UNIVERSE_EN_HOME_R1_20261122", "AISL_RESTORED_GUIDES_R1_20261122",
                           "AISL_R711_AHREFS_SAFETY_R1_20261222", "AISL_MOBILE_LANG_FOCUS_A11Y_R1_20261229",
-                          "AISL_TURNSTILE_ANTISPAM_R1_20261231_DRAFT"}:
+                          "AISL_TURNSTILE_ANTISPAM_R1_20261231_DRAFT", "AISL_TURNSTILE_ANTISPAM_R2_20270101_RC1"}:
             # Verify the current release before checking the historical R6 text.
             repository_root = os.path.dirname(__file__)
             if os.path.realpath(args.dir) != os.path.realpath(os.path.join(repository_root, "deploy/live")):

@@ -4,6 +4,11 @@ import re
 import unittest
 from pathlib import Path
 import turnstile_antispam_release as release
+import turnstile_r2_release as successor
+
+if __name__ == "__main__" and successor.active():
+    successor.replay_parent_test("test_turnstile_antispam_release.py")
+    raise SystemExit(0)
 
 
 class TestTurnstileSuccessor(unittest.TestCase):

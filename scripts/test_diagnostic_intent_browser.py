@@ -16,7 +16,7 @@ ORIGIN = "https://aiskillab.work"
 CTA_PAGES = ("", "/pricing", "/personal", "/business", "/kids", "/teens", "/parents", "/matcher", "/start")
 CONFIG_HEADERS = json.loads((LIVE / "vercel.json").read_bytes())["headers"]
 HEADERS = next(row["headers"] for row in CONFIG_HEADERS if row["source"] == "/(.*)")
-import turnstile_antispam_release as turnstile_candidate
+from adult_analytics_lineage import turnstile_current as turnstile_candidate
 ANTISPAM = turnstile_candidate.active()
 if ANTISPAM:
     turnstile_candidate.verify()

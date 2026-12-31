@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 import r711_ahrefs_safety_release as release
 from diagnostic_intent_release import historical_workspace
 import mobile_lang_focus_a11y_release as mobile_child
-import turnstile_antispam_release as turnstile_child
+from adult_analytics_lineage import turnstile_current as turnstile_child
 
 if turnstile_child.active():
     turnstile_child.replay_parent_test("test_r711_ahrefs_safety_release.py")
