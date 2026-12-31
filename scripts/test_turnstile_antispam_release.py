@@ -32,6 +32,21 @@ class TestTurnstileSuccessor(unittest.TestCase):
         with self.assertRaises(ValueError):
             release.verify(static_overrides={"new.html":b"extra"})
 
+    def test_attribute_only_freshness_boundary(self):
+        expected = frozenset("deploy/live/"+rel for rel in
+                             ("en/matcher.html", "en/start.html", "matcher.html", "start.html"))
+        self.assertEqual(release.attribute_only_html_paths(), expected)
+        for rel in ("en/matcher.html", "en/start.html", "matcher.html", "start.html"):
+            raw = (release.LIVE/rel).read_bytes()
+            with self.subTest(rel=rel):
+                with self.assertRaises(ValueError):
+                    release.attribute_only_html_paths(overrides={rel:raw+b"changed content"})
+        with self.assertRaises(ValueError):
+            release.attribute_only_html_paths(overrides={"about.html":b"changed content"})
+        raw = (release.LIVE/"start.html").read_bytes()
+        with self.assertRaises(ValueError):
+            release.attribute_only_html_paths(overrides={"start.html":raw+b' data-lead-turnstile-sitekey="other"'})
+
     def test_exact_disjoint_default_and_policy_tamper_denied(self):
         new = (release.LIVE/"vercel.json").read_bytes()
         old = release.original("deploy/live/vercel.json")
@@ -44,8 +59,8 @@ class TestTurnstileSuccessor(unittest.TestCase):
         # Never broaden a directive, reintroduce an intersecting wildcard, or
         # remove the ordinary no-form/native-frame protections.
         for fn in (
-            lambda x: x["headers"][1].update(source="/(.*)"),
-            lambda x: x["headers"][0]["headers"].append(
+            lambda x: x["headers"][0].update(source="/(.*)"),
+            lambda x: x["headers"][1]["headers"].append(
                 {"key":"Content-Security-Policy","value":"default-src 'none'"}),
             lambda x: x["headers"][-1]["headers"][0].update(
                 value=x["headers"][-1]["headers"][0]["value"].replace(
@@ -65,4 +80,4 @@ if __name__ == "__main__":
     if not result.result.wasSuccessful():
         raise SystemExit(1)
     print("TURNSTILE_SUCCESSOR_PASS exact_manifest=1 files=118 static_delta=7 "
-          "prior_verifier_unchanged=1 tamper_denied=16 production_authority=DENY")
+          "prior_verifier_unchanged=1 tamper_denied=22 attribute_only_html=4 production_authority=DENY")

@@ -16,8 +16,8 @@ LIVE = ROOT / "deploy/live"
 RELEASE_ID = "AISL_TURNSTILE_ANTISPAM_R1_20261231_DRAFT"
 PARENT_COMMIT = "89255981396c5132e9c39044266d49ac1e3f20d3"
 PARENT_SHA = "ecf17818a6a212e2973ae864d2e6ff1ab448e2dfef552f1ff06bd357915c9029"
-MANIFEST_SHA = "31e79fdddb955338cafb525915ea6a07b385d19240975b14e04aef7187a0e2ee"
-PAYLOAD_SHA = "e18991157210b451342fc519f19dd151a415019bd0d7152868365beaf8f41257"
+MANIFEST_SHA = "2369907bd89cb99585db577f9af833c0e572ae75e4123f161b11a7c4e64dcf98"
+PAYLOAD_SHA = "85564455f301c3deb627aa2892761d1c10e56bb4f3f79697f79a99c055920039"
 DATE = parent.DATE  # No content freshness/date or route changes.
 ORIGIN = parent.ORIGIN
 CHANGED = frozenset({"en/matcher.html", "en/start.html", "lead-form-runtime.js",
@@ -26,6 +26,7 @@ ROUTES = frozenset({"/start", "/en/start", "/matcher", "/en/matcher"})
 DEFAULT_CSP_SOURCE = "/((?!(?:start|en/start|matcher|en/matcher)$).*)"
 CF = "https://challenges.cloudflare.com"
 SOURCE_SHA = {
+    "lib/guides.ts": "6879bb909b38834dfe70ef8e30a277ca7df92ec0f95f5051ee072e512fe21e77",
     "public/lead-form-runtime.js": "e260c106ff201764ff6b571bcb6a8a0fb8017e391adeb0232c7e0847608b1163",
     "services/lead-ingress/.env.example": "950f349f76a83076338fc016b5d6e254a62ddc163802d5f1d93a1efd80316ef5",
     "services/lead-ingress/api/lead.js": "f77f7fc4d7ec1aeb45a098b6a3be103c656c750ce4cc1d4aa7fece86a7e81914",
@@ -118,11 +119,11 @@ def validate_csp(new_bytes, old_bytes):
     require({k:v for k,v in current.items() if k != "headers"} ==
             {k:v for k,v in old.items() if k != "headers"}, "routing/settings changed")
     h, before = current["headers"], old["headers"]
-    require(len(h) == len(before) + 5 and h[0]["source"] == "/(.*)", "header count")
-    require(h[0]["headers"] == [r for r in before[0]["headers"]
+    require(len(h) == len(before) + 5 and h[1]["source"] == "/(.*)", "header count")
+    require(h[1]["headers"] == [r for r in before[0]["headers"]
                                if r["key"].lower() != "content-security-policy"], "glob security headers")
-    require(h[1]["source"] == DEFAULT_CSP_SOURCE and len(h[1]["headers"]) == 1
-            and one_csp(h[1]) == one_csp(before[0]), "unchanged default CSP")
+    require(h[0]["source"] == DEFAULT_CSP_SOURCE and len(h[0]["headers"]) == 1
+            and one_csp(h[0]) == one_csp(before[0]), "unchanged default CSP")
     require(h[2:len(before)+1] == before[1:], "unrelated route headers")
     scoped = h[len(before)+1:]
     require({x["source"] for x in scoped} == ROUTES and len(scoped) == 4, "exact scoped routes")
@@ -139,6 +140,21 @@ def validate_csp(new_bytes, old_bytes):
             if k not in ("script-src", "frame-src"):
                 require(d[k] == base[k], "unrelated directive " + k)
     return True
+
+def attribute_only_html_paths(*, overrides=None):
+    """Bind the SEO freshness decision to four exact attribute-only changes."""
+    html = frozenset(k for k in CHANGED if k.endswith(".html"))
+    require(html == frozenset({"en/matcher.html", "en/start.html", "matcher.html", "start.html"}),
+            "exact four attribute-only HTML paths")
+    overrides = overrides or {}
+    require(set(overrides) <= html, "unknown HTML override")
+    for rel in html:
+        data = overrides[rel] if rel in overrides else (LIVE/rel).read_bytes()
+        clean, count = re.subn(rb' data-lead-turnstile-sitekey="[^"]+"', b'', data)
+        require(count == 1 and clean == original("deploy/live/"+rel),
+                "non-attribute HTML change: " + rel)
+    return frozenset("deploy/live/"+rel for rel in html)
+
 
 def verify(*, manifest_override=None, static_overrides=None):
     raw = (LIVE / "_release.json").read_bytes() if manifest_override is None else manifest_override
@@ -180,6 +196,7 @@ def verify(*, manifest_override=None, static_overrides=None):
                 "one public sitekey; no duplicate meta CSP")
         keys.add(page.sitekeys[0])
     require(len(keys) == 1, "same public sitekey")
+    attribute_only_html_paths()
     return m
 
 def static_main_sha(rel):

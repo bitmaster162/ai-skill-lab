@@ -296,6 +296,14 @@ def latest_public_html_commit_date(paths: list[Path], errors: list[str]) -> date
         return None
 
     dates: list[date] = []
+    # No sitemap timestamp inflation for a purely technical, exact attribute-only
+    # HTML delta. This branch requires the entire sealed Turnstile successor,
+    # immutable parent bytes, and the exact four approved paths.
+    import turnstile_antispam_release as turnstile_candidate
+    parent_date_paths = frozenset()
+    if turnstile_candidate.active():
+        turnstile_candidate.verify()
+        parent_date_paths = turnstile_candidate.attribute_only_html_paths()
     for path in paths:
         rel = path.relative_to(ROOT).as_posix()
         tracked = subprocess.run(
@@ -307,7 +315,10 @@ def latest_public_html_commit_date(paths: list[Path], errors: list[str]) -> date
         if not tracked:
             continue
         try:
-            raw = git("log", "-1", "--format=%cs", "--", rel)
+            if rel in parent_date_paths:
+                raw = git("log", "-1", "--format=%cs", turnstile_candidate.PARENT_COMMIT, "--", rel)
+            else:
+                raw = git("log", "-1", "--format=%cs", "--", rel)
         except subprocess.CalledProcessError as exc:
             errors.append(f"cannot read git history for {rel}: {exc}")
             continue

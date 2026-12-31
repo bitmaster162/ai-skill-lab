@@ -583,7 +583,7 @@
     },
     {
       "path": "vercel.json",
-      "sha256": "dcdb70381b57a7bbe1c3b38349e53e999116938374d55897616b222f127a866e",
+      "sha256": "c874dd53f458ae506a2883d794e34cc523cf2d8cf9f134b8b6e8030e74b62bcf",
       "size": 26016
     },
     {
@@ -594,7 +594,7 @@
   ],
   "parent_manifest_sha256": "ecf17818a6a212e2973ae864d2e6ff1ab448e2dfef552f1ff06bd357915c9029",
   "patch_id": "AISL_TURNSTILE_ANTISPAM_R1_20261231_DRAFT",
-  "payload_sha256": "e18991157210b451342fc519f19dd151a415019bd0d7152868365beaf8f41257",
+  "payload_sha256": "85564455f301c3deb627aa2892761d1c10e56bb4f3f79697f79a99c055920039",
   "release_id": "AISL_TURNSTILE_ANTISPAM_R1_20261231_DRAFT",
   "schema": "ai-skill-lab.static-release.v1"
 }
