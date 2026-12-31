@@ -14,8 +14,27 @@ from playwright.sync_api import expect, sync_playwright
 LIVE = Path(__file__).resolve().parents[1] / "deploy/live"
 ORIGIN = "https://aiskillab.work"
 CTA_PAGES = ("", "/pricing", "/personal", "/business", "/kids", "/teens", "/parents", "/matcher", "/start")
-HEADERS = next(row["headers"] for row in json.loads((LIVE / "vercel.json").read_bytes())["headers"]
-               if row["source"] == "/(.*)")
+CONFIG_HEADERS = json.loads((LIVE / "vercel.json").read_bytes())["headers"]
+HEADERS = next(row["headers"] for row in CONFIG_HEADERS if row["source"] == "/(.*)")
+import turnstile_antispam_release as turnstile_candidate
+ANTISPAM = turnstile_candidate.active()
+if ANTISPAM:
+    turnstile_candidate.verify()
+MOCK_TURNSTILE = """window.__aslTestTurnstile = null;
+window.turnstile = {
+  render(container, options) { window.__aslTestTurnstile = options; return 'synthetic-widget'; },
+  reset() {}, remove() { window.__aslTestTurnstile = null; }
+};"""
+
+def fixture_headers(path):
+    # Exact prior fixtures keep their original global policy. For the sealed
+    # successor, the default and the four challenge routes are disjoint.
+    headers = {row["key"]: row["value"] for row in HEADERS}
+    if ANTISPAM:
+        source = path if path in turnstile_candidate.ROUTES else turnstile_candidate.DEFAULT_CSP_SOURCE
+        rule = next(row for row in CONFIG_HEADERS if row["source"] == source)
+        headers["Content-Security-Policy"] = turnstile_candidate.one_csp(rule)
+    return headers
 
 
 def browser_path():
@@ -77,6 +96,9 @@ def run_locale(browser, prefix, locale):
     def fixture(route):
         request = route.request
         url = urlsplit(request.url)
+        if (ANTISPAM and url.scheme == "https" and url.netloc == "challenges.cloudflare.com"
+                and url.path == "/turnstile/v0/api.js" and request.method == "GET"):
+            return route.fulfill(status=200, content_type="text/javascript", body=MOCK_TURNSTILE)
         if url.scheme != "https" or url.netloc != "aiskillab.work":
             return route.abort()
         if request.method == "POST" and url.path == "/api/lead":
@@ -90,7 +112,7 @@ def run_locale(browser, prefix, locale):
         path = (LIVE / (name if Path(name).suffix else name + ".html")).resolve()
         if not path.is_relative_to(LIVE) or not path.is_file():
             return route.fulfill(status=404, body="")
-        headers = {row["key"]: row["value"] for row in HEADERS} if path.suffix == ".html" else {}
+        headers = fixture_headers(url.path) if path.suffix == ".html" else {}
         media_type = "text/javascript" if path.suffix == ".js" else mimetypes.guess_type(path)[0]
         return route.fulfill(path=path, content_type=media_type, headers=headers)
 
@@ -121,10 +143,24 @@ def run_locale(browser, prefix, locale):
             form.locator('[name="goal"]').fill("Offline form regression")
             form.locator('[name="privacyConsent"]').check()
 
+        def solve_mock_only():
+            if ANTISPAM:
+                expect(submit).to_be_disabled()
+                page.wait_for_function("Boolean(window.__aslTestTurnstile)")
+                assert page.evaluate("window.__aslTestTurnstile.action") == "lead_submit"
+                page.evaluate("window.__aslTestTurnstile.callback('offline-synthetic-token')")
+                expect(submit).to_be_enabled()
+
         fill_synthetic()
+        if ANTISPAM:
+            expect(submit).to_be_disabled()
+            form.evaluate("(form) => form.requestSubmit()")
+            assert not captured
+        solve_mock_only()
         submit.click()
         expect(form.locator("[data-lead-message]")).to_have_class(re.compile(r"\berror\b"))
         expect(name).to_have_value("Diagnostic QA")
+        solve_mock_only()
         submit.click()
         expect(form.locator("[data-lead-message]")).to_have_class(re.compile(r"\bsuccess\b"))
         expect(name).to_have_value("")
@@ -138,9 +174,13 @@ def run_locale(browser, prefix, locale):
             expect(form).to_have_attribute("data-lead-state", "ready")
             expect(program).to_have_value("")
         fill_synthetic()
+        solve_mock_only()
         submit.click()
         expect(form.locator("[data-lead-message]")).to_have_class(re.compile(r"\bsuccess\b"))
         assert len(captured) == 3 and captured[-1]["program"] == ""
+        if ANTISPAM:
+            assert all(p["cf-turnstile-response"] == "offline-synthetic-token" for p in captured)
+            expect(submit).to_be_disabled()
         return captured[1:]
     finally:
         context.close()
