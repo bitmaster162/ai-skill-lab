@@ -205,7 +205,9 @@ export async function handlePublicEvent(request, env = {}, nowMs = Date.now()) {
   if (!row) return json({ ok: false, error: "Invalid event" }, 400);
   try {
     const limitResult = await cfg.rateLimiter.limit({ key: `event:${row.ipToken}` });
-    if (!limitResult?.success) return json({ ok: false, error: "Too many requests" }, 429, { "Retry-After": "60" });
+    const limitSuccess = limitResult?.success;
+    if (typeof limitSuccess !== "boolean") throw new Error("invalid-rate-limit-decision");
+    if (!limitSuccess) return json({ ok: false, error: "Too many requests" }, 429, { "Retry-After": "60" });
   } catch { return json({ ok: false, error: "Event counter unavailable" }, 503); }
   try {
     await cfg.db.prepare(PUBLIC_EVENT_UPSERT_SQL).bind(row.occurredAt.slice(0, 10), row.event, row.page, row.locale).run();
@@ -406,7 +408,9 @@ export async function handleRouteRateLimit(request, env = {}, nowMs = Date.now()
 
   try {
     const coarse = await cfg.rateLimiter.limit({ key: `route:${validated.ipToken}` });
-    if (!coarse?.success) {
+    const coarseSuccess = coarse?.success;
+    if (typeof coarseSuccess !== "boolean") throw new Error("invalid-rate-limit-decision");
+    if (!coarseSuccess) {
       logReceiver("warn", "route_rate_limited", { requestId, status: 429 });
       return json({ ok: false, error: "Too many requests" }, 429, { "Retry-After": "60" });
     }
@@ -796,14 +800,16 @@ export async function handleReceiver(request, env = {}, nowMs = Date.now(), ctx 
   const row = validatePayload(payload, requestId, timestampSeconds);
   if (!row) return json({ ok: false, error: "Invalid application" }, 400);
 
-  let limitResult;
+  let limitSuccess;
   try {
-    limitResult = await cfg.rateLimiter.limit({ key: `lead:${row.ipToken}` });
+    const limitResult = await cfg.rateLimiter.limit({ key: `lead:${row.ipToken}` });
+    limitSuccess = limitResult?.success;
+    if (typeof limitSuccess !== "boolean") throw new Error("invalid-rate-limit-decision");
   } catch {
     logReceiver("error", "rate_limit_error", { requestId, status: 503 });
     return json({ ok: false, error: "Receiver unavailable" }, 503);
   }
-  if (!limitResult?.success) {
+  if (!limitSuccess) {
     logReceiver("warn", "rate_limited", { requestId, status: 429 });
     return json({ ok: false, error: "Too many requests" }, 429, { "Retry-After": "60" });
   }
