@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHmac, randomUUID } from "node:crypto";
 import { afterEach, test } from "node:test";
-import { cleanupExpired, handleReceiver } from "../src/index.js";
+import { cleanupExpired, handlePublicEvent, handleReceiver, handleRouteRateLimit } from "../src/index.js";
 
 const secret = "0123456789abcdef0123456789abcdef";
 const nowMs = Date.parse("2026-09-07T09:00:00.000Z");
@@ -262,6 +262,117 @@ test("rate limiter failure returns generic 503 before D1 write", async () => {
   assert.deepEqual(await json(response), { ok: false, error: "Receiver unavailable" });
   assert.deepEqual(rateLimiter.calls, [{ key: `lead:${ipToken}` }]);
   assert.equal(db.calls.length, 0);
+});
+
+test("malformed rate-limiter decisions are unavailable and cannot reach D1", async () => {
+  const decisions = [
+    undefined, null, {}, true, false,
+    { success: undefined }, { success: null },
+    { success: "true" }, { success: "false" }, { success: "" },
+    { success: 1 }, { success: 0 }, { success: [] }, { success: {} },
+    { success: new Boolean(true) },
+    Object.defineProperty({}, "success", { get() { throw new Error("fixture"); } }),
+  ];
+  for (const decision of decisions) {
+    const db = makeDb();
+    const calls = [];
+    const rateLimiter = { async limit(input) { calls.push(input); return decision; } };
+    const payload = {
+      ...basePayload("11111111-2222-4333-8444-555555555555"),
+      name: "QA only", contact: "qa@example.invalid", goal: "",
+    };
+    const audit = captureConsole();
+    try {
+      const response = await handleReceiver(signedRequest(payload), env(db, rateLimiter), nowMs);
+      assert.equal(response.status, 503);
+      assert.deepEqual(await json(response), { ok: false, error: "Receiver unavailable" });
+      assert.deepEqual(calls, [{ key: `lead:${ipToken}` }]);
+      assert.equal(db.calls.length, 0);
+      assert.deepEqual(audit.entries, [{
+        level: "error",
+        args: [{ schema: "ai-skill-lab.intake-event.v1", component: "receiver",
+          event: "rate_limit_error", requestId: payload.requestId, status: 503 }],
+      }]);
+    } finally { audit.restore(); }
+  }
+});
+
+
+function signedRateBoundaryRequest(kind) {
+  const requestId = "11111111-2222-4333-8444-555555555555";
+  const publicEvent = kind === "event";
+  const payload = publicEvent
+    ? { schema: "ai-skill-lab.public-event.v1", requestId, ipToken,
+        occurredAt: new Date(nowMs).toISOString(), event: "cal_click", page: "/start", locale: "en" }
+    : { schema: "ai-skill-lab.route-rate.v1", requestId, ipToken, hourlyLimit: 5, dailyLimit: 40 };
+  const body = JSON.stringify(payload);
+  const domain = publicEvent ? "public-event-v1" : "route-rate-v1";
+  const digest = createHmac("sha256", secret).update(`${domain}.${timestamp}.${requestId}.${body}`).digest("hex");
+  const signatureHeader = publicEvent ? "X-AI-Skill-Lab-Public-Event-Signature" : "X-AI-Skill-Lab-Route-Signature";
+  return new Request(publicEvent ? "https://receiver.example/e3/event" : "https://receiver.example/r159/route-limit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-AI-Skill-Lab-Timestamp": timestamp,
+      "X-AI-Skill-Lab-Request-Id": requestId, [signatureHeader]: `v1=${digest}` },
+    body,
+  });
+}
+
+for (const [kind, handler, unavailable] of [
+  ["event", handlePublicEvent, "Event counter unavailable"],
+  ["route", handleRouteRateLimit, "Rate gate unavailable"],
+]) {
+  test(`${kind}: only exact boolean rate decisions pass the existing coarse gate`, async () => {
+    const malformed = [
+      undefined, null, {}, true, false, { success: undefined }, { success: null },
+      { success: "true" }, { success: "false" }, { success: "" },
+      { success: 1 }, { success: 0 }, { success: [] }, { success: {} },
+      { success: new Boolean(true) },
+      Object.defineProperty({}, "success", { get() { throw new Error("fixture"); } }),
+    ];
+    for (const [decision, reject, expected] of [
+      ...malformed.map(decision => [decision, false, 503]),
+      [null, true, 503], [{ success: false }, false, 429], [{ success: true }, false, 200],
+    ]) {
+      const db = makeDb();
+      const calls = [];
+      const limiter = { async limit(input) {
+        calls.push(input);
+        if (reject) throw new Error("fixture");
+        return decision;
+      } };
+      const audit = captureConsole();
+      try {
+        const response = await handler(signedRateBoundaryRequest(kind),
+          env(db, limiter, { ROUTE_RATE_LIMIT_ENABLED: "true" }), nowMs);
+        assert.equal(response.status, expected);
+        assert.deepEqual(calls, [{ key: `${kind}:${ipToken}` }]);
+        assert.equal(db.calls.length, expected === 200 ? 1 : 0);
+        assert.equal(response.headers.get("retry-after"), expected === 429 ? "60" : null);
+        if (expected === 503) assert.deepEqual(await json(response), { ok: false, error: unavailable });
+        if (kind === "route" && expected === 503) {
+          assert.deepEqual(audit.entries, [{ level: "error", args: [{
+            schema: "ai-skill-lab.intake-event.v1", component: "receiver",
+            event: "route_rate_binding_error", requestId: "11111111-2222-4333-8444-555555555555", status: 503,
+          }] }]);
+        }
+        if (kind === "event") assert.deepEqual(audit.entries, []);
+      } finally { audit.restore(); }
+    }
+  });
+}
+
+test("route keeps the independent D1 quota after a valid true coarse decision", async () => {
+  const db = makeDb({ changes: 0 });
+  const rateLimiter = makeRateLimiter({ success: true });
+  const audit = captureConsole();
+  try {
+    const response = await handleRouteRateLimit(signedRateBoundaryRequest("route"),
+      env(db, rateLimiter, { ROUTE_RATE_LIMIT_ENABLED: "true" }), nowMs);
+    assert.equal(response.status, 429);
+    assert.equal(response.headers.get("retry-after"), "3600");
+    assert.equal(db.calls.length, 1);
+    assert.deepEqual(rateLimiter.calls, [{ key: `route:${ipToken}` }]);
+  } finally { audit.restore(); }
 });
 
 test("duplicate request id returns 409 without a second operation", async () => {
